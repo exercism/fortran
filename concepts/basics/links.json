@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/",
+    "description": "Fortran-lang: Quickstart tutorial"
+  },
+  {
+    "url": "https://fortran-lang.org/learn/best_practices/style_guide/",
+    "description": "Fortran-lang: Fortran style guide"
+  },
+  {
+    "url": "https://fortranwiki.org/fortran/show/HomePage",
+    "description": "Fortran Wiki"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/",
+    "description": "The GNU Fortran compiler manual"
+  }
+]
