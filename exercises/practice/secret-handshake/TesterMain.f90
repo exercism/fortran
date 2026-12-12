@@ -29,7 +29,18 @@
 !
 !end program
 !
+!------------------------------------------------------------------
+!   CONCEPT EXERCISES
+!------------------------------------------------------------------
+! The tests of a concept exercise are grouped by task. Call set_task
+! before the tests of each task, and leave the task number out of the
+! descriptions:
 !
+!  call set_task(2)
+!  call assert_equal(2, preparation_time(1), "preparation time for one layer")
+!
+! The JSON output then gives each test a "task_id", so the website shows
+! it under its task, and uses version 3 of the test runner interface.
 !
 
 !------------------------------------------------------------------
@@ -43,6 +54,14 @@ module TesterMain
 
   integer :: TESTS_RUN = 0
   integer :: TESTS_FAILED = 0
+
+  ! The task that the following tests belong to, set by set_task.
+  ! 0 means no task, as in practice exercises.
+  integer :: CURRENT_TASK = 0
+  ! Whether set_task has been called, which makes the JSON output version 3
+  logical :: TASKS_USED = .false.
+  ! Whether a failure in the current task has printed the task's heading
+  logical :: TASK_HEADING_SHOWN = .false.
   integer, parameter :: MAX_STRING_LEN = 80
   integer, parameter :: MAX_RESULT_STRING_LEN = 27 ! to fit into expected_msg
   double precision, parameter :: TOL = 1.0D-8
@@ -71,25 +90,22 @@ module TesterMain
 contains
 
   !------------------------------------------------------------------
+  subroutine set_task(task_id)
+    ! Start the tests of task task_id of a concept exercise
+    ! -------------------------------
+    integer, intent(in) :: task_id
+    ! -------------------------------
+    CURRENT_TASK = task_id
+    TASKS_USED = .true.
+    TASK_HEADING_SHOWN = .false.
+  end subroutine
+
+  !------------------------------------------------------------------
   subroutine write_json_success( test_description )
     ! -------------------------------
     character(len=*), intent(in) :: test_description
     ! -------------------------------
-    character(len=MAX_STRING_LEN) :: test_info
-
-    if (.not. exercism_fortran_json_env_is_set() ) then
-      return
-    end if
-
-    call open_and_write_json_test_header()
-
-    test_info = 'Test '//trim(adjustl(i_to_s(TESTS_RUN)))//': '//trim(test_description)
-
-    write(TEST_JSON_FILE_UNIT,*) '    {'
-    write(TEST_JSON_FILE_UNIT,*) '      "name"     : "'//trim(test_info)//'",'
-    write(TEST_JSON_FILE_UNIT,*) '      "test_code": "'//trim(test_info)//'",'
-    write(TEST_JSON_FILE_UNIT,*) '      "status"   : "pass"'
-    write(TEST_JSON_FILE_UNIT,*) '    }'
+    call write_json_test(test_description)
   end subroutine
 
   !------------------------------------------------------------------
@@ -98,7 +114,21 @@ contains
     character(len=*), intent(in) :: test_description
     character(len=*), intent(in) :: msg
     ! -------------------------------
-    character(len=MAX_STRING_LEN) :: test_info
+    call write_json_test(test_description, msg)
+  end subroutine
+
+  !------------------------------------------------------------------
+  subroutine write_json_test( test_description, msg )
+    ! Write one test's result: a failure if msg is present, else a pass.
+    ! In a task, the website numbers the tests itself, so the name is the
+    ! description alone; otherwise it starts with "Test N: ".
+    ! -------------------------------
+    character(len=*), intent(in) :: test_description
+    character(len=*), intent(in), optional :: msg
+    ! -------------------------------
+    character(len=:), allocatable :: test_info
+    character(len=:), allocatable :: task_line
+    character(len=1) :: comma
 
     if (.not. exercism_fortran_json_env_is_set() ) then
       return
@@ -106,16 +136,64 @@ contains
 
     call open_and_write_json_test_header()
 
-    test_info = 'Test '//trim(adjustl(i_to_s(TESTS_RUN)))//': '//trim(test_description)
+    if (CURRENT_TASK > 0) then
+      test_info = json_escape(trim(test_description))
+      comma = ','
+      task_line = '      "task_id"  : '//trim(adjustl(i_to_s(CURRENT_TASK)))
+    else
+      test_info = json_escape('Test '//trim(adjustl(i_to_s(TESTS_RUN)))//': '//trim(test_description))
+      comma = ' '
+      task_line = ''
+    end if
 
     write(TEST_JSON_FILE_UNIT,*)   '    {'
-    write(TEST_JSON_FILE_UNIT,*)   '      "name"     : "'//trim(test_info)//'",'
-    write(TEST_JSON_FILE_UNIT,*)   '      "test_code": "'//trim(test_info)//'",'
-    write(TEST_JSON_FILE_UNIT,*)   '      "status"   : "fail",'
-    write(TEST_JSON_FILE_UNIT,*)   '      "message"  : "'//trim(msg)//'"'
+    write(TEST_JSON_FILE_UNIT,*)   '      "name"     : "'//test_info//'",'
+    write(TEST_JSON_FILE_UNIT,*)   '      "test_code": "'//test_info//'",'
+    if (present(msg)) then
+      write(TEST_JSON_FILE_UNIT,*) '      "status"   : "fail",'
+      write(TEST_JSON_FILE_UNIT,*) '      "message"  : "'//json_escape(trim(msg))//'"'//trim(comma)
+    else
+      write(TEST_JSON_FILE_UNIT,*) '      "status"   : "pass"'//trim(comma)
+    end if
+    if (CURRENT_TASK > 0) then
+      write(TEST_JSON_FILE_UNIT,*) task_line
+    end if
     write(TEST_JSON_FILE_UNIT,*)   '    }'
 
   end subroutine
+
+  !------------------------------------------------------------------
+  function json_escape(s) result(escaped)
+    ! s as the contents of a JSON string: with quotes, backslashes and
+    ! control characters escaped
+    ! -------------------------------
+    character(len=*), intent(in) :: s
+    character(len=:), allocatable :: escaped
+    ! -------------------------------
+    character(len=6) :: hex
+    integer :: i
+
+    escaped = ''
+    do i = 1, len(s)
+      select case (iachar(s(i:i)))
+      case (34)
+        escaped = escaped//'\"'
+      case (92)
+        escaped = escaped//'\\'
+      case (9)
+        escaped = escaped//'\t'
+      case (10)
+        escaped = escaped//'\n'
+      case (13)
+        escaped = escaped//'\r'
+      case (0:8, 11:12, 14:31)
+        write(hex, '("\u",z4.4)') iachar(s(i:i))
+        escaped = escaped//hex
+      case default
+        escaped = escaped//s(i:i)
+      end select
+    end do
+  end function
 
 
   !------------------------------------------------------------------
@@ -150,7 +228,12 @@ contains
 
     open(unit=TEST_JSON_FILE_UNIT, file=TEST_JSON_FILE, status="old", position="append", action="write")
     write(TEST_JSON_FILE_UNIT,*)   '  ],'
-    write(TEST_JSON_FILE_UNIT,*)   '  "version": 2,'
+    ! Version 3 of the interface adds task_id, which only concept exercises have
+    if (TASKS_USED) then
+      write(TEST_JSON_FILE_UNIT,*) '  "version": 3,'
+    else
+      write(TEST_JSON_FILE_UNIT,*) '  "version": 2,'
+    end if
     if (TESTS_FAILED==0) then
       write(TEST_JSON_FILE_UNIT,*) '  "status" : "pass"'
     else
@@ -714,6 +797,10 @@ contains
   subroutine test_fail_msg(msg)
     character(len=*) :: msg
     TESTS_FAILED=TESTS_FAILED+1
+    if (CURRENT_TASK > 0 .and. .not. TASK_HEADING_SHOWN) then
+      call logger('Task '//trim(adjustl(i_to_s(CURRENT_TASK)))//':')
+      TASK_HEADING_SHOWN = .true.
+    end if
     call elogger('Test '//trim(adjustl(i_to_s(TESTS_RUN)))//': '//msg)
   end subroutine
 
