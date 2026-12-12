@@ -29,10 +29,22 @@
       ".meta/example.f90"
     ],
     "exemplar": [
-      "exemplar.f90"
+      ".meta/exemplar.f90"
     ]
   },
   "exercises": {
+    "concept": [
+      {
+        "slug": "lasagna",
+        "name": "Lasagna",
+        "uuid": "d22b1c04-b931-4425-8cef-afa3d6e5e298",
+        "concepts": [
+          "basics"
+        ],
+        "prerequisites": [],
+        "status": "wip"
+      }
+    ],
     "practice": [
       {
         "slug": "acronym",
