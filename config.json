@@ -535,6 +535,13 @@
       "zipper"
     ]
   },
+  "concepts": [
+    {
+      "uuid": "e96f4ac7-5acf-4629-87af-de5e8264b096",
+      "slug": "basics",
+      "name": "Basics"
+    }
+  ],
   "key_features": [
     {
       "title": "Scientific computing",
