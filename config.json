@@ -43,6 +43,18 @@
         ],
         "prerequisites": [],
         "status": "wip"
+      },
+      {
+        "slug": "annalyns-infiltration",
+        "name": "Annalyn's Infiltration",
+        "uuid": "cbb9a2f5-7c1b-44f1-95fa-69a7c1dc6365",
+        "concepts": [
+          "booleans"
+        ],
+        "prerequisites": [
+          "basics"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -552,6 +564,11 @@
       "uuid": "e96f4ac7-5acf-4629-87af-de5e8264b096",
       "slug": "basics",
       "name": "Basics"
+    },
+    {
+      "uuid": "a3737c40-3794-4d7b-b146-2074eb5da8cf",
+      "slug": "booleans",
+      "name": "Booleans"
     }
   ],
   "key_features": [

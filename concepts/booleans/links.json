@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/operators_control_flow/#logical-operators",
+    "description": "Fortran-lang: Logical operators"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/MERGE.html",
+    "description": "GNU Fortran manual: MERGE, to choose between two values"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Short-circuit_evaluation",
+    "description": "Wikipedia: Short-circuit evaluation"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's logical type, with its values .true. and .false., and the operators .not., .and., .or., .eqv. and .neqv."
+}
