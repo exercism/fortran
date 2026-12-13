@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Pure and elemental functions in Fortran: functions without side effects, and functions written for scalars that also work on whole arrays."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/best_practices/element_operations/",
+    "description": "Fortran-lang: Element-wise operations on arrays"
+  },
+  {
+    "url": "https://en.wikibooks.org/wiki/Fortran/Fortran_procedures_and_functions#Elemental",
+    "description": "Wikibooks: Elemental procedures"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Pure_function",
+    "description": "Wikipedia: Pure function"
+  }
+]

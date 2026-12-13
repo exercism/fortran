@@ -200,6 +200,18 @@
           "multi-dimensional-arrays"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "coordinate-transformation",
+        "name": "Coordinate Transformation",
+        "uuid": "21384f1a-0616-4e04-916d-dab9de38c4c7",
+        "concepts": [
+          "elemental-procedures"
+        ],
+        "prerequisites": [
+          "array-operations"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -774,6 +786,11 @@
       "uuid": "e0c00680-4359-4ab0-9d9f-71dd417a12d6",
       "slug": "linear-algebra",
       "name": "Linear Algebra"
+    },
+    {
+      "uuid": "546bb3ba-7fa8-48fb-999e-6df4c5d0072c",
+      "slug": "elemental-procedures",
+      "name": "Elemental Procedures"
     }
   ],
   "key_features": [
