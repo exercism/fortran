@@ -225,6 +225,18 @@
           "strings"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "lillys-lasagna-leftovers",
+        "name": "Lilly's Lasagna Leftovers",
+        "uuid": "453f783f-6d46-4e59-94e9-8707db9cf009",
+        "concepts": [
+          "optional-arguments"
+        ],
+        "prerequisites": [
+          "subroutines"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -809,6 +821,11 @@
       "uuid": "a5b96c39-b856-4586-930c-ef09917ef5f7",
       "slug": "subroutines",
       "name": "Subroutines"
+    },
+    {
+      "uuid": "9cdb1c81-bde1-4210-8e01-4e158b6030b4",
+      "slug": "optional-arguments",
+      "name": "Optional Arguments"
     }
   ],
   "key_features": [

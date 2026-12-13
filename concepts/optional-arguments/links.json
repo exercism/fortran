@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/organising_code/#optional-arguments",
+    "description": "Fortran-lang: Optional arguments"
+  },
+  {
+    "url": "https://en.wikibooks.org/wiki/Fortran/Fortran_procedures_and_functions#Keyword_arguments",
+    "description": "Wikibooks: Keyword arguments"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/present.html",
+    "description": "Intel Fortran: PRESENT"
+  }
+]

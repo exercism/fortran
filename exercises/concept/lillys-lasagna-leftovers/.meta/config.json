@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "lillys_lasagna_leftovers.f90"
+    ],
+    "test": [
+      "lillys_lasagna_leftovers_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "common-lisp/lillys-lasagna-leftovers"
+  ],
+  "blurb": "Learn about optional and keyword arguments by helping Lilly cook lasagna and share the leftovers."
+}
