@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "elyses_analytic_enchantments.f90"
+    ],
+    "test": [
+      "elyses_analytic_enchantments_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "r/elyses-analytic-enchantments"
+  ],
+  "blurb": "Learn about array masks by helping Elyse analyze her stacks of cards."
+}

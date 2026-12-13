@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/intrinsics/array/#pack",
+    "description": "Fortran-lang: pack, merge, findloc and other array intrinsics"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/FINDLOC.html",
+    "description": "GNU Fortran manual: FINDLOC"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/where.html",
+    "description": "Intel Fortran documentation: WHERE"
+  }
+]
