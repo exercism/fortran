@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "factory_sensors.f90"
+    ],
+    "test": [
+      "factory_sensors_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "julia/factory-sensors"
+  ],
+  "blurb": "Learn about reporting errors by monitoring the humidity and temperature of machines in a factory."
+}

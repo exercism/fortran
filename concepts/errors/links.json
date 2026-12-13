@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/stop-and-error-stop.html",
+    "description": "Intel Fortran: STOP and ERROR STOP"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/allocate-statement.html",
+    "description": "Intel Fortran: ALLOCATE, with STAT and ERRMSG"
+  },
+  {
+    "url": "https://fortranwiki.org/fortran/show/Error+handling",
+    "description": "Fortran Wiki: Error handling"
+  }
+]
