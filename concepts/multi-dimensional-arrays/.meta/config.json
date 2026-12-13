@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Matrices in Fortran: declaring and indexing them, reshape and column-major order, shape and size with dim, row and column sections, reductions along a dimension, transpose and spread."
+}
