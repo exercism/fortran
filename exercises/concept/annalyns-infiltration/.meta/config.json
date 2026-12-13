@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "annalyns_infiltration.f90"
+    ],
+    "test": [
+      "annalyns_infiltration_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "julia/annalyns-infiltration"
+  ],
+  "blurb": "Learn about logical values by writing the quest logic for a new video game."
+}
