@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's one-dimensional arrays of fixed size: array constructors, declarations, indexing from 1, size, sections such as a(2:4), loops over an array, assumed-shape arguments, and functions that return an array."
+}
