@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Derived types group named components into a single value: define a type, build values with structure constructors, reach components with %, and pass types to and from procedures."
+}

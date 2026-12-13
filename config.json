@@ -262,6 +262,18 @@
           "subroutines"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "bandwagoner",
+        "name": "Bandwagoner",
+        "uuid": "9fbb2b51-fdf2-4a60-b241-7a0af239cf32",
+        "concepts": [
+          "derived-types"
+        ],
+        "prerequisites": [
+          "subroutines"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -861,6 +873,11 @@
       "uuid": "0b6829c0-1faf-41ca-a6ad-83567f99b2ee",
       "slug": "errors",
       "name": "Errors"
+    },
+    {
+      "uuid": "4fac36d3-5423-4ad9-bfcc-da4d720a014f",
+      "slug": "derived-types",
+      "name": "Derived Types"
     }
   ],
   "key_features": [
