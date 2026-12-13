@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/best_practices/multidim_arrays/",
+    "description": "Fortran-lang: Multidimensional arrays"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/RESHAPE.html",
+    "description": "GNU Fortran manual: RESHAPE"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Row-_and_column-major_order",
+    "description": "Wikipedia: Row- and column-major order"
+  }
+]

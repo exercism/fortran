@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "exercism_matrix.f90"
+    ],
+    "test": [
+      "exercism_matrix_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "julia/exercism-matrix"
+  ],
+  "blurb": "Learn about multi-dimensional arrays by making stickers of the Exercism logo."
+}

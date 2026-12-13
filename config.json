@@ -176,6 +176,18 @@
           "array-operations"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "exercism-matrix",
+        "name": "Exercism Matrix",
+        "uuid": "3ac900bf-de0e-4de1-8daa-9e190a0dc855",
+        "concepts": [
+          "multi-dimensional-arrays"
+        ],
+        "prerequisites": [
+          "array-operations"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -740,6 +752,11 @@
       "uuid": "e3728011-e0ac-4e64-8b44-712ae15daf99",
       "slug": "array-masks",
       "name": "Array Masks"
+    },
+    {
+      "uuid": "5068d7ec-e73a-4347-b58d-41b5e041bfe2",
+      "slug": "multi-dimensional-arrays",
+      "name": "Multi-dimensional Arrays"
     }
   ],
   "key_features": [
