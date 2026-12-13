@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Subroutines in Fortran: procedures run with call, which pass their results back through intent(out) and intent(inout) arguments, and can change the caller's variables in place."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/organising_code/#subroutines",
+    "description": "Fortran-lang: Subroutines"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/intent.html",
+    "description": "Intel Fortran: INTENT"
+  },
+  {
+    "url": "https://en.wikibooks.org/wiki/Fortran/Fortran_procedures_and_functions#Subroutine",
+    "description": "Wikibooks: Subroutines"
+  }
+]
