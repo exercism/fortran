@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Working on whole arrays without loops: element-by-element arithmetic and comparisons, and the reductions sum, product, maxval, minval, count, any and all, with maxloc and minloc to find positions."
+}

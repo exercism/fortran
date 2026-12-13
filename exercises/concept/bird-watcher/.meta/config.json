@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "bird_watcher.f90"
+    ],
+    "test": [
+      "bird_watcher_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "julia/bird-watcher"
+  ],
+  "blurb": "Learn about array operations by keeping track of how many birds visit your garden."
+}
