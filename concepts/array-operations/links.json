@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/intrinsics/",
+    "description": "Fortran-lang: Fortran intrinsics"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/SUM.html",
+    "description": "GNU Fortran manual: SUM"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/MAXLOC.html",
+    "description": "GNU Fortran manual: MAXLOC"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Array_programming",
+    "description": "Wikipedia: Array programming"
+  }
+]
