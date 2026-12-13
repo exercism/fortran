@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "magician_in_training.f90"
+    ],
+    "test": [
+      "magician_in_training_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "swift/magician-in-training"
+  ],
+  "blurb": "Learn about allocatable arrays by helping Elyse make cards appear and disappear."
+}

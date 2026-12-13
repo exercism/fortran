@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Allocatable arrays in Fortran: arrays whose size is set while the program runs, with allocate, deallocate and allocated, reallocation on assignment, allocatable arguments and results, and move_alloc."
+}
