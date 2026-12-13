@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's character strings, with fixed, assumed and deferred lengths and blank padding, joining with //, substrings, and the built-in functions len, len_trim, trim, adjustl and index."
+}

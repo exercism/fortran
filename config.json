@@ -91,6 +91,18 @@
           "conditionals"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "log-levels",
+        "name": "Log Levels",
+        "uuid": "d23e3287-7925-4da8-b50d-e7e342921d3b",
+        "concepts": [
+          "strings"
+        ],
+        "prerequisites": [
+          "conditionals"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -620,6 +632,11 @@
       "uuid": "ba267bb1-1a88-4003-84a8-5f6ea23e7aed",
       "slug": "loops",
       "name": "Loops"
+    },
+    {
+      "uuid": "8f079683-8f23-44fe-a45d-a31e2b2140cc",
+      "slug": "strings",
+      "name": "Strings"
     }
   ],
   "key_features": [

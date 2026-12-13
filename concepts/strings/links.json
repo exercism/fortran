@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/variables/#declaring-variables",
+    "description": "Fortran-lang: Declaring variables, including character"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/Intrinsic-Procedures.html",
+    "description": "GNU Fortran manual: Intrinsic procedures, such as len_trim, adjustl and index"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/String_(computer_science)",
+    "description": "Wikipedia: Strings"
+  }
+]
