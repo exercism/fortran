@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Turning numbers into text by writing them into a string, with format strings and the edit descriptors a, i, f and x, leading zeros, minimum widths, and reading numbers from a string."
+}

@@ -128,6 +128,18 @@
           "strings"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "party-robot",
+        "name": "Party Robot",
+        "uuid": "9a06ad8a-c701-48fa-ac4c-1169abc2c96b",
+        "concepts": [
+          "string-formatting"
+        ],
+        "prerequisites": [
+          "strings"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -672,6 +684,11 @@
       "uuid": "58e974f3-45c4-4936-a660-f7334e8979b8",
       "slug": "select-case",
       "name": "Select Case"
+    },
+    {
+      "uuid": "12b36936-3a7c-4d47-917d-1babe69271df",
+      "slug": "string-formatting",
+      "name": "String Formatting"
     }
   ],
   "key_features": [
