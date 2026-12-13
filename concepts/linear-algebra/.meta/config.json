@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Vectors and matrices in Fortran: dot_product, norm2, matmul and transpose, rotation matrices built with sin and cos, and comparing floating-point results with a tolerance."
+}

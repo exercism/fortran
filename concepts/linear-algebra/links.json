@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/intrinsics/transform/",
+    "description": "Fortran-lang: Transformational functions, including matmul and dot_product"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/NORM2.html",
+    "description": "GNU Fortran manual: NORM2"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Rotation_matrix",
+    "description": "Wikipedia: Rotation matrix"
+  }
+]
