@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "party_robot.f90"
+    ],
+    "test": [
+      "party_robot_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "go/party-robot"
+  ],
+  "blurb": "Learn about string formatting by programming a party robot to greet guests and show them to their seats."
+}

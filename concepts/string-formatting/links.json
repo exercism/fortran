@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/format-specifications.html",
+    "description": "Intel Fortran documentation: Format specifications"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/forms-for-data-edit-descriptors.html",
+    "description": "Intel Fortran documentation: Data edit descriptors"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/internal-files-and-scratch-files.html",
+    "description": "Intel Fortran documentation: Internal files"
+  }
+]
