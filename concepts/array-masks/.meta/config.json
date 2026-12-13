@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Logical masks that pick out elements of an array: the mask argument of sum and other reductions, pack to select elements, merge and where to choose and change them, and findloc to search."
+}

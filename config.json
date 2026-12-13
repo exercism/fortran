@@ -164,6 +164,18 @@
           "arrays"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "elyses-analytic-enchantments",
+        "name": "Elyse's Analytic Enchantments",
+        "uuid": "3b216f8e-6c52-4e24-8011-6fa672753d8c",
+        "concepts": [
+          "array-masks"
+        ],
+        "prerequisites": [
+          "array-operations"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -723,6 +735,11 @@
       "uuid": "0acc8875-4d9d-4afc-96a1-65d4f27344d0",
       "slug": "array-operations",
       "name": "Array Operations"
+    },
+    {
+      "uuid": "e3728011-e0ac-4e64-8b44-712ae15daf99",
+      "slug": "array-masks",
+      "name": "Array Masks"
     }
   ],
   "key_features": [
