@@ -79,6 +79,18 @@
           "numbers"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "interest-is-interesting",
+        "name": "Interest is Interesting",
+        "uuid": "11fcbeff-2d13-4d4e-9538-29d296aa5147",
+        "concepts": [
+          "loops"
+        ],
+        "prerequisites": [
+          "conditionals"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -603,6 +615,11 @@
       "uuid": "3bd42dfb-560f-447f-b80f-b6b1073876e3",
       "slug": "conditionals",
       "name": "Conditionals"
+    },
+    {
+      "uuid": "ba267bb1-1a88-4003-84a8-5f6ea23e7aed",
+      "slug": "loops",
+      "name": "Loops"
     }
   ],
   "key_features": [

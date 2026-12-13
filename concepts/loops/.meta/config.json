@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's do loops: counted loops with an optional step, do while, endless loops, and exit and cycle to leave or skip ahead, with named loops for nesting."
+}
