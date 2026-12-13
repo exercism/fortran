@@ -237,6 +237,19 @@
           "subroutines"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "magician-in-training",
+        "name": "Magician in Training",
+        "uuid": "5a2add5c-af74-4760-83be-408389143f2c",
+        "concepts": [
+          "allocatable-arrays"
+        ],
+        "prerequisites": [
+          "subroutines",
+          "array-operations"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -826,6 +839,11 @@
       "uuid": "9cdb1c81-bde1-4210-8e01-4e158b6030b4",
       "slug": "optional-arguments",
       "name": "Optional Arguments"
+    },
+    {
+      "uuid": "28109758-0f40-4867-b4bd-a7a882683780",
+      "slug": "allocatable-arrays",
+      "name": "Allocatable Arrays"
     }
   ],
   "key_features": [

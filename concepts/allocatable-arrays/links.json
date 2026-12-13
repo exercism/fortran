@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/arrays_strings/#allocatable-dynamic-arrays",
+    "description": "Fortran-lang: Allocatable (dynamic) arrays"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/MOVE_005fALLOC.html",
+    "description": "GNU Fortran manual: MOVE_ALLOC"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Dynamic_array",
+    "description": "Wikipedia: Dynamic array"
+  }
+]
