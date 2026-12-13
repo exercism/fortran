@@ -140,6 +140,18 @@
           "strings"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "elyses-enchantments",
+        "name": "Elyse's Enchantments",
+        "uuid": "d81ceda8-bec1-493d-a037-5601754d559d",
+        "concepts": [
+          "arrays"
+        ],
+        "prerequisites": [
+          "loops"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -689,6 +701,11 @@
       "uuid": "12b36936-3a7c-4d47-917d-1babe69271df",
       "slug": "string-formatting",
       "name": "String Formatting"
+    },
+    {
+      "uuid": "b3623d9e-0e2e-42b4-b845-e659fd962160",
+      "slug": "arrays",
+      "name": "Arrays"
     }
   ],
   "key_features": [

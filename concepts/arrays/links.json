@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/arrays_strings/#array-declaration",
+    "description": "Fortran-lang: Arrays and strings"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/SIZE.html",
+    "description": "GNU Fortran manual: SIZE"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Array_(data_structure)",
+    "description": "Wikipedia: Array (data structure)"
+  }
+]
