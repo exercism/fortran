@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "cars_assemble.f90"
+    ],
+    "test": [
+      "cars_assemble_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "julia/cars-assemble"
+  ],
+  "blurb": "Learn about conditionals by analyzing the production of an assembly line."
+}

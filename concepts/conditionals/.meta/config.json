@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's comparison operators, such as == and /=, and the if construct with else if and else, which chooses which statements to run."
+}
