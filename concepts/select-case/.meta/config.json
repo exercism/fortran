@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's select case construct, which chooses a block by comparing an integer, character or logical value with lists and ranges of constants, with case default for everything else."
+}

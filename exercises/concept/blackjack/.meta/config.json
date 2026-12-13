@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "blackjack.f90"
+    ],
+    "test": [
+      "blackjack_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "r/blackjack"
+  ],
+  "blurb": "Learn about select case by playing the first turn of a game of Blackjack."
+}

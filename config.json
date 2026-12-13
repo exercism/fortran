@@ -116,6 +116,18 @@
           "loops"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "blackjack",
+        "name": "Blackjack",
+        "uuid": "e7d5668b-6340-4ba5-9825-3818c2b27489",
+        "concepts": [
+          "select-case"
+        ],
+        "prerequisites": [
+          "strings"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -655,6 +667,11 @@
       "uuid": "26390c6a-dad5-4036-92db-502945e74aba",
       "slug": "characters",
       "name": "Characters"
+    },
+    {
+      "uuid": "58e974f3-45c4-4936-a660-f7334e8979b8",
+      "slug": "select-case",
+      "name": "Select Case"
     }
   ],
   "key_features": [
