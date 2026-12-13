@@ -188,6 +188,18 @@
           "array-operations"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "robot-revolution",
+        "name": "Robot Revolution",
+        "uuid": "422dd8ab-41be-44fd-b5f3-fd9c06d8dc65",
+        "concepts": [
+          "linear-algebra"
+        ],
+        "prerequisites": [
+          "multi-dimensional-arrays"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -757,6 +769,11 @@
       "uuid": "5068d7ec-e73a-4347-b58d-41b5e041bfe2",
       "slug": "multi-dimensional-arrays",
       "name": "Multi-dimensional Arrays"
+    },
+    {
+      "uuid": "e0c00680-4359-4ab0-9d9f-71dd417a12d6",
+      "slug": "linear-algebra",
+      "name": "Linear Algebra"
     }
   ],
   "key_features": [
