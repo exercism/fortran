@@ -250,6 +250,18 @@
           "array-operations"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "factory-sensors",
+        "name": "Factory Sensors",
+        "uuid": "79ba36a1-1328-413b-ac31-978b1368b439",
+        "concepts": [
+          "errors"
+        ],
+        "prerequisites": [
+          "subroutines"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -844,6 +856,11 @@
       "uuid": "28109758-0f40-4867-b4bd-a7a882683780",
       "slug": "allocatable-arrays",
       "name": "Allocatable Arrays"
+    },
+    {
+      "uuid": "0b6829c0-1faf-41ca-a6ad-83567f99b2ee",
+      "slug": "errors",
+      "name": "Errors"
     }
   ],
   "key_features": [

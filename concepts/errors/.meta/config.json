@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Errors in Fortran, which has no exceptions: reporting failures through status arguments with named error codes, the stat, errmsg and iostat arguments of Fortran's own statements, and error stop."
+}
