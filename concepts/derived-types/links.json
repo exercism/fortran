@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/derived_types/",
+    "description": "Fortran-lang: Derived types"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/structure-constructors.html",
+    "description": "Intel Fortran: Structure constructors"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Record_(computer_science)",
+    "description": "Wikipedia: Record (computer science)"
+  }
+]
