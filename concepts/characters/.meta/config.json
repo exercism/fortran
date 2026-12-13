@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Working with the single characters of a Fortran string: looping over them, their ASCII codes with iachar and achar, comparing them, changing case by arithmetic, and searching with scan and verify."
+}

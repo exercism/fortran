@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://en.wikipedia.org/wiki/ASCII",
+    "description": "Wikipedia: ASCII, with a table of character codes"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/IACHAR.html",
+    "description": "GNU Fortran manual: IACHAR"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/VERIFY.html",
+    "description": "GNU Fortran manual: VERIFY"
+  }
+]
