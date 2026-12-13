@@ -212,6 +212,19 @@
           "array-operations"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "lasagna-master",
+        "name": "Lasagna Master",
+        "uuid": "149fe5de-e88a-4ef3-8c78-4e1a077e8643",
+        "concepts": [
+          "subroutines"
+        ],
+        "prerequisites": [
+          "arrays",
+          "strings"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -791,6 +804,11 @@
       "uuid": "546bb3ba-7fa8-48fb-999e-6df4c5d0072c",
       "slug": "elemental-procedures",
       "name": "Elemental Procedures"
+    },
+    {
+      "uuid": "a5b96c39-b856-4586-930c-ef09917ef5f7",
+      "slug": "subroutines",
+      "name": "Subroutines"
     }
   ],
   "key_features": [
