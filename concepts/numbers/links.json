@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/variables/",
+    "description": "Fortran-lang: Variables, including the numeric types"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/Intrinsic-Procedures.html",
+    "description": "GNU Fortran manual: Intrinsic procedures"
+  },
+  {
+    "url": "https://floating-point-gui.de/",
+    "description": "The Floating-Point Guide: why 0.1 + 0.2 is not 0.3"
+  }
+]

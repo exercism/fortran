@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's integer, real and double precision types, their arithmetic, integer division, and the built-in functions to convert and round numbers, such as int, nint, floor, dble, mod and modulo."
+}
