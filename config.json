@@ -298,6 +298,18 @@
           "type-bound-procedures"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "hyperia-forex",
+        "name": "Hyperia Forex",
+        "uuid": "5450e008-6ae9-4854-93e1-2fcb6365c19b",
+        "concepts": [
+          "operator-overloading"
+        ],
+        "prerequisites": [
+          "derived-types"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -912,6 +924,11 @@
       "uuid": "7d7d6653-4517-43d4-b81b-1b8926a3337c",
       "slug": "type-extension",
       "name": "Type Extension"
+    },
+    {
+      "uuid": "9a1a7064-cc7f-46bd-b35f-fefe77a5c790",
+      "slug": "operator-overloading",
+      "name": "Operator Overloading"
     }
   ],
   "key_features": [
