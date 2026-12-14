@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Reading and writing files in Fortran: open and close with newunit, read and write lines with formats, detect errors and the end of a file with iostat, and ask about files with inquire."
+}
