@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Each Fortran number type comes in several kinds: name them with iso_fortran_env or choose them with selected_int_kind and selected_real_kind, find their limits with huge, tiny and epsilon, and check before an operation overflows."
+}

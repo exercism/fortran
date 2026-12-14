@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "hyperinflation_hits_hyperia.f90"
+    ],
+    "test": [
+      "hyperinflation_hits_hyperia_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "csharp/hyperinflation-hits-hyperia"
+  ],
+  "blurb": "Learn about kinds by keeping up with hyperinflation at the central bank of Hyperia."
+}

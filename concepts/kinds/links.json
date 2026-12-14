@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/ISO_005fFORTRAN_005fENV.html",
+    "description": "GNU Fortran: ISO_FORTRAN_ENV"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/SELECTED_005fREAL_005fKIND.html",
+    "description": "GNU Fortran: SELECTED_REAL_KIND"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/HUGE.html",
+    "description": "GNU Fortran: HUGE"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Integer_overflow",
+    "description": "Wikipedia: Integer overflow"
+  }
+]
