@@ -371,6 +371,19 @@
           "string-formatting"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "captains-log",
+        "name": "Captain's Log",
+        "uuid": "aa36fa19-f0dc-4e6f-b1a9-17ff1f94fcdf",
+        "concepts": [
+          "randomness"
+        ],
+        "prerequisites": [
+          "arrays",
+          "string-formatting"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1015,6 +1028,11 @@
       "uuid": "f27e2baa-7e73-4ac9-bd8b-a1c0f9f3ff4a",
       "slug": "kinds",
       "name": "Kinds"
+    },
+    {
+      "uuid": "8c6faff2-5711-4bba-8420-843d36c0e801",
+      "slug": "randomness",
+      "name": "Randomness"
     }
   ],
   "key_features": [
