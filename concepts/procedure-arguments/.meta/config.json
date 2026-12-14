@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Passing procedures as arguments in Fortran: interface blocks, abstract interfaces and the procedure declaration, so that one procedure can apply any function that fits."
+}

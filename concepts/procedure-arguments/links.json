@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/abstract-interface.html",
+    "description": "Intel Fortran: Abstract interfaces"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/procedure.html",
+    "description": "Intel Fortran: PROCEDURE declaration"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Higher-order_function",
+    "description": "Wikipedia: Higher-order function"
+  }
+]
