@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "wizards_and_warriors.f90"
+    ],
+    "test": [
+      "wizards_and_warriors_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "csharp/wizards-and-warriors"
+  ],
+  "blurb": "Learn about type extension by modelling the wizards and warriors of a role-playing game."
+}

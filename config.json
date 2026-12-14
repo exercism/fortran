@@ -286,6 +286,18 @@
           "derived-types"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "wizards-and-warriors",
+        "name": "Wizards and Warriors",
+        "uuid": "9c481b99-3572-4dba-9875-440e5bced74c",
+        "concepts": [
+          "type-extension"
+        ],
+        "prerequisites": [
+          "type-bound-procedures"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -895,6 +907,11 @@
       "uuid": "3a363a3e-d313-406f-8c0b-cfb1c4af2d7c",
       "slug": "type-bound-procedures",
       "name": "Type-Bound Procedures"
+    },
+    {
+      "uuid": "7d7d6653-4517-43d4-b81b-1b8926a3337c",
+      "slug": "type-extension",
+      "name": "Type Extension"
     }
   ],
   "key_features": [

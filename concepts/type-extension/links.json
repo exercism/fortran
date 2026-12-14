@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/oop_features_in_fortran/",
+    "description": "Fortran-lang: Putting Fortran's object-related features to practical use"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/type-extension.html",
+    "description": "Intel Fortran: Type extension"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/select-type.html",
+    "description": "Intel Fortran: SELECT TYPE"
+  }
+]

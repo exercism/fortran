@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Type extension builds new types on existing ones: extend a type, override its bindings, define abstract types with deferred bindings, and use polymorphic class values with select type."
+}
