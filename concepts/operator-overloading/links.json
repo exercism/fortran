@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/define-generic-operators.html",
+    "description": "Intel Fortran: Defining generic operators"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/define-generic-assignment.html",
+    "description": "Intel Fortran: Defining generic assignment"
+  },
+  {
+    "url": "https://fortran-lang.org/learn/oop_features_in_fortran/object_based_programming_techniques/",
+    "description": "Fortran-lang: Object-based programming techniques"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Operator_overloading",
+    "description": "Wikipedia: Operator overloading"
+  }
+]

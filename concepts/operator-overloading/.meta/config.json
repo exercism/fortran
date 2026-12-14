@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Operator overloading gives operators such as + and == a meaning for your own types, through interface blocks: overload existing operators, define new ones such as .dot., define assignment, and write generic interfaces."
+}

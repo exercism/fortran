@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "hyperia_forex.f90"
+    ],
+    "test": [
+      "hyperia_forex_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "csharp/hyperia-forex"
+  ],
+  "blurb": "Learn about operator overloading by introducing a second currency to the bank of Hyperia."
+}
