@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://fortran-lang.org/learn/quickstart/derived_types/#type-bound-procedures",
+    "description": "Fortran-lang: Type-bound procedures"
+  },
+  {
+    "url": "https://fortran-lang.org/learn/oop_features_in_fortran/",
+    "description": "Fortran-lang: Putting Fortran's object-related features to practical use"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/type-bound-procedures.html",
+    "description": "Intel Fortran: Type-bound procedures"
+  }
+]

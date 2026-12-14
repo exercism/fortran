@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "ellens_alien_game.f90"
+    ],
+    "test": [
+      "ellens_alien_game_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "cpp/ellens-alien-game"
+  ],
+  "blurb": "Learn about type-bound procedures by programming the aliens in Ellen's game."
+}

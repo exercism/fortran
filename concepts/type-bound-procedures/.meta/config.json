@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Type-bound procedures attach procedures to a derived type: bind them in the type, receive the passed object with class, call them with %, and hide data in private components."
+}
