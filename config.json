@@ -274,6 +274,18 @@
           "subroutines"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "ellens-alien-game",
+        "name": "Ellen's Alien Game",
+        "uuid": "a37a19dd-edcc-45ce-9c08-a4c3ac42c56c",
+        "concepts": [
+          "type-bound-procedures"
+        ],
+        "prerequisites": [
+          "derived-types"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -878,6 +890,11 @@
       "uuid": "4fac36d3-5423-4ad9-bfcc-da4d720a014f",
       "slug": "derived-types",
       "name": "Derived Types"
+    },
+    {
+      "uuid": "3a363a3e-d313-406f-8c0b-cfb1c4af2d7c",
+      "slug": "type-bound-procedures",
+      "name": "Type-Bound Procedures"
     }
   ],
   "key_features": [
