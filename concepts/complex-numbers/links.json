@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/CMPLX.html",
+    "description": "GNU Fortran: CMPLX"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/ATAN2.html",
+    "description": "GNU Fortran: ATAN2"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Complex_number",
+    "description": "Wikipedia: Complex number"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Euler%27s_formula",
+    "description": "Wikipedia: Euler's formula"
+  }
+]
