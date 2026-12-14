@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "election_day.f90"
+    ],
+    "test": [
+      "election_day_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "go/election-day"
+  ],
+  "blurb": "Learn about pointers by counting the votes in a school election."
+}

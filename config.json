@@ -310,6 +310,19 @@
           "derived-types"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "election-day",
+        "name": "Election Day",
+        "uuid": "96c23a04-f607-4d22-a8fb-d1ba92d0cd9c",
+        "concepts": [
+          "pointers"
+        ],
+        "prerequisites": [
+          "derived-types",
+          "string-formatting"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -929,6 +942,11 @@
       "uuid": "9a1a7064-cc7f-46bd-b35f-fefe77a5c790",
       "slug": "operator-overloading",
       "name": "Operator Overloading"
+    },
+    {
+      "uuid": "75a0237e-e38c-48ba-8a08-8f9ba398285a",
+      "slug": "pointers",
+      "name": "Pointers"
     }
   ],
   "key_features": [
