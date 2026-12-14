@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/pointer-fortran.html",
+    "description": "Intel Fortran: POINTER"
+  },
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/pointer-assignments.html",
+    "description": "Intel Fortran: Pointer assignments"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/ASSOCIATED.html",
+    "description": "GNU Fortran: ASSOCIATED"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)",
+    "description": "Wikipedia: Pointer (computer programming)"
+  }
+]

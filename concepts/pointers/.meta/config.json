@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Pointers refer to other variables: declare pointers and targets, associate them with =>, test them with associated, disassociate them with null(), and allocate new targets."
+}
