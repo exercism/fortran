@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/recursive.html",
+    "description": "Intel Fortran: RECURSIVE"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Recursion_(computer_science)",
+    "description": "Wikipedia: Recursion (computer science)"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Tail_call",
+    "description": "Wikipedia: Tail call"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "A recursive function calls itself: declare it recursive, name its result with a result clause, give it base cases and recursive cases, and know when a loop is the better choice."
+}

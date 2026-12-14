@@ -323,6 +323,18 @@
           "string-formatting"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "pipers-pie",
+        "name": "Piper's Pie",
+        "uuid": "8e3625e8-e524-4a36-bbef-22efe09620d3",
+        "concepts": [
+          "recursion"
+        ],
+        "prerequisites": [
+          "loops"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -947,6 +959,11 @@
       "uuid": "75a0237e-e38c-48ba-8a08-8f9ba398285a",
       "slug": "pointers",
       "name": "Pointers"
+    },
+    {
+      "uuid": "0c8bc8ca-3863-4fe3-9cd7-518f9d162f69",
+      "slug": "recursion",
+      "name": "Recursion"
     }
   ],
   "key_features": [
