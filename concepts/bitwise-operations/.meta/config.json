@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran manipulates the bits of integers with intrinsic functions: iand, ior, ieor and not combine them, shiftl and shiftr move them, btest, ibset and ibclr work on single bits, and popcnt counts them."
+}

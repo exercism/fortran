@@ -335,6 +335,18 @@
           "loops"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "secrets",
+        "name": "Secrets",
+        "uuid": "72b8710e-4b9e-423c-b6bf-be71d3580ace",
+        "concepts": [
+          "bitwise-operations"
+        ],
+        "prerequisites": [
+          "numbers"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -964,6 +976,11 @@
       "uuid": "0c8bc8ca-3863-4fe3-9cd7-518f9d162f69",
       "slug": "recursion",
       "name": "Recursion"
+    },
+    {
+      "uuid": "53f89363-f0df-4dc0-ab28-cc89af2f5e34",
+      "slug": "bitwise-operations",
+      "name": "Bitwise Operations"
     }
   ],
   "key_features": [
