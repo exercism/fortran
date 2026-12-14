@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/RANDOM_005fNUMBER.html",
+    "description": "GNU Fortran: RANDOM_NUMBER"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/RANDOM_005fSEED.html",
+    "description": "GNU Fortran: RANDOM_SEED"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle",
+    "description": "Wikipedia: Fisher-Yates shuffle"
+  }
+]

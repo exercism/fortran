@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran's random_number subroutine gives uniform random reals: scale them to other ranges, turn them into random integers and choices, shuffle arrays, and set the seed with random_seed."
+}
