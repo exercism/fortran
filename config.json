@@ -359,6 +359,18 @@
           "numbers"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "hyperinflation-hits-hyperia",
+        "name": "Hyperinflation Hits Hyperia",
+        "uuid": "fd8cb2d8-126e-460a-9af1-2e1b23cf3154",
+        "concepts": [
+          "kinds"
+        ],
+        "prerequisites": [
+          "string-formatting"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -998,6 +1010,11 @@
       "uuid": "495caaa4-d972-49bf-8984-67e040ade480",
       "slug": "complex-numbers",
       "name": "Complex Numbers"
+    },
+    {
+      "uuid": "f27e2baa-7e73-4ac9-bd8b-a1c0f9f3ff4a",
+      "slug": "kinds",
+      "name": "Kinds"
     }
   ],
   "key_features": [
