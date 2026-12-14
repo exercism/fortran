@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/IAND.html",
+    "description": "GNU Fortran: IAND"
+  },
+  {
+    "url": "https://gcc.gnu.org/onlinedocs/gfortran/SHIFTR.html",
+    "description": "GNU Fortran: SHIFTR"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Bitwise_operation",
+    "description": "Wikipedia: Bitwise operation"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Two%27s_complement",
+    "description": "Wikipedia: Two's complement"
+  }
+]
