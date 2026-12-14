@@ -32,7 +32,7 @@ Teach the `arrays` concept: reading, copying and building one-dimensional arrays
 
 ## Notes for maintainers
 
-- Adapted from `julia/elyses-enchantments`, following the Scheme track's adaptation in `scheme_scratch`, which keeps Julia's tasks 1 and 2 and replaces those that insert and remove cards.
+- Adapted from `julia/elyses-enchantments`, following the Scheme track's adaptation, `scheme/elyses-enchantments`, which keeps Julia's tasks 1 and 2 and replaces those that insert and remove cards.
   Julia's "top of the stack" is the end of the array, and so it is here.
 - Scheme's `set-card!` and `swap-top-and-bottom!` change the stack in place.
   Here `set_card` and `swap_top_and_bottom` return a new stack, since the `subroutines` concept, with `intent(inout)`, comes later.
