@@ -1,0 +1,7 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "contributors": [],
+  "blurb": "Fortran has a built-in complex type: declare it with a kind, build values with cmplx, take them apart with real, aimag, abs and conjg, and use polar form for rotations in the plane."
+}

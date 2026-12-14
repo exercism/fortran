@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "colinleach"
+  ],
+  "files": {
+    "solution": [
+      "tracking_turntable.f90"
+    ],
+    "test": [
+      "tracking_turntable_test.f90"
+    ],
+    "exemplar": [
+      ".meta/exemplar.f90"
+    ]
+  },
+  "forked_from": [
+    "julia/tracking-turntable"
+  ],
+  "blurb": "Learn about complex numbers by moving the needle of a turntable between tracks."
+}
