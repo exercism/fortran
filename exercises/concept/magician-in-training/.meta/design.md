@@ -25,8 +25,7 @@ Teach the `allocatable-arrays` concept: changing the size of an allocatable arra
 
 ## Prerequisites
 
-- `subroutines`: `intent(inout)` arguments, which change the caller's array in place.
-- `array-operations`: `count`, for task 4; and through it `arrays`, with sections and constructors.
+- `array-operations`: `count` and whole-array comparison, for task 4; and through it `subroutines`, for `intent(inout)` arguments, which change the caller's array in place, and `arrays`, with sections and constructors.
 
 ## Notes for maintainers
 

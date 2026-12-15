@@ -81,18 +81,6 @@
         "status": "wip"
       },
       {
-        "slug": "interest-is-interesting",
-        "name": "Interest is Interesting",
-        "uuid": "11fcbeff-2d13-4d4e-9538-29d296aa5147",
-        "concepts": [
-          "loops"
-        ],
-        "prerequisites": [
-          "conditionals"
-        ],
-        "status": "wip"
-      },
-      {
         "slug": "log-levels",
         "name": "Log Levels",
         "uuid": "d23e3287-7925-4da8-b50d-e7e342921d3b",
@@ -105,6 +93,18 @@
         "status": "wip"
       },
       {
+        "slug": "interest-is-interesting",
+        "name": "Interest is Interesting",
+        "uuid": "11fcbeff-2d13-4d4e-9538-29d296aa5147",
+        "concepts": [
+          "loops"
+        ],
+        "prerequisites": [
+          "strings"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "squeaky-clean",
         "name": "Squeaky Clean",
         "uuid": "d2f1023a-466c-4462-934a-1f8f1d6607c0",
@@ -112,7 +112,6 @@
           "characters"
         ],
         "prerequisites": [
-          "strings",
           "loops"
         ],
         "status": "wip"
@@ -125,19 +124,7 @@
           "select-case"
         ],
         "prerequisites": [
-          "strings"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "party-robot",
-        "name": "Party Robot",
-        "uuid": "9a06ad8a-c701-48fa-ac4c-1169abc2c96b",
-        "concepts": [
-          "string-formatting"
-        ],
-        "prerequisites": [
-          "strings"
+          "loops"
         ],
         "status": "wip"
       },
@@ -154,6 +141,31 @@
         "status": "wip"
       },
       {
+        "slug": "lasagna-master",
+        "name": "Lasagna Master",
+        "uuid": "149fe5de-e88a-4ef3-8c78-4e1a077e8643",
+        "concepts": [
+          "subroutines"
+        ],
+        "prerequisites": [
+          "arrays",
+          "select-case"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "lillys-lasagna-leftovers",
+        "name": "Lilly's Lasagna Leftovers",
+        "uuid": "453f783f-6d46-4e59-94e9-8707db9cf009",
+        "concepts": [
+          "optional-arguments"
+        ],
+        "prerequisites": [
+          "subroutines"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "bird-watcher",
         "name": "Bird Watcher",
         "uuid": "1e022ecc-f8ac-40b1-b748-30355e463ef6",
@@ -161,7 +173,19 @@
           "array-operations"
         ],
         "prerequisites": [
-          "arrays"
+          "subroutines"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "magician-in-training",
+        "name": "Magician in Training",
+        "uuid": "5a2add5c-af74-4760-83be-408389143f2c",
+        "concepts": [
+          "allocatable-arrays"
+        ],
+        "prerequisites": [
+          "array-operations"
         ],
         "status": "wip"
       },
@@ -173,7 +197,7 @@
           "array-masks"
         ],
         "prerequisites": [
-          "array-operations"
+          "allocatable-arrays"
         ],
         "status": "wip"
       },
@@ -185,7 +209,7 @@
           "multi-dimensional-arrays"
         ],
         "prerequisites": [
-          "array-operations"
+          "allocatable-arrays"
         ],
         "status": "wip"
       },
@@ -209,45 +233,19 @@
           "elemental-procedures"
         ],
         "prerequisites": [
-          "array-operations"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "lasagna-master",
-        "name": "Lasagna Master",
-        "uuid": "149fe5de-e88a-4ef3-8c78-4e1a077e8643",
-        "concepts": [
-          "subroutines"
-        ],
-        "prerequisites": [
-          "arrays",
-          "strings"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "lillys-lasagna-leftovers",
-        "name": "Lilly's Lasagna Leftovers",
-        "uuid": "453f783f-6d46-4e59-94e9-8707db9cf009",
-        "concepts": [
-          "optional-arguments"
-        ],
-        "prerequisites": [
-          "subroutines"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "magician-in-training",
-        "name": "Magician in Training",
-        "uuid": "5a2add5c-af74-4760-83be-408389143f2c",
-        "concepts": [
           "allocatable-arrays"
         ],
+        "status": "wip"
+      },
+      {
+        "slug": "party-robot",
+        "name": "Party Robot",
+        "uuid": "9a06ad8a-c701-48fa-ac4c-1169abc2c96b",
+        "concepts": [
+          "string-formatting"
+        ],
         "prerequisites": [
-          "subroutines",
-          "array-operations"
+          "allocatable-arrays"
         ],
         "status": "wip"
       },
@@ -259,7 +257,7 @@
           "errors"
         ],
         "prerequisites": [
-          "subroutines"
+          "string-formatting"
         ],
         "status": "wip"
       },
@@ -271,7 +269,7 @@
           "derived-types"
         ],
         "prerequisites": [
-          "subroutines"
+          "string-formatting"
         ],
         "status": "wip"
       },
@@ -319,8 +317,7 @@
           "pointers"
         ],
         "prerequisites": [
-          "derived-types",
-          "string-formatting"
+          "derived-types"
         ],
         "status": "wip"
       },
@@ -380,7 +377,6 @@
           "randomness"
         ],
         "prerequisites": [
-          "arrays",
           "string-formatting"
         ],
         "status": "wip"
@@ -910,14 +906,14 @@
       "name": "Conditionals"
     },
     {
-      "uuid": "ba267bb1-1a88-4003-84a8-5f6ea23e7aed",
-      "slug": "loops",
-      "name": "Loops"
-    },
-    {
       "uuid": "8f079683-8f23-44fe-a45d-a31e2b2140cc",
       "slug": "strings",
       "name": "Strings"
+    },
+    {
+      "uuid": "ba267bb1-1a88-4003-84a8-5f6ea23e7aed",
+      "slug": "loops",
+      "name": "Loops"
     },
     {
       "uuid": "26390c6a-dad5-4036-92db-502945e74aba",
@@ -930,19 +926,29 @@
       "name": "Select Case"
     },
     {
-      "uuid": "12b36936-3a7c-4d47-917d-1babe69271df",
-      "slug": "string-formatting",
-      "name": "String Formatting"
-    },
-    {
       "uuid": "b3623d9e-0e2e-42b4-b845-e659fd962160",
       "slug": "arrays",
       "name": "Arrays"
     },
     {
+      "uuid": "a5b96c39-b856-4586-930c-ef09917ef5f7",
+      "slug": "subroutines",
+      "name": "Subroutines"
+    },
+    {
+      "uuid": "9cdb1c81-bde1-4210-8e01-4e158b6030b4",
+      "slug": "optional-arguments",
+      "name": "Optional Arguments"
+    },
+    {
       "uuid": "0acc8875-4d9d-4afc-96a1-65d4f27344d0",
       "slug": "array-operations",
       "name": "Array Operations"
+    },
+    {
+      "uuid": "28109758-0f40-4867-b4bd-a7a882683780",
+      "slug": "allocatable-arrays",
+      "name": "Allocatable Arrays"
     },
     {
       "uuid": "e3728011-e0ac-4e64-8b44-712ae15daf99",
@@ -965,19 +971,9 @@
       "name": "Elemental Procedures"
     },
     {
-      "uuid": "a5b96c39-b856-4586-930c-ef09917ef5f7",
-      "slug": "subroutines",
-      "name": "Subroutines"
-    },
-    {
-      "uuid": "9cdb1c81-bde1-4210-8e01-4e158b6030b4",
-      "slug": "optional-arguments",
-      "name": "Optional Arguments"
-    },
-    {
-      "uuid": "28109758-0f40-4867-b4bd-a7a882683780",
-      "slug": "allocatable-arrays",
-      "name": "Allocatable Arrays"
+      "uuid": "12b36936-3a7c-4d47-917d-1babe69271df",
+      "slug": "string-formatting",
+      "name": "String Formatting"
     },
     {
       "uuid": "0b6829c0-1faf-41ca-a6ad-83567f99b2ee",

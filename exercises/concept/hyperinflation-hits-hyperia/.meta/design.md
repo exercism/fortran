@@ -16,7 +16,7 @@ Teach the `kinds` concept: kind parameters, the named kinds of `iso_fortran_env`
 ## Out of scope
 
 - `selected_int_kind`, `tiny`, `epsilon`, `int(x, kind)` and `real(x, kind)`, and the kinds of `logical` and `character`, which are in the introduction or `about.md` but not needed by any task.
-- Arrays and loops, which are not up the prerequisite chain.
+- Arrays and loops, which are up the prerequisite chain, but which no task needs.
 - Overflow of sums, and of negative numbers: every amount is at least 1.
 
 ## Concepts

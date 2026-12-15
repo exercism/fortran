@@ -47,13 +47,13 @@ Each call waits for the one it made to return, then finishes its own addition.
 
 ### `recursive` and `result`
 
-Two things in the first line of `sum_to` are new.
+A function that calls itself needs two things in its first line: the `recursive` keyword, which is new, and a `result` clause.
 
 In Fortran 2008, a function may call itself only if it is declared `recursive`.
 Without the keyword, GFortran stops with the error `Function 'sum_to' at (1) cannot be called recursively, as it is not RECURSIVE`.
 
-The functions in earlier concepts set their result by assigning to the function's own name.
-A `result` clause gives the result variable a name of its own, and leaves the function's name free for calls: here `total` holds the result, and `sum_to(n - 1)` is a call.
+The `result` clause is the one from the [Strings concept][concept-strings].
+It gives the result variable a name of its own, and leaves the function's name free for calls: here `total` holds the result, and `sum_to(n - 1)` is a call.
 Without the clause, GFortran rejects the call.
 
 The type can go at the start of the line, as in `recursive integer function`, or be declared on the result variable instead:
@@ -95,4 +95,5 @@ Recursive definitions can also grow very quickly.
 A default `integer` holds values up to 2147483647, as the [Numbers concept][concept-numbers] explains, so `12!` is the largest factorial it can hold.
 
 [concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
+[concept-strings]: https://exercism.org/tracks/fortran/concepts/strings
 [concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers

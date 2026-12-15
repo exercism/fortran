@@ -15,8 +15,8 @@ Teach the `multi-dimensional-arrays` concept: building matrices with `reshape`, 
 ## Out of scope
 
 - Arrays of more than two dimensions, `maxloc` on a matrix, and nested loops over a matrix, which are in `about.md` only.
-- Rendering the matrix as a string, Julia's task 5, since strings are not up this concept's prerequisite chain: a new task 5 practises `transpose` instead.
-- Changing the logo in place, Julia's `frown!`, which needs `intent(inout)` from the `subroutines` concept.
+- Rendering the matrix as a string, Julia's task 5, which practises strings more than matrices: a new task 5 practises `transpose` instead.
+- Changing the logo in place, Julia's `frown!`, with `intent(inout)` from the `subroutines` concept: every task is a function.
 - `merge`, which belongs to the `array-masks` concept: since every dot is `1`, task 4 multiplies by the counts instead.
 
 ## Concepts
@@ -25,7 +25,8 @@ Teach the `multi-dimensional-arrays` concept: building matrices with `reshape`, 
 
 ## Prerequisites
 
-- `array-operations`: whole-array arithmetic and reductions with `dim`; and through it `arrays`, `loops`, `conditionals`, `numbers`, `booleans` and `basics`.
+- `allocatable-arrays`, and through it `array-operations`, for whole-array arithmetic and reductions, `arrays`, `loops`, `conditionals`, `numbers`, `booleans` and `basics`.
+  No task needs an allocatable array; `allocatable-arrays` is a prerequisite only because of the order of the syllabus.
 
 ## Notes for maintainers
 

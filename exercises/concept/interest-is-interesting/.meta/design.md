@@ -23,7 +23,8 @@ Teach the `loops` concept: repeating statements with `do` loops.
 
 ## Prerequisites
 
-- `conditionals`: `if` with `else if` for the interest bands, and comparisons for the loop condition; and through it `numbers`, `booleans` and `basics`.
+- `strings`, and through it `conditionals`, for `if` with `else if` in the interest bands and comparisons in the loop condition, `numbers`, `booleans` and `basics`.
+  No task needs strings; `strings` is a prerequisite only because the syllabus is a single line up to `loops`.
 
 ## Notes for maintainers
 

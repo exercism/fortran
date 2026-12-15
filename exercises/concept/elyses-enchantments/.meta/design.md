@@ -28,7 +28,7 @@ Teach the `arrays` concept: reading, copying and building one-dimensional arrays
 
 ## Prerequisites
 
-- `loops`: counted `do` loops and `exit`; and through it `conditionals`, `numbers`, `booleans` and `basics`.
+- `loops`: counted `do` loops and `exit`; and through it `strings`, `conditionals`, `numbers`, `booleans` and `basics`.
 
 ## Notes for maintainers
 

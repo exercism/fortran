@@ -24,9 +24,7 @@ Teach the `characters` concept: working with the single characters of a string.
 
 ## Prerequisites
 
-- `strings`: substrings, `//` and deferred-length results.
-- `loops`: counted `do` loops.
-- Through them, `conditionals`, `numbers`, `booleans` and `basics`.
+- `loops`: counted `do` loops; and through it `strings`, for substrings, `//` and deferred-length results, `conditionals`, `numbers`, `booleans` and `basics`.
 
 ## Notes for maintainers
 

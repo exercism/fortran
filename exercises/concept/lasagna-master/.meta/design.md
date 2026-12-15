@@ -31,7 +31,8 @@ Teach the `subroutines` concept: writing the body of subroutines that pass resul
 ## Prerequisites
 
 - `arrays`: indexing, `size`, assumed-shape arguments and loops over an array.
-- `strings`: `character(len=*)` arguments and comparing strings with `==`.
+- `select-case`, and through it `strings`, for `character(len=*)` arguments and comparing strings with `==`.
+  No task needs `select case`; `select-case` is a prerequisite only because of the order of the syllabus.
 
 ## Notes for maintainers
 

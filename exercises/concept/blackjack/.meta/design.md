@@ -23,7 +23,8 @@ Teach the `select-case` concept: choosing a block with `select case`.
 
 ## Prerequisites
 
-- `strings`: `character(len=*)` arguments and string literals; and through it `conditionals`, for the `if` inside a `case`, `numbers`, `booleans` and `basics`.
+- `loops`, and through it `strings`, for `character(len=*)` arguments and string literals, `conditionals`, for the `if` inside a `case`, `numbers`, `booleans` and `basics`.
+  No task needs a loop; `loops` is a prerequisite only because of the order of the syllabus.
 
 ## Notes for maintainers
 
