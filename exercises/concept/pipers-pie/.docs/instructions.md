@@ -30,7 +30,7 @@ The factorial of `n`, written `n!`, is defined as:
 n! = 1 × 2 × 3 × ... × n
 ```
 
-Complete the function `factorial`, which takes an `integer`, `n`, and returns its factorial, an `integer`.
+Complete the `factorial` function, which takes an `integer`, `n`, and returns its factorial, an `integer`.
 `n` is never negative, and never more than `12`, since `13!` is too large for a default `integer`.
 
 ```fortran
@@ -48,7 +48,7 @@ n!! = 1 × 3 × 5 × ... × n   for odd n
 n!! = 2 × 4 × 6 × ... × n   for even n
 ```
 
-Complete the function `double_factorial`, which takes an `integer`, `n`, and returns its double factorial, an `integer`.
+Complete the `double_factorial` function, which takes an `integer`, `n`, and returns its double factorial, an `integer`.
 `n` is never negative, and never more than `19`.
 
 ```fortran
@@ -60,7 +60,7 @@ double_factorial(6)
 
 ## 3. Piper's pi
 
-Complete the function `pipers_pi`, which takes an `integer`, `limit`, and returns an approximation of π, a `double precision` number.
+Complete the `pipers_pi` function, which takes an `integer`, `limit`, and returns an approximation of π, a `double precision` number.
 It sums the terms of the formula for `k` from `0` to `limit`, instead of to infinity, and doubles the sum.
 `limit` is never negative, and never more than `9`, since the formula then needs `(2 × 9 + 1)!!`, which is `19!!`, the largest that task 2 handles.
 

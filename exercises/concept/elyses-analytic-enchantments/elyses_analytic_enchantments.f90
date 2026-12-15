@@ -21,9 +21,9 @@ contains
   ! Task 3
   function odd_cards(stack) result(odds)
     integer, intent(in) :: stack(:)
-    integer :: odds(count(mod(stack, 2) /= 0))
+    integer, allocatable :: odds(:)
 
-    odds = -1 ! Replace this line with your implementation
+    odds = [-1] ! Replace this line with your implementation
   end function odd_cards
 
   ! Task 4

@@ -45,12 +45,9 @@ contains
   function random_stardates(n) result(stardates)
     integer, intent(in) :: n
     double precision :: stardates(n)
-    integer :: i
 
     call random_number(stardates)
-    do i = 1, n
-      stardates(i) = 41000.0d0 + 1000.0d0 * stardates(i)
-    end do
+    stardates = 41000.0d0 + 1000.0d0 * stardates
   end function random_stardates
 
   ! Task 6

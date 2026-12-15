@@ -64,5 +64,4 @@ The function passed must match the interface: the same number of arguments, with
 The names of the arguments do not matter.
 Otherwise, the call is a compile error.
 
-A function with the `elemental` prefix cannot be passed, and neither can most built-in functions.
-Write an ordinary function to pass instead.
+Most built-in functions cannot be passed: write an ordinary function that calls them, and pass that instead.

@@ -2,7 +2,7 @@
 
 ## General
 
-- The `interface` blocks are already written: each one tells the compiler which function to call for an operator, so that `a + b` calls `add_amounts(a, b)`.
+- The `interface` blocks of tasks 1 to 6 are already written: each one tells the compiler which function to call for an operator, so that `a + b` calls `add_amounts(a, b)`.
 - Each function receives the operands as ordinary arguments: the left operand first, then the right one.
 - `%` picks out a component, as in the [Derived Types concept][concept-derived-types], and the structure constructor `currency_amount(cents, currency)` builds the result.
 
@@ -20,7 +20,7 @@
 
 - Add or subtract the cents, and give the result the currency of the first amount.
 
-## 4. Multiply and divide currency amounts
+## 4. Multiply currency amounts
 
 - An `integer` multiplied by a `double precision` number gives a `double precision` result, as the [Numbers concept][concept-numbers] explains.
 - The `nint` function, from the [Numbers concept][concept-numbers], rounds to the nearest integer, with halves away from zero.
@@ -35,6 +35,12 @@
 
 - Compare the currency of the amount with the currency asked for, using an `if` block from the [Conditionals concept][concept-conditionals].
 - When the result is in US Dollars, make one of the two numbers `double precision` before dividing, for example with `dble`, or the division drops the fraction before `nint` can round it.
+
+## 7. Check if a price is affordable
+
+- The `interface` blocks of `<` and `>` show the form that yours needs, and `amount_less` shows the form of its function.
+- The operators that you have already written can do the comparison.
+- Take care with `.not. (a > b)`: what does it give for amounts in different currencies?
 
 [concept-booleans]: https://exercism.org/tracks/fortran/concepts/booleans
 [concept-conditionals]: https://exercism.org/tracks/fortran/concepts/conditionals

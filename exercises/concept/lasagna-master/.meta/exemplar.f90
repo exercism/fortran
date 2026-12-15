@@ -19,7 +19,7 @@ contains
     integer :: i
 
     noodles = 0
-    sauce = 0d0
+    sauce = 0.0d0
     do i = 1, size(layers)
       if (layers(i) == "noodles") then
         noodles = noodles + 50
@@ -45,7 +45,7 @@ contains
     integer :: i
 
     do i = 1, size(amounts)
-      scaled(i) = amounts(i) * portions / 2d0
+      scaled(i) = amounts(i) * portions / 2.0d0
     end do
   end subroutine scale_recipe
 

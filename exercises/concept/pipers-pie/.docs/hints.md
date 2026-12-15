@@ -3,6 +3,7 @@
 ## General
 
 - A function that calls itself needs the `recursive` keyword and a `result` clause in its first line, as in the introduction.
+- If the compiler reports only `Unclassifiable statement` at the recursive call, check that both are there.
 - Each function needs a base case, which returns an answer directly, and a recursive case, which calls the function on a smaller number.
 - An `if` block, from the [Conditionals concept][concept-conditionals], chooses between the base case and the recursive case.
 

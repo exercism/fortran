@@ -56,6 +56,8 @@ As the [Numbers concept][concept-numbers] explains, check instead that their dif
 abs((0.1d0 + 0.2d0) - 0.3d0) < 1d-12  ! => .true.
 ```
 
+GFortran warns about such a comparison: `Equality comparison for REAL(8) at (1) [-Wcompare-reals]`.
+
 `==` and the other operators also compare strings, which the [Strings concept][concept-strings] introduces.
 
 ### Precedence

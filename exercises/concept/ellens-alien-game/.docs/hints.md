@@ -2,7 +2,7 @@
 
 ## General
 
-- The bindings and the passed objects are already declared: inside each procedure, `self` is the alien that the procedure was called on.
+- The bindings and the passed objects of tasks 1 to 5 are already declared: inside each procedure, `self` is the alien that the procedure was called on.
 - `%` picks out a component of `self`, as it does for any value of a derived type, from the [Derived Types concept][concept-derived-types].
 
 ## 1. Create an alien
@@ -31,8 +31,17 @@
 - `other` is an alien too, so its components can be read with `%` as well, since `collision_detection` is in the same module as the type.
 - `.and.`, from the [Booleans concept][concept-booleans], combines two comparisons.
 
+## 6. Move a fleet
+
+- A binding is a line in the `contains` part of the type, and its subroutine goes with the other procedures of the module.
+- `teleport` has the form that `move_by` needs: a passed object declared with `class`, and two `integer` arguments.
+- Procedures of the type can call each other through `self`, so `move_by` can use `teleport`.
+- `aliens(i)` is a single alien, so `%` can follow it directly, as in `aliens(i)%get_health()`.
+- A counted `do` loop, from the [Loops concept][concept-loops], visits each alien in the array.
+
 [concept-arrays]: https://exercism.org/tracks/fortran/concepts/arrays
 [concept-booleans]: https://exercism.org/tracks/fortran/concepts/booleans
 [concept-derived-types]: https://exercism.org/tracks/fortran/concepts/derived-types
+[concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
 [concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers
 [concept-subroutines]: https://exercism.org/tracks/fortran/concepts/subroutines

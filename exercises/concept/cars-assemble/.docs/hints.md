@@ -14,7 +14,7 @@
 ## 2. Calculate the production rate per hour
 
 - The production at speed `1` is a constant: a `parameter`, from the [Basics concept][concept-basics], gives it a name.
-- Multiply the production without faults by the success rate from task 1.
+- First work out how many cars the line produces in total, including the faulty ones, then multiply by the success rate from task 1.
 - Multiplying an `integer` by a `double precision` gives a `double precision`, as in the [Numbers concept][concept-numbers].
 
 ## 3. Calculate the number of working cars produced per minute

@@ -42,7 +42,7 @@ contains
     real(salary_kind), intent(in) :: salary
     real(salary_kind), intent(in) :: multiplier
     character(len=:), allocatable :: display
-    character(len=60) :: buffer
+    character(len=320) :: buffer
 
     if (salary > huge(salary) / multiplier) then
       display = "*** Much Too Big ***"

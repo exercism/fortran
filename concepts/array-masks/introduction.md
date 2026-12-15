@@ -10,9 +10,10 @@ a = [3, 8, 5, 2, 9, 4]
 a > 4                   ! => [.false., .true., .true., .false., .true., .false.]
 ```
 
-Most built-in functions, such as `mod`, also work on every element of an array, and `.and.`, `.or.` and `.not.` combine masks element by element:
+Many built-in functions, such as `mod`, also work on every element of an array, and `.and.`, `.or.` and `.not.` combine masks element by element:
 
 ```fortran
+mod(a, 3)               ! => [0, 2, 2, 2, 0, 1]
 a > 2 .and. a < 9       ! => [.true., .true., .true., .false., .false., .true.]
 ```
 

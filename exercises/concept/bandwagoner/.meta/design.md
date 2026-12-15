@@ -42,6 +42,9 @@ Teach the `derived-types` concept: defining types with components, building valu
   Hence `head_coach`, `season` and `club`.
 - F#'s `replaceCoach` returns a new record; here `replace_coach` is a subroutine that changes its `intent(inout)` argument, which is the usual way in Fortran.
 - F#'s `isSameTeam` uses the record's built-in equality; Fortran has none, so `is_same_team` compares every component, and has a test for each.
-  The stub returns `.false.`, so the five tests that expect `.false.` pass on the stub; the two that expect `.true.` fail.
+  The stub returns `.false.`, so the five tests that expect `.false.` pass on the stub; the three that expect `.true.` fail.
+  The last of those checks `replace_coach` from task 4: only `is_same_team` can show that the name and the stats did not change.
   The same is true of the two `.false.` tests of task 6.
+- The descriptions of teams are too long for a failure message, which is cut to 80 characters, so their tests compare only an excerpt of each string, made by `test_excerpt` in the test program: 22 characters around the first difference.
+  `party-robot` has the same helper.
 - Two tests check the lengths of descriptions, since `assert_equal` ignores blanks at the end of a string.

@@ -8,7 +8,7 @@ C, Java and Go do not.
 
 ## Why
 
-The [Derived Types concept][concept-derived-types] showed that `==` and `+` do not work on a derived type: `a == b` is a compile error.
+The [Derived Types concept][concept-derived-types] showed that `==` does not work on a derived type: `a == b` is a compile error, and so is `a + b`.
 Fortran does not guess what "equal" or "sum" should mean for your type, but lets you say.
 
 With a type for vectors, and a function to add two of them, these lines do the same thing:
@@ -148,7 +148,7 @@ end function vectors_differ
 Each comparison has an older spelling: `.eq.` for `==`, `.ne.` for `/=`, `.lt.` for `<`, `.le.` for `<=`, `.gt.` for `>` and `.ge.` for `>=`.
 Each pair is one operator, so overloading `==` also makes `a .eq. b` work.
 
-For a type with `real` components, think twice before comparing them with `==`: GFortran warns about it with `-Wall`, since a real from a calculation is rarely exact.
+For a type with `real` components, think twice before comparing them with `==`: GFortran warns about it with `-Wextra`, since a real from a calculation is rarely exact.
 The [Numbers concept][concept-numbers] explains why.
 
 ## Defined operators

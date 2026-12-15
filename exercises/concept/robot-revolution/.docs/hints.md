@@ -22,14 +22,14 @@
 - A section picks out the second column of the orientation matrix.
 - The dot product of two vectors of length 1 is 1 when they point the same way.
   The second column already has length 1, but `direction` may not.
-- Compare the result with 1 using a tolerance, as in the [Numbers concept][concept-numbers].
+- Compare the result with 1 using a tolerance, as in the [Conditionals concept][concept-conditionals].
 
 ## 4. Find the robot's body coordinates
 
 - `position` must be added to every column of `orientation`.
-- `spread` can repeat `position` as each column of a matrix.
+- `spread` with `dim=2` can repeat `position` as each column of a matrix.
 
+[concept-conditionals]: https://exercism.org/tracks/fortran/concepts/conditionals
 [concept-multi-dimensional-arrays]: https://exercism.org/tracks/fortran/concepts/multi-dimensional-arrays
-[concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers
 [ref-fortran-math]: https://fortran-lang.org/learn/intrinsics/math/
 [ref-fortran-transform]: https://fortran-lang.org/learn/intrinsics/transform/

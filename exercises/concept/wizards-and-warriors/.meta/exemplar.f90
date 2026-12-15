@@ -32,6 +32,7 @@ module wizards_and_warriors
 
 contains
 
+  ! Task 1
   function new_warrior() result(created)
     type(warrior) :: created
 
@@ -51,12 +52,14 @@ contains
     description = "Character is a " // self%character_type
   end function describe
 
+  ! Task 2
   logical function vulnerable(self)
     class(fighter), intent(in) :: self
 
     vulnerable = .false.
   end function vulnerable
 
+  ! Task 3
   subroutine prepare_spell(self)
     class(wizard), intent(inout) :: self
 
@@ -69,6 +72,7 @@ contains
     wizard_vulnerable = .not. self%spell_prepared
   end function wizard_vulnerable
 
+  ! Task 4
   integer function wizard_damage_points(self, opponent)
     class(wizard), intent(in) :: self
     class(fighter), intent(in) :: opponent
@@ -80,6 +84,7 @@ contains
     end if
   end function wizard_damage_points
 
+  ! Task 5
   integer function warrior_damage_points(self, opponent)
     class(warrior), intent(in) :: self
     class(fighter), intent(in) :: opponent

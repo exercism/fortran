@@ -101,7 +101,7 @@ cards = [cards(:2), 6, cards(3:)]   ! => [3, 5, 6, 7, 8], with 6 at position 3
 A section such as `cards(6:)`, which starts after the last element, is empty, so the same code also works at either end of the array.
 
 The array on the right-hand side must be allocated.
-GFortran happens to treat `[cards, 8]` as `[8]` when `cards` is unallocated, even with its run-time checks, but that is not standard Fortran, and other compilers may give a wrong result or crash.
+When `cards` is unallocated, `[cards, 8]` is not standard Fortran: with GFortran, it sometimes gives `[8]`, and sometimes crashes, even with its run-time checks.
 
 ### Growing one element at a time
 
@@ -113,22 +113,23 @@ For a few dozen elements this does not matter.
 For many, count the elements first, then allocate the array once, with the right size:
 
 ```fortran
-function evens(values) result(found)
+function positions(values, wanted) result(found)
   integer, intent(in) :: values(:)
+  integer, intent(in) :: wanted
   integer, allocatable :: found(:)
   integer :: i, n
 
-  allocate(found(count(mod(values, 2) == 0)))
+  allocate(found(count(values == wanted)))
   n = 0
   do i = 1, size(values)
-    if (mod(values(i), 2) == 0) then
+    if (values(i) == wanted) then
       n = n + 1
-      found(n) = values(i)
+      found(n) = i
     end if
   end do
-end function evens
+end function positions
 
-! evens([1, 2, 3, 4, 6])   ! => [2, 4, 6]
+! positions([5, 9, 5, 7, 5], 5)   ! => [1, 3, 5]
 ```
 
 `count`, from the [Array Operations concept][concept-array-operations], gives the size before any element is stored.
@@ -158,17 +159,16 @@ Growing the array by a fixed fraction of its size whenever it is full, and keepi
 An argument declared `allocatable` lets a procedure allocate, reallocate or deallocate the caller's array:
 
 ```fortran
-subroutine add_card(stack, card)
+subroutine repeat_cards(stack)
   integer, allocatable, intent(inout) :: stack(:)
-  integer, intent(in) :: card
 
-  stack = [stack, card]
-end subroutine add_card
+  stack = [stack, stack]
+end subroutine repeat_cards
 
 integer, allocatable :: hand(:)
 
 hand = [4, 2]
-call add_card(hand, 7)   ! hand => [4, 2, 7]
+call repeat_cards(hand)   ! hand => [4, 2, 4, 2]
 ```
 
 - The caller must pass an allocatable array: passing a fixed-size array to an `allocatable` argument is a compile error.
@@ -198,7 +198,7 @@ end function first_squares
 ```
 
 The function must allocate its result before it returns.
-This is what the [Arrays concept][concept-arrays] could not do: a function such as `evens`, which keeps only some of the elements, cannot know the size of its result until it has looked at them.
+This is what the [Arrays concept][concept-arrays] could not do: a function such as `positions` cannot know the size of its result until it has looked at the elements.
 
 ## Allocatable strings
 

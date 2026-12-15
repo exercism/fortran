@@ -70,6 +70,8 @@ program currency_exchange_test_main
                     "exchangeable_value(127.25d0, 1.2d0, 10, 20)")
   call assert_equal(95, exchangeable_value(127.25d0, 1.2d0, 10, 5), &
                     "exchangeable_value(127.25d0, 1.2d0, 10, 5)")
+  call assert_equal(10101010, exchangeable_value(10000000.0d0, 0.9d0, 10, 1), &
+                    "exchangeable_value(10000000.0d0, 0.9d0, 10, 1)")
 
   call test_report()
 

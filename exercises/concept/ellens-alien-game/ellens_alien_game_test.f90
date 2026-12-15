@@ -6,6 +6,8 @@ program ellens_alien_game_test_main
   type(alien) :: test_alien
   type(alien) :: test_other
   type(alien) :: test_third
+  type(alien) :: test_fleet(3)
+  type(alien) :: test_small_fleet(1)
 
   ! Task 1: Create an alien
   call set_task(1)
@@ -77,6 +79,21 @@ program ellens_alien_game_test_main
   call test_other%teleport(22, 0)
   call assert_equal(.true., test_other%collision_detection(test_alien), "an alien collides after teleporting")
 
+  ! Task 6: Move a fleet
+  call set_task(6)
+  test_fleet = [new_alien(0, 0), new_alien(4, 7), new_alien(-5, -1)]
+  call move_fleet(test_fleet, 2, -3)
+  call assert_equal([2, -3], test_fleet(1)%get_coordinates(), "move_fleet by 2 and -3: the first alien")
+  call assert_equal([6, 4], test_fleet(2)%get_coordinates(), "move_fleet by 2 and -3: the second alien")
+  call assert_equal([-3, -4], test_fleet(3)%get_coordinates(), "move_fleet by 2 and -3: the last alien")
+  call move_fleet(test_fleet, 1, 10)
+  call assert_equal([7, 14], test_fleet(2)%get_coordinates(), "a second move starts from the new coordinates")
+  test_small_fleet = [new_alien(8, 9)]
+  call test_small_fleet(1)%hit()
+  call move_fleet(test_small_fleet, -1, 0)
+  call assert_equal([7, 9], test_small_fleet(1)%get_coordinates(), "a fleet of one alien moves")
+  call assert_equal(2, test_small_fleet(1)%get_health(), "moving does not change health")
+
   call test_report()
 
-end program
+end program ellens_alien_game_test_main

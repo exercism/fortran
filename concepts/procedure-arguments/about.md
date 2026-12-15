@@ -52,6 +52,8 @@ end function square
 The compiler checks that the function passed matches the interface: its arguments, their types and intents, and the type of its result.
 A mismatch is a compile error, such as `Interface mismatch in dummy procedure 'f' at (1): Type mismatch in function result (INTEGER(4)/REAL(8))`.
 
+A function of your own with the `elemental` prefix, from the [Elemental Procedures concept][concept-elemental-procedures], cannot be passed.
+
 Subroutines can be passed in the same way, with a `subroutine` in the interface block.
 
 ## Abstract interfaces
@@ -106,6 +108,22 @@ end function is_even
 
 `procedure(int_test) :: test` means the same as an interface block for `test`, but it is shorter, and every procedure that takes a test can share it.
 
+An interface block does not see the names declared around it, such as a derived type or a kind of the module.
+An `import` statement brings them in:
+
+```fortran
+type :: point
+  integer :: x, y
+end type point
+
+abstract interface
+  logical function point_test(p)
+    import :: point
+    type(point), intent(in) :: p
+  end function point_test
+end interface
+```
+
 ## An example: numerical integration
 
 Procedure arguments are an old and common pattern in scientific code, which often needs a calculation that works for any function.
@@ -141,7 +159,7 @@ double precision function cube(x)
   cube = x**3
 end function cube
 
-! trapezoid(cube, 0d0, 1d0, 100)   ! => 0.250025..., close to the exact 0.25
+! trapezoid(cube, 0.0d0, 1.0d0, 100)   ! => 0.250025..., close to the exact 0.25
 ```
 
 ## Optional procedure arguments

@@ -53,6 +53,9 @@ Without the keyword, GFortran stops with the error `Function 'sum_to' at (1) can
 The `result` clause is the one from the [Strings concept][concept-strings].
 It gives the result variable a name of its own, and leaves the function's name free for calls: here `total` holds the result, and `sum_to(n - 1)` is a call.
 Without the clause, GFortran rejects the call.
+Inside the function, assign to `total`, and not to the function's name, or the error is `'sum_to' at (1) is not a variable`.
+
+If you leave out both `recursive` and `result`, the only message is `Unclassifiable statement`, at the line with the recursive call.
 
 The type can go at the start of the line, as in `recursive integer function`, or be declared on the result variable instead:
 

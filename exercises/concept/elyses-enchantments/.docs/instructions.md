@@ -34,9 +34,9 @@ set_card([1, 2, 4, 1], 3, 6)
 
 ## 3. Conjure a stack of cards
 
-Make cards appear out of thin air: complete the `make_stack` function, which takes a `card` and a `count`, both `integer`.
+Make cards appear out of thin air: complete the `make_stack` function, which takes a `card` and a `number`, both `integer`.
 It returns a new stack holding that many copies of the card.
-The count is at least 1.
+The number is at least 1.
 
 ```fortran
 make_stack(7, 3)
@@ -66,9 +66,9 @@ swap_top_and_bottom([5, 9, 7, 1])
 
 ## 6. Take the top cards
 
-Complete the `top_cards` function, which takes a `stack` and a `count`, an `integer`.
-It returns the top `count` cards of the stack, in the same order, from the lowest to the top card.
-The count is at least 1, and at most the number of cards in the stack.
+Complete the `top_cards` function, which takes a `stack` and a `number`, an `integer`.
+It returns the top `number` cards of the stack, in the same order, from the lowest to the top card.
+The number is at least 1, and at most the number of cards in the stack.
 
 ```fortran
 top_cards([5, 9, 7, 1], 2)

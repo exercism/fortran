@@ -9,6 +9,7 @@ program captains_log_test_main
 
   integer, parameter :: test_samples = 100000
   integer, parameter :: test_many_samples = 1000000
+  integer, parameter :: test_end_samples = 10000000
   character(len=10), parameter :: test_classes = "DHJKLMNRTY"
   character(len=8), parameter :: test_fleet(10) = [ &
     "NCC-1701", "NCC-1864", "NCC-2010", "NCC-2544", "NCC-3045", &
@@ -126,6 +127,13 @@ program captains_log_test_main
   call assert_equal(.true., minval(test_thirds) > 300000 .and. maxval(test_thirds) < 366667, &
     "each third of the range gets about a third of the stardates")
   call assert_equal(.true., test_fractional > 800000, "most stardates are not whole numbers")
+  ! The two ends should come up 2000 times in all, but rounding a random stardate gives only 1000
+  test_number = 0
+  do test_i = 1, test_end_samples
+    test_j = nint(10 * random_stardate_v2())
+    if (test_j == 410000 .or. test_j == 420000) test_number = test_number + 1
+  end do
+  call assert_equal(.true., test_number > 1500, "41000.0 and 42000.0 come up as often as the other stardates")
 
   ! Task 5: Generate several stardates
   call set_task(5)

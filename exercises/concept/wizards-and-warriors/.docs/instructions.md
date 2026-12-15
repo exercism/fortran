@@ -27,7 +27,8 @@ The stub also declares every procedure, with its arguments.
 Your job is to add the components, to write the body of each procedure, and, in task 3, to add one override of your own.
 
 GFortran warns about some arguments that a procedure does not use, such as the `opponent` of a wizard, whose damage does not depend on it.
-An overriding procedure must take the same arguments as the procedure it overrides, whether it uses them or not, so these warnings are expected.
+Some procedures also have no use for `self`, such as `vulnerable` in task 2.
+The type decides which arguments each procedure must have, whether it uses them or not, so these warnings are expected.
 
 ## 1. Describe a character
 
@@ -39,7 +40,8 @@ Then complete three functions:
 - `new_wizard` takes no arguments, and returns a new `wizard`, whose type is `"Wizard"`.
 - `describe` is bound to `fighter`, and returns a description of the character, formatted as `"Character is a <character type>"`.
 
-The placeholders in `new_warrior` and `new_wizard`, `warrior()` and `wizard()`, compile only while `fighter` is still empty, so replace them when you add the component.
+The placeholders in `new_warrior` and `new_wizard`, `warrior()` and `wizard()`, do not set the component, so replace them when you add it.
+The compiler may not remind you.
 
 ```fortran
 type(warrior) :: hilda
@@ -51,7 +53,7 @@ hilda%describe()
 
 ## 2. Make characters not vulnerable by default
 
-Complete the function `vulnerable`, bound to `fighter`, so that it always returns `.false.`.
+Complete the `vulnerable` function, bound to `fighter`, so that it always returns `.false.`.
 
 ```fortran
 hilda = new_warrior()
@@ -64,7 +66,7 @@ hilda%vulnerable()
 Add a `logical` component to the `wizard` type, which says whether the wizard has prepared a spell.
 A new wizard has not prepared one.
 
-Complete the subroutine `prepare_spell`, bound to `wizard`, which prepares a spell.
+Complete the `prepare_spell` subroutine, bound to `wizard`, which prepares a spell.
 
 Then make a wizard vulnerable when it has not prepared a spell.
 To do this, override the binding `vulnerable` in the `wizard` type with a new function, `wizard_vulnerable`, that returns `.true.` if the wizard has not prepared a spell, and `.false.` if it has.
@@ -83,7 +85,7 @@ merlin%vulnerable()
 
 ## 4. Calculate the damage points of a wizard
 
-Complete the function `wizard_damage_points`, which is bound to `wizard` as `damage_points`.
+Complete the `wizard_damage_points` function, which is bound to `wizard` as `damage_points`.
 It takes the character being attacked, `opponent`, and returns the points of damage that the wizard deals: `12` if the wizard has prepared a spell, and `3` if not.
 
 ```fortran
@@ -96,7 +98,7 @@ merlin%damage_points(hilda)
 
 ## 5. Calculate the damage points of a warrior
 
-Complete the function `warrior_damage_points`, which is bound to `warrior` as `damage_points`.
+Complete the `warrior_damage_points` function, which is bound to `warrior` as `damage_points`.
 It takes the character being attacked, `opponent`, and returns the points of damage that the warrior deals: `10` if the opponent is vulnerable, and `6` if not.
 
 ```fortran

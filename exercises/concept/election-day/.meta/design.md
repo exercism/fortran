@@ -35,4 +35,5 @@ Teach the `pointers` concept: pointers and targets, `=>` versus `=`, `associated
 - The stub's `new_vote_counter` and `new_election_result` return disassociated pointers.
   So the tests never read a result directly: helper functions in the test program, named `test_value_of`, `test_name_of` and `test_votes_of`, return `-1` or `"(no result)"` for a disassociated pointer, so that the stub fails cleanly instead of crashing.
 - Three tests pass on the stub: two counters from the stub are not associated with each other, and the stub's `swap_counters` leaves both targets unchanged.
+- The swap with an empty counter runs only if the first swap moved the pointers: a solution that swaps the values would crash there, and lose the useful failures before it.
 - `vote_count`, `increment_vote_count` and `display_result` take pointer arguments, as in Go; since Fortran 2008, an `intent(in)` pointer argument can also receive a variable with the `target` attribute, which the tests do not use.

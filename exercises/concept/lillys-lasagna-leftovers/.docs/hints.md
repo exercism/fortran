@@ -15,8 +15,9 @@
 
 - An absent `cooking_style` is the same as `"normal"`.
 - Never compare an absent argument with a string.
-  Fortran does not promise to skip the second half of `.or.` or `.and.`, as the [Booleans concept][concept-booleans] explains, so check `present` in an `if` of its own.
+  Fortran does not promise to skip the second half of `.or.` or `.and.`, so check `present` in an `if` of its own.
 - A local variable declared as `character(len=:), allocatable`, from the [Strings concept][concept-strings], can hold either the caller's style or `"normal"`.
+- Then a `select case` on that variable, from the [Select Case concept][concept-select-case], can choose the time.
 
 ## 3. Split the leftovers
 
@@ -29,7 +30,7 @@
 - Integer division and `mod`, from the [Numbers concept][concept-numbers], give the two results.
 - `portion` is always given, but `remainder` may be absent.
 
-[concept-booleans]: https://exercism.org/tracks/fortran/concepts/booleans
 [concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers
+[concept-select-case]: https://exercism.org/tracks/fortran/concepts/select-case
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings
 [ref-fortran-optional]: https://fortran-lang.org/learn/quickstart/organising_code/#optional-arguments

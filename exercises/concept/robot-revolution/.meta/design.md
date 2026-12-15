@@ -37,4 +37,5 @@ Teach the `linear-algebra` concept: vectors and matrices of `double precision`, 
   A failure message therefore shows only `T` and `F`, so each description names the inputs.
 - The test program also has its own `test_orientation`, the orientation matrix from the instructions, so that the tests of tasks 2 to 4 do not depend on the student's task 1.
   Both names begin with `test_`, so they are unlikely to clash with names in the student's module.
-- The 3 tests of `robot_oriented` that expect `.false.` pass on the stub, which is unavoidable for a logical result; the other 15 fail.
+- The 4 tests of `robot_oriented` that expect `.false.` pass on the stub, which is unavoidable for a logical result; the other 16 fail.
+- Two tests of `robot_oriented` face at 1 radian, with directions at 1 and 1.01 radians, to catch an exact `==` and a tolerance that is far too big.

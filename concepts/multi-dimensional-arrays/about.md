@@ -92,9 +92,14 @@ A section with a range in both dimensions, such as `m(1:2, 2:3)`, is itself a ma
 Sections can be assigned to, as in the [Arrays concept][concept-arrays], and can run backwards:
 
 ```fortran
+m(2:1:-1, :)                 ! the rows of m in reverse order
+! => 4  5  6
+!    1  2  3
+
 m(2, :) = 0                  ! sets the whole second row to 0
 m(:, 1) = [7, 8]             ! sets the first column
-m(2:1:-1, :)                 ! the rows of m in reverse order
+! m => 7  2  3
+!      8  0  0
 ```
 
 ## Whole-matrix operations
@@ -162,8 +167,9 @@ spread([1, 2], dim=2, ncopies=3)
 `spread` is useful for combining a row or column of values with every row or column of a matrix:
 
 ```fortran
-m * spread(sum(m, dim=1), dim=1, ncopies=size(m, 1))
-! multiplies each element by the sum of its column
+m + spread([10, 20], dim=2, ncopies=size(m, 2))
+! => 11  12  13
+!    24  25  26: adds 10 to the first row, and 20 to the second
 ```
 
 ## Matrices as arguments and results

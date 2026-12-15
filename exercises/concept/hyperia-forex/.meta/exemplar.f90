@@ -36,16 +36,16 @@ module hyperia_forex
     module procedure multiply_amount, multiply_amount_left
   end interface
 
-  interface operator(/)
-    module procedure divide_amount
-  end interface
-
   interface assignment(=)
     module procedure amount_to_double
   end interface
 
   interface operator(.in.)
     module procedure exchange
+  end interface
+
+  interface operator(<=)
+    module procedure amount_at_most
   end interface
 
 contains
@@ -114,14 +114,6 @@ contains
     scaled = amount * factor
   end function multiply_amount_left
 
-  function divide_amount(amount, divisor) result(quotient)
-    type(currency_amount), intent(in) :: amount
-    double precision, intent(in) :: divisor
-    type(currency_amount) :: quotient
-
-    quotient = currency_amount(nint(amount%cents / divisor), amount%currency)
-  end function divide_amount
-
   ! Task 5
   subroutine amount_to_double(converted, amount)
     double precision, intent(out) :: converted
@@ -145,5 +137,20 @@ contains
       exchanged = currency_amount(nint(amount%cents / dble(hd_per_usd)), currency)
     end if
   end function exchange
+
+  ! Task 7
+  logical function amount_at_most(a, b)
+    type(currency_amount), intent(in) :: a
+    type(currency_amount), intent(in) :: b
+
+    amount_at_most = a < b .or. a == b
+  end function amount_at_most
+
+  logical function can_afford(budget, price)
+    type(currency_amount), intent(in) :: budget
+    type(currency_amount), intent(in) :: price
+
+    can_afford = price <= budget
+  end function can_afford
 
 end module hyperia_forex

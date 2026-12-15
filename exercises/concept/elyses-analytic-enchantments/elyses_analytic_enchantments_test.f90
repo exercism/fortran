@@ -23,6 +23,7 @@ program elyses_analytic_enchantments_test_main
   call assert_equal([1, 3, 5], odd_cards([1, 3, 5]), 'odd_cards([1, 3, 5]), all odd')
   call assert_equal([5, 3, 1], odd_cards([10, 5, 2, 3, 6, 1]), 'odd_cards([10, 5, 2, 3, 6, 1])')
   call assert_equal([9], odd_cards([9]), 'odd_cards([9]), a single card')
+  call assert_equal([integer ::], odd_cards([2, 4, 6]), 'odd_cards([2, 4, 6]), no odd card')
 
   ! Task 4: Add up the even cards
   call set_task(4)

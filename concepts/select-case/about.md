@@ -74,8 +74,10 @@ The selector must be an `integer`, a `character` or a `logical`.
 A `real` or `double precision` selector is a compile error:
 
 ```text
-Error: Expression in CASE selector at (1) cannot be REAL(4)
+Error: Argument of SELECT statement at (1) cannot be REAL(4)
 ```
+
+A `real` value in a `case` is an error too: `Expression in CASE selector at (1) cannot be REAL(4)`.
 
 To choose by ranges of a floating-point value, use `if` and `else if` instead.
 

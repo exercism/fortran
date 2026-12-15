@@ -9,7 +9,7 @@ They are good enough for games and simulations, but not for cryptography, such a
 ### `random_number`
 
 Fortran has one built-in generator, `random_number`.
-It is a *subroutine*: rather than returning a value, it is run with the `call` statement, and stores its result in the variable passed to it.
+It is a subroutine, from the [Subroutines concept][concept-subroutines], which stores its result in the variable passed to it.
 
 ```fortran
 double precision :: x
@@ -86,3 +86,4 @@ When a program starts, recent versions of GFortran choose an unpredictable seed,
 Some other compilers start from the same seed every time, so each run gives the same numbers unless the program calls `random_seed` first.
 
 [concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers
+[concept-subroutines]: https://exercism.org/tracks/fortran/concepts/subroutines

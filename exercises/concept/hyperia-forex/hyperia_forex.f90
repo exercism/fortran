@@ -36,10 +36,6 @@ module hyperia_forex
     module procedure multiply_amount, multiply_amount_left
   end interface
 
-  interface operator(/)
-    module procedure divide_amount
-  end interface
-
   interface assignment(=)
     module procedure amount_to_double
   end interface
@@ -47,6 +43,8 @@ module hyperia_forex
   interface operator(.in.)
     module procedure exchange
   end interface
+
+  ! Task 7: add the interface block for `<=` here
 
 contains
 
@@ -114,14 +112,6 @@ contains
     scaled = currency_amount(-1, "") ! Replace this line with your implementation
   end function multiply_amount_left
 
-  function divide_amount(amount, divisor) result(quotient)
-    type(currency_amount), intent(in) :: amount
-    double precision, intent(in) :: divisor
-    type(currency_amount) :: quotient
-
-    quotient = currency_amount(-1, "") ! Replace this line with your implementation
-  end function divide_amount
-
   ! Task 5
   subroutine amount_to_double(converted, amount)
     double precision, intent(out) :: converted
@@ -138,5 +128,15 @@ contains
 
     exchanged = currency_amount(-1, "") ! Replace this line with your implementation
   end function exchange
+
+  ! Task 7
+  ! Write the function behind `<=` here, then use the operator in `can_afford`
+
+  logical function can_afford(budget, price)
+    type(currency_amount), intent(in) :: budget
+    type(currency_amount), intent(in) :: price
+
+    can_afford = .false. ! Replace this line with your implementation
+  end function can_afford
 
 end module hyperia_forex

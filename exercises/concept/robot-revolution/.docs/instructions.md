@@ -5,6 +5,8 @@ You have been asked to write some functions that control the motion of the robot
 
 The robot moves in a plane, so every point and direction is a vector of two `double precision` numbers, x and y.
 
+The file `robot_revolution.f90` already declares all four functions, but `robot_oriented` returns `.false.`, and each of the others returns a matrix filled with `-1.0d0`.
+
 ## 1. Orient the robot
 
 To keep track of its orientation and size, the robot has three markers, each 1 unit of distance from its center.
@@ -49,7 +51,8 @@ The second column of the orientation matrix is the direction the robot faces.
 
 Complete the `robot_oriented` function.
 It takes `orientation`, an orientation matrix, and `direction`, a vector of two `double precision` numbers, which is not `(0, 0)`.
-It returns `.true.` if the robot faces the same way as `direction`, within a tolerance of `1d-9`, and `.false.` otherwise.
+It returns `.true.` if the robot faces the same way as `direction`, and `.false.` otherwise.
+They face the same way if the dot product of the two directions, both with length 1, is within `1d-9` of 1.
 The length of `direction` makes no difference.
 
 With `orientation` set to the result of the example in task 1:

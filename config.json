@@ -8,7 +8,7 @@
     "representer": false,
     "analyzer": false
   },
-  "blurb": "Fortran is one of the oldest languages still in use today, latest revision is 2018. The name Fortran is derived from FORmula TRANslation. It still shines for numerical high performance computing.",
+  "blurb": "Fortran is one of the oldest languages still in use today, latest revision is 2023. The name Fortran is derived from FORmula TRANslation. It still shines for numerical high performance computing.",
   "version": 3,
   "online_editor": {
     "indent_style": "space",
@@ -1059,7 +1059,7 @@
     },
     {
       "title": "Stable",
-      "content": "The Fortran values stability and backwards compatibility, Fortran programs can run for decades.",
+      "content": "Fortran values stability and backwards compatibility: Fortran programs can run for decades.",
       "icon": "stable"
     },
     {

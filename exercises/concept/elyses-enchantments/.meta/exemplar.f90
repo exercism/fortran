@@ -23,10 +23,10 @@ contains
   end function set_card
 
   ! Task 3
-  function make_stack(card, count) result(stack)
+  function make_stack(card, number) result(stack)
     integer, intent(in) :: card
-    integer, intent(in) :: count
-    integer :: stack(count)
+    integer, intent(in) :: number
+    integer :: stack(number)
 
     stack = card
   end function make_stack
@@ -53,12 +53,12 @@ contains
   end function swap_top_and_bottom
 
   ! Task 6
-  function top_cards(stack, count) result(cards)
+  function top_cards(stack, number) result(cards)
     integer, intent(in) :: stack(:)
-    integer, intent(in) :: count
-    integer :: cards(count)
+    integer, intent(in) :: number
+    integer :: cards(number)
 
-    cards = stack(size(stack) - count + 1:)
+    cards = stack(size(stack) - number + 1:)
   end function top_cards
 
   ! Task 7

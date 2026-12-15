@@ -72,9 +72,10 @@ program squeaky_clean_test_main
   call assert_equal(.true., is_clean(""), 'is_clean("")')
   call assert_equal(.false., is_clean("myId"), 'is_clean("myId")')
   call assert_equal(.false., is_clean("my id"), 'is_clean("my id")')
+  call assert_equal(.false., is_clean("my_id "), 'is_clean("my_id "), with a blank at the end')
   call assert_equal(.false., is_clean("id9"), 'is_clean("id9")')
   call assert_equal(.false., is_clean("what?"), 'is_clean("what?")')
 
   call test_report()
 
-end program
+end program squeaky_clean_test_main

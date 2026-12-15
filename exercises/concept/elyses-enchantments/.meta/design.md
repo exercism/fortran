@@ -12,7 +12,7 @@ Teach the `arrays` concept: reading, copying and building one-dimensional arrays
 - Set every element of an array with a single assignment.
 - Take a section of an array, such as `stack(3:)`.
 - Loop over an array to build a new array, to find an element, and to add up the elements.
-- Fill in an array result whose size the stub declares from the arguments, such as `new_stack(size(stack))` or `stack(count)`.
+- Fill in an array result whose size the stub declares from the arguments, such as `new_stack(size(stack))` or `stack(number)`.
 
 ## Out of scope
 

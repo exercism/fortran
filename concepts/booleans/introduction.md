@@ -33,7 +33,13 @@ The operators are words between dots, too:
 
 You cannot compare two logicals with `==`: use `.eqv.` instead.
 
-When an expression mixes operators, `.not.` is applied first, then `.and.`, then `.or.`.
+When an expression mixes operators, `.not.` is applied first, then `.and.`, then `.or.`, and last `.eqv.` and `.neqv.`.
+So `.not.` can follow another operator, and applies only to the value after it:
+
+```fortran
+.true. .and. .not. .false.  ! => .true.
+```
+
 Parentheses make the meaning clear:
 
 ```fortran

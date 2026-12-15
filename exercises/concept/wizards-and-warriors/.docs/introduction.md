@@ -31,6 +31,14 @@ polly%can_fly     ! => .true.
 polly%describe()  ! => "Polly is an animal"
 ```
 
+The structure constructor takes the components of both types:
+
+```fortran
+polly = bird(name="Polly", can_fly=.false.)
+```
+
+Always use the names of the components here: GFortran can reject the values by position, as in `bird("Polly", .false.)`.
+
 A procedure bound to `animal` takes a passed object declared `class(animal)`.
 As the [Type-Bound Procedures concept][concept-type-bound-procedures] says, `class` also accepts the types built on `animal`, so the same `describe` works for a `bird`.
 
@@ -72,7 +80,7 @@ end function bird_describe
 The new procedure must take the same arguments as the one it overrides, with the same names, types and intents, and return the same type of result.
 Only the passed object changes, from `class(animal)` to `class(bird)`, so that the new procedure can use the components that `bird` adds.
 
-Now `polly%describe()` is `"Polly is a bird that flies"`, while any other animal is still described as `"... is an animal"`.
+If `polly` can fly, `polly%describe()` is now `"Polly is a bird that flies"`, while any other animal is still described as `"... is an animal"`.
 
 ### Polymorphism
 
@@ -96,6 +104,8 @@ introduce(polly, rex)   ! => "Polly is a bird that flies, and Rex is an animal"
 ```
 
 The same code works differently for different types: this is called *polymorphism*.
+
+A variable can be declared `class(animal), allocatable` as well, and then holds a value of any of these types, whichever was last assigned to it.
 
 ### Abstract types and deferred bindings
 

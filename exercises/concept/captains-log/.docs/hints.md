@@ -29,7 +29,7 @@
 ## 5. Generate several stardates
 
 - `random_number` can fill a whole array in one call, when it is passed the array.
-- Then scale and shift each element in a loop, as in the [Loops concept][concept-loops].
+- Arithmetic works on a whole array at once, as in the [Array Operations concept][concept-array-operations], so one statement can scale and shift every element.
 
 ## 6. Pick some random starships from a list
 
@@ -37,7 +37,7 @@
 - Shuffle the copy with the Fisher–Yates shuffle, then return the first `number_needed` elements.
 - An array section, as in the [Arrays concept][concept-arrays], gives the first elements of an array.
 
+[concept-array-operations]: https://exercism.org/tracks/fortran/concepts/array-operations
 [concept-arrays]: https://exercism.org/tracks/fortran/concepts/arrays
-[concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
 [concept-string-formatting]: https://exercism.org/tracks/fortran/concepts/string-formatting
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

@@ -20,7 +20,7 @@
 - A component can have a default value, as the [Derived Types concept][concept-derived-types] shows.
 - An override binds a new procedure under the same name as the inherited binding, in the `contains` part of the extended type.
 - The overriding function takes the same arguments as `vulnerable`, except that its passed object is declared `class(wizard)`, so that it can read the wizard's own component.
-- Once the override is in place, `vulnerable` works for a wizard held as a `class(fighter)` as well: the wizard's own version runs.
+- Once the override is in place, `vulnerable` works for a wizard in a `class(fighter)` variable as well: the wizard's own version runs.
 
 ## 4. Calculate the damage points of a wizard
 

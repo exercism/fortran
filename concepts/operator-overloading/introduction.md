@@ -1,6 +1,6 @@
 # Introduction
 
-The [Derived Types concept][concept-derived-types] showed that `+`, `==` and the other operators do not work on a derived type.
+The [Derived Types concept][concept-derived-types] showed that `==` does not work on a derived type, and neither do `+` and the other operators.
 *Operator overloading* lets them work: an `interface` block tells the compiler which of your functions to call for an operator.
 
 The examples below use this type:
@@ -160,18 +160,7 @@ coords = vector(3, 4)   ! coords => [3, 4]
 
 ## Generic interfaces
 
-An interface block with a name, instead of an operator, makes a *generic* procedure: one name for several procedures, which the compiler chooses between by the types of the arguments.
-Intrinsic functions already work like this: `abs(-3)` returns an integer, and `abs(-2.5d0)` a double precision real.
-
-```fortran
-interface describe
-  module procedure describe_vector, describe_integer
-end interface
-```
-
-Now `describe(v)` calls `describe_vector` and `describe(42)` calls `describe_integer`.
-Both return a string, so `describe` does too.
-The procedures must differ in the types, or number, of their arguments, so that every call matches only one of them.
+An interface block with a name, such as `interface describe`, instead of an operator, makes one name for several procedures, which the compiler chooses between by the types of the arguments.
 
 [concept-booleans]: https://exercism.org/tracks/fortran/concepts/booleans
 [concept-derived-types]: https://exercism.org/tracks/fortran/concepts/derived-types

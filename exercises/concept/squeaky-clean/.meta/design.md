@@ -31,7 +31,7 @@ Teach the `characters` concept: working with the single characters of a string.
 - Adapted from `julia/squeaky-clean`.
   Its task 5, which replaces Greek letters with `?`, is replaced by a new task 6, `is_clean`, which practises `verify`; the Julia task 6, `clean`, becomes task 5.
 - `transform` and `clean` return `"#"` in the stub, not `""`, since several tests expect an empty string, and would pass on an empty placeholder.
-  `is_clean` returns `.false.`, so its tests that expect `.false.` pass on the stub: 4 of the 31.
+  `is_clean` returns `.false.`, so its tests that expect `.false.` pass on the stub: 5 of the 32.
 - `assert_equal` compares strings ignoring trailing blanks, so a result of `" "` would equal `""`.
   The tests for removed characters therefore check that the result has length 0.
 - The tests write a tab as `achar(9)`, since it cannot be typed into a Fortran string literal.

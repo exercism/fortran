@@ -19,6 +19,7 @@ Bit positions start at `0` because bit `n` stands for the value `2**n`: 6 is `2*
 ### Writing numbers in binary
 
 A number can be written in binary with a *BOZ literal*, such as `b'110'`, the letter `b` followed by the binary digits in quotes.
+The name comes from binary, octal and hexadecimal, the three bases it allows: `o'12'` is octal, and `z'A'` hexadecimal.
 In Fortran 2008, a BOZ literal has no type of its own, so convert it to an integer with `int` before using it:
 
 ```fortran
@@ -28,7 +29,8 @@ int(b'1001')   ! => 9
 
 ### Combining bits: `iand`, `ior`, `ieor` and `not`
 
-These functions combine the bits in the same position of two integers, one position at a time:
+The first three functions combine the bits in the same position of two integers, one position at a time.
+`not` works on a single integer:
 
 | Function     | A bit of the result is `1` when                | In C, Java and Python |
 | ------------ | ---------------------------------------------- | --------------------- |

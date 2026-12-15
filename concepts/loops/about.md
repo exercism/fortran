@@ -60,11 +60,11 @@ A step of zero is an error.
 
 ### How many times?
 
-Fortran works out the number of times round the loop once, before the loop starts.
+Fortran works out the number of repetitions once, before the loop starts.
 If the first value is already past the last, as in `do i = 5, 1`, the loop runs zero times, and GFortran warns about it when the bounds are constants.
 This is how `factorial(0)` above returns 1: `do i = 2, 0` does nothing.
 
-Since the count is fixed at the start, changing a variable used in the bounds inside the loop does not change the number of times round:
+Since the count is fixed at the start, changing a variable used in the bounds inside the loop does not change the number of repetitions:
 
 ```fortran
 n = 3
@@ -80,7 +80,7 @@ Code that relies on this is hard to read, so it is better avoided.
 
 ## The `do while` loop
 
-A `do while` loop tests its condition before each time round, and stops as soon as it is false:
+A `do while` loop tests its condition before each repetition, and stops as soon as it is false:
 
 ```fortran
 integer function steps_to_one(start)
@@ -139,7 +139,7 @@ This is useful when the test to stop falls naturally in the middle of the body, 
 Two statements change the course of a loop of any form:
 
 - `exit` leaves the loop at once, and the program goes on after its `end do`, like `break` in C, Java, JavaScript and Python;
-- `cycle` skips the rest of the body, and goes on to the next time round, like `continue` in those languages.
+- `cycle` skips the rest of the body, and goes on to the next repetition, like `continue` in those languages.
 
 ```fortran
 total = 0
@@ -170,7 +170,7 @@ end do search
 The name goes before `do`, followed by a colon, and again after `end do`.
 `exit search` leaves both loops; a plain `exit` would leave only the inner one.
 
-`cycle` with a name goes on to the next time round the named loop:
+`cycle` with a name goes on to the next repetition of the named loop:
 
 ```fortran
 outer: do i = 1, 3
@@ -190,7 +190,7 @@ Since Fortran 2008, `exit` with a name can also leave a named `if` construct, th
 Loops are often used to go through the elements of an array, which the [Arrays concept][concept-arrays] explains.
 But Fortran can also work on whole arrays at once, without a loop, as the [Array Operations concept][concept-array-operations] shows, and that is often clearer and faster.
 
-Fortran 2008 also has a `do concurrent` loop, which tells the compiler that the times round the loop do not depend on each other, so that it can run them in any order.
+Fortran 2008 also has a `do concurrent` loop, which tells the compiler that the repetitions do not depend on each other, so that it can run them in any order.
 This syllabus does not cover it.
 
 ## Old-style loops

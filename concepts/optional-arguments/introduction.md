@@ -26,6 +26,9 @@ Optional arguments usually come after the required ones.
 An argument that the caller left out does not exist, so never read it or set it without checking `present` first.
 The compiler does not catch this mistake, and with GFortran the program usually crashes.
 
+Check `present` in an `if` of its own.
+In `present(height) .and. height > 0`, Fortran may read `height` even when it is absent, since it does not promise to skip the second half of `.and.` or `.or.`.
+
 ## Default values
 
 Fortran has no syntax for a default value, as Python has with `def total(price, quantity=1)`.
@@ -51,7 +54,7 @@ end function total_price
 ```
 
 Set the default with an assignment, as here.
-Do not give the local variable an initial value in its declaration, as in `integer :: how_many = 1`: a local variable with an initial value keeps its value from one call to the next, so a later call would use the last quantity given.
+Do not give the local variable an initial value in its declaration, as in `integer :: how_many = 1`: it would keep its value from one call to the next, as the [Loops concept][concept-loops] explains, so a later call would use the last quantity given.
 
 ## Optional results
 
@@ -59,19 +62,22 @@ A subroutine can have an optional `intent(out)` argument, for a result that the 
 Set it only if it is present:
 
 ```fortran
-subroutine split_time(total_minutes, hours, minutes)
-  integer, intent(in) :: total_minutes
-  integer, intent(out) :: hours
-  integer, intent(out), optional :: minutes
+subroutine measure(width, height, surface, perimeter)
+  integer, intent(in) :: width
+  integer, intent(in) :: height
+  integer, intent(out) :: surface
+  integer, intent(out), optional :: perimeter
 
-  hours = total_minutes / 60
-  if (present(minutes)) minutes = mod(total_minutes, 60)
-end subroutine split_time
+  surface = width * height
+  if (present(perimeter)) perimeter = 2 * (width + height)
+end subroutine measure
+```
 
-integer :: h, m
+```fortran
+integer :: s, p
 
-call split_time(135, h)      ! h => 2
-call split_time(135, h, m)   ! h => 2, m => 15
+call measure(3, 5, s)      ! s => 15
+call measure(3, 5, s, p)   ! s => 15, p => 16
 ```
 
 ## Keyword arguments
@@ -92,3 +98,5 @@ area(width=3, 5)    ! compile error
 ```
 
 Keywords make a call clearer, and they are the only way to give a later optional argument while leaving out an earlier one.
+
+[concept-loops]: https://exercism.org/tracks/fortran/concepts/loops

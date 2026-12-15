@@ -32,7 +32,7 @@
 ## 6. Take the top cards
 
 - A section such as `a(4:)` runs from a position to the end of the array.
-- Work out the position of the lowest card to take from `size(stack)` and `count`.
+- Work out the position of the lowest card to take from `size(stack)` and `number`.
 
 ## 7. Find a card
 

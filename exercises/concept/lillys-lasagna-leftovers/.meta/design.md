@@ -18,7 +18,6 @@ Teach the `optional-arguments` concept: checking optional arguments with `presen
 - Writing the `optional` attribute: the stub declares every argument, so that the tests compile.
 - Writing calls with keyword arguments: the tests make the calls, and the instructions show them.
 - Passing an absent argument on to another procedure, and explicit interfaces, which are in `about.md` only.
-- `select case`, from the `select-case` concept, which is up the prerequisite chain but not needed: the exemplar for task 2 uses an `if` chain.
 
 ## Concepts
 
@@ -26,7 +25,7 @@ Teach the `optional-arguments` concept: checking optional arguments with `presen
 
 ## Prerequisites
 
-- `subroutines`: `intent(out)` arguments, for task 4; and through it `select-case`, `strings`, `arrays`, `loops`, `conditionals`, `numbers`, `booleans` and `basics`.
+- `subroutines`: `intent(out)` arguments, for task 4; and through it `select-case`, for task 2, `strings`, `arrays`, `loops`, `conditionals`, `numbers`, `booleans` and `basics`.
 
 ## Notes for maintainers
 

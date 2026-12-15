@@ -19,6 +19,7 @@ a * 2       ! => [6, 2, 8, 2, 10]
 ```
 
 The result of an expression like `a + b` is an array, which can be assigned to an array variable of the same size, or to a function's array result.
+Arrays of different sizes are a bug, which the compiler cannot always detect.
 
 The usual rules for types apply to each element, so dividing by a `double precision` value gives a `double precision` array:
 

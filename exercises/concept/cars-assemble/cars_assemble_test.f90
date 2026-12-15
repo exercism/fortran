@@ -8,6 +8,7 @@ program cars_assemble_test_main
   call assert_equal(0.0d0, success_rate(0), "success_rate(0)")
   call assert_equal(1.0d0, success_rate(1), "success_rate(1)")
   call assert_equal(1.0d0, success_rate(2), "success_rate(2)")
+  call assert_equal(1.0d0, success_rate(3), "success_rate(3)")
   call assert_equal(1.0d0, success_rate(4), "success_rate(4)")
   call assert_equal(0.9d0, success_rate(5), "success_rate(5)")
   call assert_equal(0.9d0, success_rate(7), "success_rate(7)")
@@ -32,7 +33,7 @@ program cars_assemble_test_main
   call assert_equal(1701.7d0, production_rate_per_hour(10), &
                     "production_rate_per_hour(10)")
 
-  ! Task 3: Calculate the number of working items produced per minute
+  ! Task 3: Calculate the number of working cars produced per minute
   call set_task(3)
   call assert_equal(0, working_items_per_minute(0), &
                     "working_items_per_minute(0)")
@@ -51,4 +52,4 @@ program cars_assemble_test_main
 
   call test_report()
 
-end program
+end program cars_assemble_test_main

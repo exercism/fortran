@@ -37,4 +37,6 @@ Teach the `kinds` concept: kind parameters, the named kinds of `iso_fortran_env`
 - Integer overflow cannot be caught after the fact: the tests include products that wrap around to a negative number, and one, `4294967296 * 4294967297`, that wraps around to a positive one, so that a check for a negative result fails.
 - Every amount is at least 1, so that the check cannot divide by zero, and `f0.2` never writes a number below 1, where GFortran leaves out the leading zero.
 - The tests avoid literals beyond the range of a `real32`, written with `salary_kind`: with the stub's placeholder kind, they would be a compile error, which fails every test.
+  So the longest salary is `2.0_salary_kind**test_power`, calculated when the program runs.
+- The tests of the longest amounts come last, since a buffer that is too short stops the program.
 - The tests write half of `huge(0_int64)` as a literal, since `huge(0_int64) / 2` gives an integer-division warning.

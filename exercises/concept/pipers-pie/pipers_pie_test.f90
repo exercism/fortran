@@ -24,12 +24,12 @@ program pipers_pie_test_main
 
   ! Task 3: Piper's pi
   call set_task(3)
-  call assert_equal(2.0d0, pipers_pi(0), "pi from 1 term")
-  call assert_equal(2.6666666666666665d0, pipers_pi(1), "pi from 2 terms")
-  call assert_equal(2.933333333333333d0, pipers_pi(2), "pi from 3 terms")
-  call assert_equal(3.0476190476190474d0, pipers_pi(3), "pi from 4 terms")
-  call assert_equal(3.1215007215007216d0, pipers_pi(5), "pi from 6 terms")
-  call assert_equal(3.140578169680337d0, pipers_pi(9), "pi from 10 terms")
+  call assert_equal(2.0d0, pipers_pi(0), "pipers_pi(0): 1 term")
+  call assert_equal(2.6666666666666665d0, pipers_pi(1), "pipers_pi(1): 2 terms")
+  call assert_equal(2.933333333333333d0, pipers_pi(2), "pipers_pi(2): 3 terms")
+  call assert_equal(3.0476190476190474d0, pipers_pi(3), "pipers_pi(3): 4 terms")
+  call assert_equal(3.1215007215007216d0, pipers_pi(5), "pipers_pi(5): 6 terms")
+  call assert_equal(3.140578169680337d0, pipers_pi(9), "pipers_pi(9): 10 terms")
 
   call test_report()
 

@@ -15,6 +15,8 @@ pure integer function triangle(n)
 
   triangle = n * (n + 1) / 2
 end function triangle
+
+! triangle(4)   ! => 10
 ```
 
 Among other things, a pure function may not change its arguments, so every argument must be `intent(in)`.
@@ -40,7 +42,7 @@ fahrenheit(100d0)                  ! => 212d0
 fahrenheit([0d0, 20d0, 100d0])     ! => [32d0, 68d0, 212d0]
 ```
 
-Every argument of an elemental function must be a scalar.
+Every argument of an elemental function must be *declared* as a scalar, even though the caller can pass an array.
 An elemental function is also pure, so it follows the same rules.
 
 ## Several arguments

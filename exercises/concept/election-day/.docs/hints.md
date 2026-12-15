@@ -27,7 +27,8 @@
 
 - A `write` statement into a `character` variable turns a number into text, as in the [String Formatting concept][concept-string-formatting].
 - The `i0` edit descriptor writes an integer with no extra blanks.
-- The `character` variable must be long enough for the whole message, or the program stops with an error.
+- The `character` variable must be long enough for the text, or the program stops with an error.
+  A name can have any length, so write only the number to the variable, and join the parts with `//`.
 - `trim` removes the blanks left at the end of the variable, as in the [Strings concept][concept-strings].
 
 ## 6. Swap the counters

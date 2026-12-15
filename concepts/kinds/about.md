@@ -101,6 +101,8 @@ epsilon(1.0_real64)    ! => 2.2204460492503131e-16
 precision(1.0_real32)  ! => 6
 ```
 
+`precision` gives 6 for `real32`, although such a number is often said to have about 7 digits: every number with 6 digits survives being stored, but only some with 7 do.
+
 `epsilon` explains why reals are rarely exact: two `real32` numbers closer than about one part in ten million are the same number.
 So `1e8_real32 + 1` equals `1e8_real32`.
 
@@ -120,6 +122,7 @@ GFortran has options for testing: `-ftrapv` stops the program at integer overflo
 
 So check before an operation that might overflow.
 For positive integers or reals, `a * b` fits if `a <= huge(a) / b`, and `a + b` fits if `a <= huge(a) - b`.
+For reals, both tests are only approximate very close to the limit, since the division and the subtraction round.
 
 For reals, the intrinsic module `ieee_arithmetic`, from Fortran 2003, can also test a result afterwards: `ieee_is_finite(x)` is `.false.` for infinity and NaN.
 

@@ -128,6 +128,12 @@ It replaces a loop over the elements in the caller, and one version of the funct
 Subroutines, from the [Subroutines concept][concept-subroutines], can be `pure` and `elemental` too, with the same rules.
 An elemental subroutine can change its `intent(inout)` or `intent(out)` arguments, element by element.
 
+## Passing functions as arguments
+
+An elemental function applies itself to every element of an array.
+To write a procedure that applies any function to an array, as `map` does in other languages, pass the function as an argument, as in the [Procedure Arguments concept][concept-procedure-arguments].
+The function passed may be `pure`, but not `elemental`.
+
 ## Recursion
 
 In Fortran 2008, an elemental function cannot also be `recursive`; GFortran reports `Fortran 2018: ELEMENTAL attribute conflicts with RECURSIVE attribute`.
@@ -141,6 +147,7 @@ A `pure` function can be recursive, as in the [Recursion concept][concept-recurs
 
 [concept-array-operations]: https://exercism.org/tracks/fortran/concepts/array-operations
 [concept-multi-dimensional-arrays]: https://exercism.org/tracks/fortran/concepts/multi-dimensional-arrays
+[concept-procedure-arguments]: https://exercism.org/tracks/fortran/concepts/procedure-arguments
 [concept-recursion]: https://exercism.org/tracks/fortran/concepts/recursion
 [concept-string-formatting]: https://exercism.org/tracks/fortran/concepts/string-formatting
 [concept-subroutines]: https://exercism.org/tracks/fortran/concepts/subroutines

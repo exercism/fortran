@@ -31,4 +31,24 @@ contains
     distance = sqrt(sum((finish - start)**2))
   end function distance
 
+  ! Task 5
+  elemental double precision function wrap_longitude(longitude)
+    double precision, intent(in) :: longitude
+
+    if (longitude > 180d0) then
+      wrap_longitude = longitude - 360d0
+    else if (longitude < -180d0) then
+      wrap_longitude = longitude + 360d0
+    else
+      wrap_longitude = longitude
+    end if
+  end function wrap_longitude
+
+  pure function wrap_longitudes(longitudes) result(wrapped)
+    double precision, intent(in) :: longitudes(:)
+    double precision :: wrapped(size(longitudes))
+
+    wrapped = wrap_longitude(longitudes)
+  end function wrap_longitudes
+
 end module coordinate_transformation

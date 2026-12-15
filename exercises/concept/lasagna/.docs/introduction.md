@@ -101,9 +101,20 @@ frame_length(3, 1)  ! => 20
 - All declarations come first, before any other statements.
 - Each argument must be declared too.
   `intent(in)` says that the function only reads it.
+  The compiler calls an argument inside the function a *dummy argument*: the warning `Unused dummy argument` means that the function does not use it yet.
 - A function can declare variables of its own, such as `outer_length`, for values it needs along the way.
 - To set the result, assign a value to the function's own name.
   You cannot write `return` with a value, as you would in Python, Java or JavaScript.
 - Functions can use the module's constants, and can call each other in any order.
 
 By convention, names are lowercase words separated by underscores, such as `frame_length`.
+
+### Long lines
+
+A line can have up to 132 characters, and a longer one is a compile error.
+To continue a statement on the next line, end the line with `&`:
+
+```fortran
+outer_length = length &
+               + 2 * gap
+```
