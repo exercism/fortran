@@ -26,7 +26,8 @@ Teach the `derived-types` concept: defining types with components, building valu
 
 ## Prerequisites
 
-- `subroutines`: `intent(inout)` arguments; and through it `strings`, for the names and descriptions, `numbers`, for the percentage, `booleans` and `conditionals`.
+- `string-formatting`, and through it `subroutines`, for `intent(inout)` arguments, `strings`, for the names and descriptions, `numbers`, for the percentage, `booleans` and `conditionals`.
+  No task needs formatting; `string-formatting` is a prerequisite only because of the order of the syllabus.
 
 ## Notes for maintainers
 

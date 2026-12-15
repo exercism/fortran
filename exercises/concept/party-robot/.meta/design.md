@@ -25,7 +25,8 @@ Teach the `string-formatting` concept: turning numbers into text by writing them
 
 ## Prerequisites
 
-- `strings`: deferred-length results, `//` and `trim`; and through it `conditionals`, `numbers`, for `double precision`, `booleans` and `basics`.
+- `allocatable-arrays`, and through it `strings`, for deferred-length results, `//` and `trim`, `numbers`, for `double precision`, and the rest of the chain.
+  No task needs arrays or subroutines; `allocatable-arrays` is a prerequisite only because of the order of the syllabus.
 
 ## Notes for maintainers
 

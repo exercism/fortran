@@ -26,55 +26,53 @@ style numbers fill:#0f0
 numbers --conditionals--> conditionals["cars-assemble"]
 style conditionals fill:#0f0
 
-conditionals --loops--> loops["interest-is-interesting"]
-style loops fill:#0f0
-
 conditionals --strings--> strings["log-levels"]
 style strings fill:#0f0
 
-strings --characters--> characters["squeaky-clean"]
+strings --loops--> loops["interest-is-interesting"]
+style loops fill:#0f0
+
 loops --characters--> characters["squeaky-clean"]
 style characters fill:#0f0
 
-strings --select-case--> select-case["blackjack"]
+loops --select-case--> select-case["blackjack"]
 style select-case fill:#0f0
-
-strings --string-formatting--> string-formatting["party-robot"]
-style string-formatting fill:#0f0
 
 loops --arrays--> arrays["elyses-enchantments"]
 style arrays fill:#0f0
 
-arrays --array-operations--> array-operations["bird-watcher"]
-style array-operations fill:#0f0
-
-array-operations --array-masks--> array-masks["elyses-analytic-enchantments"]
-style array-masks fill:#0f0
-
-array-operations --multi-dimensional-arrays--> multi-dimensional-arrays["exercism-matrix"]
-style multi-dimensional-arrays fill:#0f0
-
-multi-dimensional-arrays --linear-algebra--> linear-algebra["robot-revolution"]
-style linear-algebra fill:#0f0
-
-array-operations --elemental-procedures--> elemental-procedures["coordinate-transformation"]
-style elemental-procedures fill:#0f0
-
 arrays --subroutines--> subroutines["lasagna-master"]
-strings --subroutines--> subroutines["lasagna-master"]
+select-case --subroutines--> subroutines["lasagna-master"]
 style subroutines fill:#0f0
 
 subroutines --optional-arguments--> optional-arguments["lillys-lasagna-leftovers"]
 style optional-arguments fill:#0f0
 
-subroutines --allocatable-arrays--> allocatable-arrays["magician-in-training"]
+subroutines --array-operations--> array-operations["bird-watcher"]
+style array-operations fill:#0f0
+
 array-operations --allocatable-arrays--> allocatable-arrays["magician-in-training"]
 style allocatable-arrays fill:#0f0
 
-subroutines --errors--> errors["factory-sensors"]
+allocatable-arrays --array-masks--> array-masks["elyses-analytic-enchantments"]
+style array-masks fill:#0f0
+
+allocatable-arrays --multi-dimensional-arrays--> multi-dimensional-arrays["exercism-matrix"]
+style multi-dimensional-arrays fill:#0f0
+
+multi-dimensional-arrays --linear-algebra--> linear-algebra["robot-revolution"]
+style linear-algebra fill:#0f0
+
+allocatable-arrays --elemental-procedures--> elemental-procedures["coordinate-transformation"]
+style elemental-procedures fill:#0f0
+
+allocatable-arrays --string-formatting--> string-formatting["party-robot"]
+style string-formatting fill:#0f0
+
+string-formatting --errors--> errors["factory-sensors"]
 style errors fill:#0f0
 
-subroutines --derived-types--> derived-types["bandwagoner"]
+string-formatting --derived-types--> derived-types["bandwagoner"]
 style derived-types fill:#0f0
 
 derived-types --type-bound-procedures--> type-bound-procedures["ellens-alien-game"]
@@ -87,7 +85,6 @@ derived-types --operator-overloading--> operator-overloading["hyperia-forex"]
 style operator-overloading fill:#0f0
 
 derived-types --pointers--> pointers["election-day"]
-string-formatting --pointers--> pointers["election-day"]
 style pointers fill:#0f0
 
 loops --recursion--> recursion["pipers-pie"]
@@ -102,7 +99,6 @@ style complex-numbers fill:#0f0
 string-formatting --kinds--> kinds["hyperinflation-hits-hyperia"]
 style kinds fill:#0f0
 
-arrays --randomness--> randomness["captains-log"]
 string-formatting --randomness--> randomness["captains-log"]
 style randomness fill:#0f0
 ```

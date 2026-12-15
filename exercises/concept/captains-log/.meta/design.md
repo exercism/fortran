@@ -16,7 +16,7 @@ Teach the `randomness` concept: `random_number` on scalars and arrays, scaling t
 ## Out of scope
 
 - `random_seed`, which the introduction mentions: the tests cannot check a seed, since sequences depend on the compiler.
-- Non-uniform distributions, `random_init` (Fortran 2018) and whole-array arithmetic (from `array-operations`, not a prerequisite), which are in `about.md` only.
+- Non-uniform distributions, `random_init` (Fortran 2018) and whole-array arithmetic (from `array-operations`, up the prerequisite chain, but which no task needs), which are in `about.md` only.
 
 ## Concepts
 
@@ -24,8 +24,7 @@ Teach the `randomness` concept: `random_number` on scalars and arrays, scaling t
 
 ## Prerequisites
 
-- `arrays`: fixed-size arrays, array results and sections; and through it `loops`.
-- `string-formatting`: `write` into a string, for task 2; and through it `strings`, `conditionals`, `numbers`, `booleans` and `basics`.
+- `string-formatting`: `write` into a string, for task 2; and through it `arrays`, for fixed-size arrays, array results and sections, `subroutines`, for `call`, `loops`, `strings`, `conditionals`, `numbers`, `booleans` and `basics`.
 
 ## Notes for maintainers
 

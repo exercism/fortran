@@ -24,7 +24,8 @@ Teach the `elemental-procedures` concept: writing `elemental` functions for scal
 
 ## Prerequisites
 
-- `array-operations`: whole-array arithmetic, scalars used with every element, and `sum`; and through it `arrays`, `numbers`, for `double precision` and `sqrt`, and the rest of the chain.
+- `allocatable-arrays`, and through it `array-operations`, for whole-array arithmetic, scalars used with every element, and `sum`, `arrays`, `numbers`, for `double precision` and `sqrt`, and the rest of the chain.
+  No task needs an allocatable array; `allocatable-arrays` is a prerequisite only because of the order of the syllabus.
 
 ## Notes for maintainers
 

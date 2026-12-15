@@ -25,8 +25,7 @@ Teach the `pointers` concept: pointers and targets, `=>` versus `=`, `associated
 
 ## Prerequisites
 
-- `derived-types`: the `election_result` type, `%` and structure constructors; and through it `subroutines`, `strings` and `conditionals`.
-- `string-formatting`: `write` into a string, with `i0`, for task 5.
+- `derived-types`: the `election_result` type, `%` and structure constructors; and through it `string-formatting`, for `write` into a string with `i0` in task 5, `subroutines`, `strings` and `conditionals`.
 
 ## Notes for maintainers
 

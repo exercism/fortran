@@ -34,7 +34,7 @@ It was planned and built with Claude Code skills: `syllabus-design` writes and u
 - **`procedure-arguments` (decided, 2026-12-14)**: docs only, without Cheese Club, whose tasks Fortran solves more naturally with array masks than with procedure arguments.
   An exercise could be added later, with a new numerical story; nothing else in the syllabus depends on it.
 - **Features from outside a concept's prerequisite chain (decided, 2026-12-14)**: when a concept or its exercise needs only a little of a concept that is not a prerequisite, its introduction explains that part in a sentence or two, rather than adding a prerequisite.
-  Examples: `call` for the subroutine `random_number` in `randomness`, `kind(1d0)` in `complex-numbers` (which comes before `kinds`), `use, intrinsic` in `kinds` (only Basics' `about.md` teaches `use`), and reading an `abstract interface` in `type-extension`.
+  Examples: `kind(1d0)` in `complex-numbers` (which comes before `kinds`), `use, intrinsic` in `kinds` (only Basics' `about.md` teaches `use`), and reading an `abstract interface` in `type-extension`.
   An exercise that needs much more of a concept gets it as a prerequisite instead, as `file-io` got `loops`.
 
 Sorting, sets, dictionaries, dates and regular expressions are left out, since Fortran has little or no built-in support for them.
@@ -70,13 +70,6 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Teaches**: Comparison operators (`==`, `/=`, `<`, `<=`, `>`, `>=`), and `if` as a block with `else if` and `else`, and as a one-line statement.
 - **Concept Exercise**: *Cars, Assemble!* (`cars-assemble`, existing story, from `julia/cars-assemble`): compute success rates and production by speed band.
 
-### `loops` ✅
-
-- **Prerequisites**: `conditionals`
-- **Teaches**: Counted `do` loops with a step, `do while`, endless `do`, `exit` and `cycle`, and named loops.
-- **Concept Exercise**: *Interest is Interesting* (`interest-is-interesting`, existing story, from `csharp/interest-is-interesting`): compute interest, the balance after some years, and the years needed to reach a balance.
-- **Note**: Chosen over `julia/mixed-juices`, which needs arrays.
-
 ### `strings` ✅
 
 - **Prerequisites**: `conditionals`
@@ -84,24 +77,25 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`): extract and reformat parts of log lines.
 - **Note**: Fortran has no function to change case, so the log level is returned unchanged. `assert_equal` ignores trailing blanks, so test `len` where trimming matters.
 
+### `loops` ✅
+
+- **Prerequisites**: `strings`
+- **Teaches**: Counted `do` loops with a step, `do while`, endless `do`, `exit` and `cycle`, and named loops.
+- **Concept Exercise**: *Interest is Interesting* (`interest-is-interesting`, existing story, from `csharp/interest-is-interesting`): compute interest, the balance after some years, and the years needed to reach a balance.
+- **Note**: Chosen over `julia/mixed-juices`, which needs arrays.
+
 ### `characters` ✅
 
-- **Prerequisites**: `strings`, `loops`
+- **Prerequisites**: `loops`
 - **Teaches**: Looping over the characters of a string, `iachar` and `achar`, comparing characters, changing case by arithmetic, and `scan` and `verify`.
 - **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character, and check with `verify` whether one is clean.
 - **Note**: Drop the Greek letters, which are outside ASCII.
 
 ### `select-case` ✅
 
-- **Prerequisites**: `strings`
+- **Prerequisites**: `loops`
 - **Teaches**: `select case` on integers, characters and logicals, with lists and ranges of values and `case default`.
 - **Concept Exercise**: *Blackjack* (`blackjack`, existing story, from `r/blackjack`): find card values and choose the first move.
-
-### `string-formatting` ✅
-
-- **Prerequisites**: `strings`
-- **Teaches**: Writing to a string (an internal `write`), format strings with `a`, `i`, `f` and `x` descriptors, leading zeros (`i3.3`), minimum width (`i0`, `f0.1`), and reading numbers from a string.
-- **Concept Exercise**: *Party Robot* (`party-robot`, existing story, from `go/party-robot`): format greetings and directions, and read a table number.
 
 ### `arrays` ✅
 
@@ -110,22 +104,43 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards, returning a changed copy where the Scheme version changes the stack in place.
 - **Note**: Follow the Scheme track's adaptation, `scheme/elyses-enchantments`, for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
 
+### `subroutines` ✅
+
+- **Prerequisites**: `arrays`, `select-case`
+- **Teaches**: `subroutine` and `call`, `intent(in)`, `intent(out)` and `intent(inout)`, returning several results, changing an argument in place, and when to prefer a function.
+- **Concept Exercise**: *Lasagna Master* (`lasagna-master`, existing story, from `go/lasagna-master`): compute quantities, add an ingredient and scale a recipe.
+- **Note**: Task 1 is a function, to contrast with three subroutines; Go's default of 2 minutes is left to `optional-arguments`. Task 4 fills an `intent(out)` array that the caller declares, rather than returning a new one.
+
+### `optional-arguments` ✅
+
+- **Prerequisites**: `subroutines`
+- **Teaches**: `optional` arguments, `present`, default values, and keyword arguments in calls.
+- **Concept Exercise**: *Lilly's Lasagna Leftovers* (`lillys-lasagna-leftovers`, existing story, from `common-lisp/lillys-lasagna-leftovers`): cooking times with optional settings.
+- **Note**: The Common Lisp tasks that use rest arguments, or tell `nil` from an absent argument, do not fit Fortran: task 1 gets an optional time per layer instead, and the keyword-or-number task is dropped. Task 4, `share_leftovers`, is new, for an optional `intent(out)` argument.
+
 ### `array-operations` ✅
 
-- **Prerequisites**: `arrays`
+- **Prerequisites**: `subroutines`
 - **Teaches**: Whole-array arithmetic and comparison, and `sum`, `product`, `maxval`, `minval`, `maxloc`, `minloc`, `any`, `all` and `count`.
 - **Concept Exercise**: *Bird Watcher* (`bird-watcher`, existing story, from `julia/bird-watcher`): summarize daily bird counts without loops, and find the busiest day.
-- **Note**: Incrementing today's count returns a new array, since `subroutines` comes later.
+- **Note**: Incrementing today's count returns a new array, although `subroutines` now comes earlier, to practise whole-array arithmetic in a function.
+
+### `allocatable-arrays` ✅
+
+- **Prerequisites**: `array-operations`
+- **Teaches**: `allocatable`, `allocate` and `deallocate`, `allocated`, allocatable arguments, reallocation on assignment, growing an array with a constructor such as `[a, x]`, and `move_alloc`.
+- **Concept Exercise**: *Magician in Training* (`magician-in-training`, existing story, from `swift/magician-in-training`): insert and remove cards.
+- **Note**: Positions are 1-based. Swift's get and set tasks are already in `elyses-enchantments`, so they are dropped; the subroutines change the stack in place; `high_cards` (an allocatable result) and `clear_stack` (`allocated` and `deallocate`) are new. `move_alloc` is in `about.md` only.
 
 ### `array-masks` ✅
 
-- **Prerequisites**: `array-operations`
+- **Prerequisites**: `allocatable-arrays`
 - **Teaches**: Logical masks, `pack`, `merge`, `where`, `findloc`, and the `mask` argument of `sum`, `count` and others.
 - **Concept Exercise**: *Elyse's Analytic Enchantments* (`elyses-analytic-enchantments`, existing story, from `r/elyses-analytic-enchantments`): search, filter, add up and change a stack of cards.
 
 ### `multi-dimensional-arrays` ✅
 
-- **Prerequisites**: `array-operations`
+- **Prerequisites**: `allocatable-arrays`
 - **Teaches**: Matrices, `reshape`, column-major order, `shape` and `size` with `dim`, row and column sections, reductions along a dimension, `transpose`, and `spread`.
 - **Concept Exercise**: *Exercism Matrix* (`exercism-matrix`, existing story, from `julia/exercism-matrix`): build and transform a pixel logo; rendering it as a string is replaced by `transpose`.
 
@@ -138,38 +153,23 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `elemental-procedures` ✅
 
-- **Prerequisites**: `array-operations`
+- **Prerequisites**: `allocatable-arrays`
 - **Teaches**: `pure` and `elemental` functions, what they may not do, and calling them on scalars and on whole arrays.
 - **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `r/coordinate-transformation`): scale and translate coordinates.
 - **Note**: R's tasks 3 and 4 return closures, which Fortran lacks: task 3 is an elemental function that translates and then scales, and task 4 is a pure `distance` function. Avoid the name `scale`, which is an intrinsic function.
 
-### `subroutines` ✅
+### `string-formatting` ✅
 
-- **Prerequisites**: `arrays`, `strings`
-- **Teaches**: `subroutine` and `call`, `intent(in)`, `intent(out)` and `intent(inout)`, returning several results, changing an argument in place, and when to prefer a function.
-- **Concept Exercise**: *Lasagna Master* (`lasagna-master`, existing story, from `go/lasagna-master`): compute quantities, add an ingredient and scale a recipe.
-- **Note**: Task 1 is a function, to contrast with three subroutines; Go's default of 2 minutes is left to `optional-arguments`. Task 4 fills an `intent(out)` array that the caller declares, rather than returning a new one.
-
-### `optional-arguments` ✅
-
-- **Prerequisites**: `subroutines`
-- **Teaches**: `optional` arguments, `present`, default values, and keyword arguments in calls.
-- **Concept Exercise**: *Lilly's Lasagna Leftovers* (`lillys-lasagna-leftovers`, existing story, from `common-lisp/lillys-lasagna-leftovers`): cooking times with optional settings.
-- **Note**: The Common Lisp tasks that use rest arguments, or tell `nil` from an absent argument, do not fit Fortran: task 1 gets an optional time per layer instead, and the keyword-or-number task is dropped. Task 4, `share_leftovers`, is new, for an optional `intent(out)` argument.
-
-### `allocatable-arrays` ✅
-
-- **Prerequisites**: `subroutines`, `array-operations`
-- **Teaches**: `allocatable`, `allocate` and `deallocate`, `allocated`, allocatable arguments, reallocation on assignment, growing an array with a constructor such as `[a, x]`, and `move_alloc`.
-- **Concept Exercise**: *Magician in Training* (`magician-in-training`, existing story, from `swift/magician-in-training`): insert and remove cards.
-- **Note**: Positions are 1-based. Swift's get and set tasks are already in `elyses-enchantments`, so they are dropped; the subroutines change the stack in place; `high_cards` (an allocatable result) and `clear_stack` (`allocated` and `deallocate`) are new. `move_alloc` is in `about.md` only.
+- **Prerequisites**: `allocatable-arrays`
+- **Teaches**: Writing to a string (an internal `write`), format strings with `a`, `i`, `f` and `x` descriptors, leading zeros (`i3.3`), minimum width (`i0`, `f0.1`), and reading numbers from a string.
+- **Concept Exercise**: *Party Robot* (`party-robot`, existing story, from `go/party-robot`): format greetings and directions, and read a table number.
 
 ### `errors` ✅
 
-- **Prerequisites**: `subroutines`
+- **Prerequisites**: `string-formatting`
 - **Teaches**: Reporting errors through status and message arguments, `stat`, `errmsg` and `iostat`, named constants for error codes, and `error stop`.
 - **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`): check sensors and report problems.
-- **Note**: Fortran has no exceptions, and tests cannot check for `error stop`, so that is in `about.md` only, as are `stat`, `errmsg` and `iostat`, whose statements come from concepts that are not prerequisites. Julia's exceptions become named status codes; a broken sensor reports a temperature below -273; task 3 is a `status_message` function instead of a custom exception type.
+- **Note**: Fortran has no exceptions, and tests cannot check for `error stop`, so that is in `about.md` only, as are `stat`, `errmsg` and `iostat`, to keep the exercise on status arguments. Julia's exceptions become named status codes; a broken sensor reports a temperature below -273; task 3 is a `status_message` function instead of a custom exception type.
 
 ### `procedure-arguments` ✅
 
@@ -180,7 +180,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `derived-types` ✅
 
-- **Prerequisites**: `subroutines`
+- **Prerequisites**: `string-formatting`
 - **Teaches**: Defining a `type`, components and default values, structure constructors, `%` access, nested types, and types as arguments and results.
 - **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp/bandwagoner`): model basketball teams and coaches.
 - **Note**: The stub contains empty types, and the tests use only the student's procedures (see **Open questions**). So each of tasks 1 to 3 defines one type, with a `create_` function and a function that reads it (`describe_coach`, `win_percentage`, `describe_team`); `replace_coach` is a subroutine with an `intent(inout)` team, and `is_same_team` compares every component, since `==` does not work on derived types.
@@ -208,7 +208,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `pointers` ✅
 
-- **Prerequisites**: `derived-types`, `string-formatting`
+- **Prerequisites**: `derived-types`
 - **Teaches**: `pointer` and `target`, `=>` versus `=`, `associated`, `null()`, and allocating a pointer.
 - **Concept Exercise**: *Election Day* (`election-day`, existing story, from `go/election-day`): count votes through pointers.
 - **Note**: Go's map task is replaced by `swap_counters`, which swaps two `intent(inout)` pointers with `=>`. `deallocate`, `nullify`, pointers to arrays, pointer components and polymorphic pointers are in `about.md` only. The tests read results through helpers that check `associated`, so the stub's disassociated results fail cleanly.
@@ -243,10 +243,10 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `randomness` ✅
 
-- **Prerequisites**: `arrays`, `string-formatting`
+- **Prerequisites**: `string-formatting`
 - **Teaches**: `random_number` on scalars and arrays, scaling to a range, random integers and choices, and `random_seed`.
 - **Concept Exercise**: *Captain's Log* (`captains-log`, existing story, from `julia/captains-log`): generate random planets, ships and stardates.
-- **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler. `subroutines` is not added as a prerequisite: the introduction explains `call` in one sentence, since the student only calls `random_number`.
+- **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler. The introduction still explains `call` in one sentence, although `subroutines` is now up the prerequisite chain.
 
 ### `file-io` ✅
 
