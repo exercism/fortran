@@ -78,7 +78,7 @@
         "prerequisites": [
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "log-levels",
@@ -90,7 +90,7 @@
         "prerequisites": [
           "conditionals"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "interest-is-interesting",
@@ -102,7 +102,7 @@
         "prerequisites": [
           "strings"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "squeaky-clean",
