@@ -163,7 +163,7 @@
         "prerequisites": [
           "subroutines"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "bird-watcher",
@@ -283,7 +283,7 @@
         "prerequisites": [
           "derived-types"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "wizards-and-warriors",
