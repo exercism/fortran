@@ -19,7 +19,7 @@ contains
 
     ! Replace these two lines with your implementation
     noodles = -1
-    sauce = -1d0
+    sauce = -1.0d0
   end subroutine quantities
 
   ! Task 3
@@ -36,7 +36,7 @@ contains
     integer, intent(in) :: portions
     double precision, intent(out) :: scaled(:)
 
-    scaled = -1d0 ! Replace this line with your implementation
+    scaled = -1.0d0 ! Replace this line with your implementation
   end subroutine scale_recipe
 
 end module lasagna_master

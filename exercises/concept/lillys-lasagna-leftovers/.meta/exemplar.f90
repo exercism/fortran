@@ -29,17 +29,18 @@ contains
       style = "normal"
     end if
 
-    if (style == "very short") then
+    select case (style)
+    case ("very short")
       remaining_minutes_in_oven = 137
-    else if (style == "shorter") then
+    case ("shorter")
       remaining_minutes_in_oven = 237
-    else if (style == "longer") then
+    case ("longer")
       remaining_minutes_in_oven = 437
-    else if (style == "very long") then
+    case ("very long")
       remaining_minutes_in_oven = 537
-    else
+    case default
       remaining_minutes_in_oven = 337
-    end if
+    end select
   end function remaining_minutes_in_oven
 
   ! Task 3

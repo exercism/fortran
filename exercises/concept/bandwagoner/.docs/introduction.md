@@ -31,7 +31,7 @@ end module geometry
 ```
 
 Each component is declared like a variable.
-A deferred-length string, from the [Strings concept][concept-strings], makes a good component, since it takes the length of whatever is assigned to it.
+A string declared `character(len=:), allocatable`, with a deferred length as in the [Strings concept][concept-strings], makes a good component, since it takes the length of whatever is assigned to it.
 
 A variable of the type is declared with `type(...)`:
 
@@ -60,7 +60,23 @@ p = point(3, 4)                      ! by position, in the order of the definiti
 fred = person(name="Fred", age=46)   ! by keyword, in any order
 ```
 
-A component can have a default value, such as `integer :: age = 0`, and then the constructor may leave it out.
+A component can have a default value, given in its declaration.
+Every variable of the type then starts with that value, and the constructor may leave the component out:
+
+```fortran
+type :: player
+  character(len=:), allocatable :: name
+  integer :: score = 0
+end type player
+```
+
+```fortran
+type(player) :: ada
+
+ada%score                    ! => 0
+ada = player(name="Ada")
+ada%score                    ! => 0
+```
 
 ### Nested types
 
@@ -69,14 +85,14 @@ Each `%` then goes one level deeper:
 
 ```fortran
 type :: circle
-  type(point) :: centre
+  type(point) :: center
   integer :: radius
 end type circle
 
 type(circle) :: c
 
 c = circle(point(1, 2), 5)
-c%centre%y   ! => 2
+c%center%y   ! => 2
 ```
 
 ### Types as arguments and results

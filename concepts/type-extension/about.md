@@ -126,6 +126,13 @@ function introduce(first, second) result(text)
 
   text = first%describe() // ", and " // second%describe()
 end function introduce
+```
+
+Here, `polly` is a `type(bird)` variable, and `rex` a `type(animal)`:
+
+```fortran
+polly = bird(name="Polly", can_fly=.true.)
+rex = animal(name="Rex")
 
 introduce(polly, rex)   ! => "Polly is a bird that flies, and Rex is an animal"
 ```
@@ -215,7 +222,7 @@ type(pen) :: pens(2)
 
 allocate(pens(1)%resident, source=polly)
 allocate(pens(2)%resident, source=rex)
-pens(1)%resident%describe()   ! => "Polly is a bird that walks"
+pens(1)%resident%describe()   ! => "Polly is a bird that flies"
 ```
 
 ## `select type`

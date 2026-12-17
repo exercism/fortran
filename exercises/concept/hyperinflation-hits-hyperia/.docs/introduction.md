@@ -27,6 +27,7 @@ module bank
   integer(int64) :: population   ! a 64-bit integer
   real(real32) :: rate           ! a 32-bit real, about 7 digits
   real(real64) :: balance        ! a 64-bit real, about 15 digits, the same as double precision
+end module bank
 ```
 
 The default `integer` is `int32` on every common compiler, and the default `real` is `real32`.
@@ -59,7 +60,8 @@ A named constant, with the `parameter` attribute from the [Basics concept][conce
 
 ### Limits: `huge`, `tiny` and `epsilon`
 
-These intrinsic functions describe the kind of their argument; its value does not matter:
+These intrinsic functions describe the kind of their argument; its value does not matter.
+`e38` means "times 10 to the power 38", as `d` does in a `double precision` literal:
 
 ```fortran
 huge(0)              ! => 2147483647, the largest default integer
@@ -78,10 +80,10 @@ range(1.0_real64)      ! => 307
 
 ### Overflow
 
-When a calculation in a running program gives a result too big for its kind, Fortran does not stop the program or report an error:
+When a calculation in a running program gives a result too big for its kind, GFortran does not stop the program or report an error:
 
 - an integer result *wraps around*, and gives a wrong number, often negative;
-- a real result becomes *infinity*, which `print` shows as `Infinity`, and the `f0.2` edit descriptor writes as `Inf`.
+- a real result becomes *infinity*, which the `f0.2` edit descriptor writes as `Inf`.
 
 ```fortran
 integer :: n
@@ -105,6 +107,7 @@ end if
 ```
 
 For integers, `huge(a) / b` drops the remainder, as the [Numbers concept][concept-numbers] explains, but the test is still exact: `a * b` fits exactly when `a` is not greater than it.
+For reals, the division rounds, so the test can be wrong for a product very close to the limit.
 
 ### Mixing kinds
 
@@ -115,6 +118,8 @@ Arithmetic on two kinds converts the smaller one to the larger, as for `integer`
 int(42, int64)       ! 42 as a 64-bit integer
 real(7, real64)      ! => 7.0, as a 64-bit real
 ```
+
+Arguments are not converted: an argument must have exactly the kind that the procedure declares, so passing `21` to an `integer(int64)` argument is a compile error, and `21_int64` is correct.
 
 The edit descriptors of the [String Formatting concept][concept-string-formatting], such as `i0` and `f0.2`, work for every kind.
 

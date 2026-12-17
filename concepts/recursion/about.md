@@ -113,7 +113,7 @@ end function fib
 fib(10)   ! => 55
 ```
 
-This follows the definition exactly, but it is very slow for larger `n`: each call makes two more, so the number of calls roughly doubles with each step, and the same values are computed again and again.
+This follows the definition exactly, but it is very slow for larger `n`: each call makes two more, so the number of calls grows about 1.6 times with each step, and the same values are computed again and again.
 A loop that keeps the last two values computes `fib(40)` with 40 additions instead of hundreds of millions of calls.
 
 ## Mutual recursion

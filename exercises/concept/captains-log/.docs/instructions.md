@@ -8,13 +8,15 @@ She loves the creative part of the game, but does not like to make up random dat
 Help Mary by writing functions that generate random data for the captain's log.
 None of the functions takes a seed, and each call should give a new random result.
 
+The file `captains_log.f90` already declares all six functions, but each one returns a blank, `-1.0d0`, or an array filled with one of them.
+
 ## 1. Generate a random planet
 
 The *Starship Enterprise* encounters many planets in its travels.
 Planets in the Star Trek universe are split into classes by their properties: Earth, for example, is a class M planet.
 The classes are D, H, J, K, L, M, N, R, T and Y.
 
-Complete the function `random_planet`, which takes no arguments, and returns one of the planetary classes at random, as a `character(len=1)`.
+Complete the `random_planet` function, which takes no arguments, and returns one of the planetary classes at random, as a `character(len=1)`.
 Every class should be equally likely.
 
 ```fortran
@@ -29,7 +31,7 @@ When it meets another starship, Mary needs to log that starship's registry numbe
 
 A registry number is the prefix `"NCC-"`, followed by a number from 1000 to 9999, both included.
 
-Complete the function `random_ship_registry_number`, which takes no arguments, and returns a random registry number, as a `character(len=8)`.
+Complete the `random_ship_registry_number` function, which takes no arguments, and returns a random registry number, as a `character(len=8)`.
 Every number from 1000 to 9999 should be equally likely.
 
 ```fortran
@@ -45,7 +47,7 @@ A stardate is a floating-point number.
 The adventures of the *Starship Enterprise* in the first season of *The Next Generation* take place between stardates 41000.0 and 42000.0.
 The "4" stands for the 24th century, and the "1" for the first season.
 
-Complete the function `random_stardate`, which takes no arguments, and returns a random `double precision` stardate, from 41000.0 up to, but not including, 42000.0.
+Complete the `random_stardate` function, which takes no arguments, and returns a random `double precision` stardate, from 41000.0 up to, but not including, 42000.0.
 
 ```fortran
 random_stardate()
@@ -56,7 +58,7 @@ random_stardate()
 
 The crew complain that stardates have too many decimal places, so Mary decides to use only one.
 
-Complete the function `random_stardate_v2`, which takes no arguments, and returns a random `double precision` stardate with one decimal place, from 41000.0 to 42000.0, both included.
+Complete the `random_stardate_v2` function, which takes no arguments, and returns a random `double precision` stardate with one decimal place, from 41000.0 to 42000.0, both included.
 Every one of these stardates should be equally likely.
 
 ```fortran
@@ -68,7 +70,7 @@ random_stardate_v2()
 
 Mary likes to prepare for a game by making a list of stardates in advance.
 
-Complete the function `random_stardates`, which takes an `integer`, `n`, and returns an array of `n` random `double precision` stardates, each from 41000.0 up to, but not including, 42000.0, as in task 3.
+Complete the `random_stardates` function, which takes an `integer`, `n`, and returns an array of `n` random `double precision` stardates, each from 41000.0 up to, but not including, 42000.0, as in task 3.
 `n` may be 0.
 
 ```fortran
@@ -81,7 +83,7 @@ random_stardates(3)
 In one version of the game, the *Enterprise* meets other starships, and Mary needs a selection of them.
 She has a list of possible starships, but needs only a few of them in each game, chosen at random.
 
-Complete the function `pick_starships`, which takes an array of registry numbers, `starships`, each a `character(len=8)`, and an `integer`, `number_needed`.
+Complete the `pick_starships` function, which takes an array of registry numbers, `starships`, each a `character(len=8)`, and an `integer`, `number_needed`.
 It returns an array of `number_needed` registry numbers, chosen at random from `starships`, with no starship chosen twice.
 The registry numbers in `starships` are all different, and `number_needed` is from 0 to the size of `starships`.
 

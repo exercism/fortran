@@ -47,6 +47,8 @@ call random_number(x)
 x = low + (high - low) * x
 ```
 
+The result is below `high`, except that rounding can, very rarely, give `high` itself.
+
 With arrays, the whole-array arithmetic of the [Array Operations concept][concept-array-operations] scales every element at once:
 
 ```fortran
@@ -68,7 +70,7 @@ n = low + floor((high - low + 1) * x)
 Off-by-one mistakes are common here:
 
 - `low + floor((high - low) * x)` never gives `high`;
-- `low + nint((high - low) * x)` gives every value, but `low` and `high` only half as often as the others, since only half an interval rounds to each of them.
+- `low + nint((high - low) * x)` gives every value, but `low` and `high` only half as often as the others, since only half an interval rounds to each of them;
 - `low + ceiling((high - low + 1) * x)` gives values from `low + 1` to `high + 1`, and `low` only when `x` is exactly 0.
 
 ## Random choices and shuffles
@@ -136,7 +138,7 @@ Which seed is chosen does not matter, as long as it is the same each time.
 What happens when a program does not call `random_seed` is up to the compiler.
 Recent versions of GFortran, such as GFortran 13, start the generator from an unpredictable seed, so each run gives different numbers.
 Some other compilers start from the same seed every time.
-To be sure of either behaviour, call `random_seed` yourself.
+To be sure of either behavior, call `random_seed` yourself.
 
 Fortran 2018 adds the subroutine `random_init(repeatable, image_distinct)`, which chooses between the two in one call.
 It is not part of Fortran 2008: with `-std=f2008`, GFortran warns that it is treated as an external procedure, and linking then fails with `undefined reference to 'random_init_'`.

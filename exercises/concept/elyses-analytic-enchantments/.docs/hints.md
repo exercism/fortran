@@ -19,7 +19,7 @@
 ## 3. Pick out the odd cards
 
 - `pack` selects the elements of an array where a mask is `.true.`.
-- Look at how the stub declares the size of the result.
+- The result is allocatable, so it takes the size of whatever array is assigned to it, as in the [Allocatable Arrays concept][concept-allocatable-arrays].
 
 ## 4. Add up the even cards
 
@@ -30,6 +30,7 @@
 - `merge` chooses, element by element, between two arrays, or between an array and a single value.
 - The `where` statement, on a copy of the stack, is another way.
 
+[concept-allocatable-arrays]: https://exercism.org/tracks/fortran/concepts/allocatable-arrays
 [concept-array-operations]: https://exercism.org/tracks/fortran/concepts/array-operations
 [concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers
 [ref-fortran-array-intrinsics]: https://fortran-lang.org/learn/intrinsics/array/#pack

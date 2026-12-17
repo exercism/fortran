@@ -55,7 +55,7 @@ program hyperia_forex_test_main
   call assert_equal(-4500, test_amount%cents, "55.00 USD - 100.00 USD has -4500 cents")
   call assert_equal("USD", test_amount%currency, "55.00 USD - 100.00 USD is in USD")
 
-  ! Task 4: Multiply and divide currency amounts
+  ! Task 4: Multiply currency amounts
   call set_task(4)
   test_amount = currency_amount(1000, "HD") * 2d0
   call assert_equal(2000, test_amount%cents, "10.00 HD * 2 has 2000 cents")
@@ -67,13 +67,10 @@ program hyperia_forex_test_main
   call assert_equal(1099, test_amount%cents, "9.99 HD * 1.1 rounds to 1099 cents")
   test_amount = 0.5d0 * currency_amount(1001, "HD")
   call assert_equal(501, test_amount%cents, "0.5 * 10.01 HD rounds half a cent up to 501 cents")
-  test_amount = currency_amount(1000, "HD") / 2d0
-  call assert_equal(500, test_amount%cents, "10.00 HD / 2 has 500 cents")
-  call assert_equal("HD", test_amount%currency, "10.00 HD / 2 is in HD")
-  test_amount = currency_amount(1000, "USD") / 3d0
-  call assert_equal(333, test_amount%cents, "10.00 USD / 3 rounds to 333 cents")
-  test_amount = currency_amount(1000, "HD") / 1.5d0
-  call assert_equal(667, test_amount%cents, "10.00 HD / 1.5 rounds to 667 cents")
+  test_amount = currency_amount(-1001, "HD") * 0.5d0
+  call assert_equal(-501, test_amount%cents, "-10.01 HD * 0.5 rounds half a cent away from zero to -501 cents")
+  test_amount = currency_amount(1000, "USD") * 0.3333d0
+  call assert_equal(333, test_amount%cents, "10.00 USD * 0.3333 rounds down to 333 cents")
 
   ! Task 5: Convert a currency amount to a number
   call set_task(5)
@@ -100,11 +97,26 @@ program hyperia_forex_test_main
   call assert_equal(1, test_amount%cents, "29.00 HD rounds to 1 cent in USD")
   test_amount = currency_amount(1000, "HD") .in. "USD"
   call assert_equal(1, test_amount%cents, "10.00 HD rounds half a cent up to 1 cent in USD")
+  test_amount = currency_amount(-3000, "HD") .in. "USD"
+  call assert_equal(-2, test_amount%cents, "-30.00 HD rounds half a cent away from zero to -2 cents in USD")
   test_amount = currency_amount(0, "USD") .in. "HD"
   call assert_equal(0, test_amount%cents, "0.00 USD is 0 cents in HD")
   test_amount = currency_amount(1234, "USD") .in. "USD"
   call assert_equal(1234, test_amount%cents, "exchanging into the same currency keeps the cents")
   call assert_equal("USD", test_amount%currency, "exchanging into the same currency keeps it")
+
+  ! Task 7: Check if a price is affordable
+  call set_task(7)
+  call assert_equal(.true., can_afford(currency_amount(10000, "HD"), currency_amount(5500, "HD")), &
+    "a budget of 100.00 HD can afford 55.00 HD")
+  call assert_equal(.true., can_afford(currency_amount(5500, "USD"), currency_amount(5500, "USD")), &
+    "a budget of 55.00 USD can afford exactly 55.00 USD")
+  call assert_equal(.false., can_afford(currency_amount(5500, "HD"), currency_amount(5501, "HD")), &
+    "a budget of 55.00 HD cannot afford 55.01 HD")
+  call assert_equal(.false., can_afford(currency_amount(10000, "USD"), currency_amount(5500, "HD")), &
+    "a budget in USD cannot pay a price in HD")
+  call assert_equal(.false., can_afford(currency_amount(5500, "HD"), currency_amount(5500, "USD")), &
+    "a budget in HD cannot pay the same number of cents in USD")
 
   call test_report()
 

@@ -8,14 +8,14 @@ Masks let Fortran select, search, change and summarize parts of an array, still 
 A comparison on a whole array, from the [Array Operations concept][concept-array-operations], gives a mask:
 
 ```fortran
-integer :: a(6)
+integer :: a(6), b(6)
 logical :: odd(6)
 
 a = [3, 8, 5, 2, 9, 4]
 odd = mod(a, 2) /= 0      ! => [.true., .false., .true., .false., .true., .false.]
 ```
 
-`mod`, like most built-in functions, works on every element of an array.
+`mod`, like many built-in functions, works on every element of an array.
 
 The logical operators from the [Booleans concept][concept-booleans] combine masks element by element:
 
@@ -58,20 +58,21 @@ pack(a, a > 100)    ! => an empty array
 This is the Fortran version of filtering, as with `filter` in JavaScript and list comprehensions in Python.
 
 The size of the result is the number of `.true.` elements of the mask, so it is not known in advance.
-A function that returns the result of `pack` can declare its result with `count`:
+A function that returns the result of `pack` can declare its result as allocatable, from the [Allocatable Arrays concept][concept-allocatable-arrays], so that it takes whatever size is assigned to it:
 
 ```fortran
-function odd_cards(stack) result(odds)
-  integer, intent(in) :: stack(:)
-  integer :: odds(count(mod(stack, 2) /= 0))
+function between(values, low, high) result(found)
+  integer, intent(in) :: values(:)
+  integer, intent(in) :: low, high
+  integer, allocatable :: found(:)
 
-  odds = pack(stack, mod(stack, 2) /= 0)
-end function odd_cards
+  found = pack(values, values >= low .and. values <= high)
+end function between
 
-! odd_cards([3, 8, 5, 2, 9, 4])   ! => [3, 5, 9]
+! between([3, 8, 5, 2, 9, 4], 4, 8)   ! => [8, 5, 4]
 ```
 
-The [Allocatable Arrays concept][concept-allocatable-arrays] shows a more general way: an allocatable result takes whatever size is assigned to it.
+Another way is to work out the size in the declaration, with `count` of the same mask, as in `integer :: found(count(values >= low .and. values <= high))`.
 
 `pack` has an optional third argument, an array that fills the rest of the result, so that the result has the size of that array:
 
@@ -87,7 +88,7 @@ pack(a, a > 4, [0, 0, 0, 0, 0, 0])   ! => [8, 5, 9, 0, 0, 0]
 
 ```fortran
 merge(0, a, odd)        ! => [0, 8, 0, 2, 0, 4]
-merge(a + 1, a, odd)    ! => [4, 8, 6, 2, 10, 4]
+merge(a, -a, a > 4)     ! => [-3, 8, 5, -2, 9, -4]
 ```
 
 A single value, such as the `0` here, counts as that value in every element.

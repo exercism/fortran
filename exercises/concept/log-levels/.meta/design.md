@@ -15,7 +15,7 @@ Teach the `strings` concept: Fortran's `character` type, and the built-in functi
 
 ## Out of scope
 
-- Declaring fixed-length strings, and `len_trim`: the introduction explains them, but no task needs them.
+- Declaring fixed-length strings, which the introduction explains, but no task needs; and `len_trim`, which is in `about.md` only.
 - Comparing strings, and `adjustr`, `repeat`, `llt` and the other functions in `about.md` only.
 - Changing case, which belongs to the `characters` concept: unlike the Julia exercise, `log_level` returns the level in capitals, as it appears in the line.
 - Tabs, carriage returns and newlines, which belong to the `characters` concept: unlike the Julia exercise, the lines contain only blanks.

@@ -10,6 +10,7 @@ program election_day_test_main
   type(election_result), target :: test_election_target
   type(election_result), pointer :: test_election => null()
   type(election_result), pointer :: test_first_election => null()
+  logical :: test_swapped
 
   ! Task 1: Create a vote counter
   call set_task(1)
@@ -90,9 +91,11 @@ program election_day_test_main
   call assert_equal(7, test_value_of(test_counter), "after a swap, the first counter has 7 votes")
   call assert_equal(3, test_votes, "a swap does not change the first target")
   call assert_equal(7, test_other_votes, "a swap does not change the second target")
+  ! A solution that swaps the values instead would crash on an empty counter, so then skip that swap: both tests fail
+  test_swapped = associated(test_counter, test_other_votes) .and. associated(test_second, test_votes)
   test_counter => null()
   test_second => test_votes
-  call swap_counters(test_counter, test_second)
+  if (test_swapped) call swap_counters(test_counter, test_second)
   call assert_equal(.true., associated(test_counter, test_votes), &
     "swapping with an empty counter moves the target to the first counter")
   call assert_equal(.false., associated(test_second), &

@@ -21,6 +21,7 @@ It takes the `stack`, an allocatable `integer` array, and a `card`, an `integer`
 It adds the card to the top of the stack, in place.
 
 Elyse sometimes starts with no stack at all: if `stack` is not allocated, the card becomes the only card of a new stack.
+Check for this yourself: the tests cannot always detect a missing check, but without it the program may crash.
 
 ```fortran
 integer, allocatable :: stack(:)
@@ -39,6 +40,7 @@ It takes the `stack` and a `position`, an `integer`, and removes the card at tha
 The cards above it move down one position.
 
 If there is no card at that position, the stack stays as it was.
+In this task and the next, the stack is always allocated, though it may be empty.
 
 ```fortran
 stack = [3, 2, 6, 4, 8]

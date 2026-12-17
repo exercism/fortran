@@ -51,10 +51,10 @@ contains
   function display_result(election) result(message)
     type(election_result), pointer, intent(in) :: election
     character(len=:), allocatable :: message
-    character(len=100) :: buffer
+    character(len=20) :: buffer
 
-    write(buffer, '(a, a, i0, a)') election%name, " (", election%votes, ")"
-    message = trim(buffer)
+    write(buffer, '(i0)') election%votes
+    message = election%name // " (" // trim(buffer) // ")"
   end function display_result
 
   ! Task 6

@@ -100,6 +100,7 @@ type :: counter
   integer, private :: count = 0
 contains
   procedure :: increment
+  procedure :: add
   procedure :: total => counter_total
 end type counter
 ```

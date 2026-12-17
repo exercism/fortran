@@ -17,8 +17,8 @@ Teach the `type-extension` concept: extending a type, inheriting its components 
 
 - Declaring the types, `extends`, the deferred binding, its abstract interface, the overrides of the deferred binding, and `prepare_spell`'s binding: the tests do not compile without them, so the stub declares them (see **Open questions** in the roadmap).
   The student writes the one override that compilation does not need, `vulnerable` in `wizard`.
-- `select type`, polymorphic variables, the parent component, `non_overridable`, and calling the parent's procedure from an override, which are in `about.md` only.
-  The tests use polymorphic variables, but the student does not need to.
+- `select type`, the parent component, `non_overridable`, and calling the parent's procedure from an override, which are in `about.md` only.
+- Polymorphic variables, which the introduction only mentions: the tests use them, but the student does not need to.
 - Writing an abstract interface, which belongs to the `procedure-arguments` concept: the introduction teaches how to read one.
 - Private components, from the `type-bound-procedures` concept, which the exercise neither needs nor forbids.
 

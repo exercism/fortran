@@ -184,7 +184,7 @@ integer function total(cards)
 end function total
 
 ! total([1, 2, 4, 1])         ! => 8
-! total(a(2:3))               ! => 50, with a as above
+! total(a(2:3))               ! => 50, with a = [10, 20, 30, 40, 50]
 ! total([integer ::])         ! => 0
 ```
 
@@ -234,6 +234,20 @@ end function squares
 
 The size of the result must be known when the function starts.
 A function that cannot know it in advance, such as one that keeps only some of the elements, returns an allocatable array, from the [Allocatable Arrays concept][concept-allocatable-arrays].
+
+## Arrays of strings
+
+An array can hold strings, all with the same length, which belongs to the type of the array:
+
+```fortran
+character(len=6) :: names(3)
+
+names = [character(len=6) :: "Ada", "Grace", "Alan"]
+names(1)   ! => "Ada   "
+```
+
+The type at the start of the constructor pads each string to that length; without it, strings of different lengths are a compile error.
+An argument declared as `character(len=*), intent(in) :: names(:)` accepts an array of any size, with strings of any length.
 
 ## Printing arrays
 

@@ -6,8 +6,9 @@ You have been asked to write some functions that move and resize the points on a
 A point is an array of `double precision` coordinates: two for a point on a flat map, and three when it also has a height.
 Your functions should work on points of any number of coordinates, without taking them apart into separate `x` and `y` values.
 
-The file `coordinate_transformation.f90` already declares the four functions, each with the `elemental` or `pure` prefix it needs.
-Each one returns `-1d0`; replace each placeholder with your own code.
+The file `coordinate_transformation.f90` already declares five functions, each with the `elemental` or `pure` prefix it needs.
+The first four return `-1d0`, and the last an array filled with `-999d0`; replace each placeholder with your own code.
+In task 5, you will also write an elemental function from scratch.
 
 ## 1. Scale a coordinate
 
@@ -60,3 +61,26 @@ distance([1d0, 2d0, 3d0], [4d0, 6d0, 15d0])      ! => 13d0
 ```
 
 This function cannot be elemental: its result depends on every coordinate of both points, not on one coordinate at a time.
+
+## 5. Wrap longitudes
+
+On a map of the world, the first coordinate of a point can be its longitude, in degrees from `-180` to `180`.
+Moving a point can take its longitude past the edge of the map, where the numbers start again from the other side: `190` is the same place as `-170`.
+
+First, write an elemental function of your own, `wrap_longitude`, which the file does not declare.
+It takes a single `longitude`, a `double precision`, and returns the same place as a longitude from `-180` to `180`:
+
+- above `180`, subtract `360`;
+- below `-180`, add `360`;
+- otherwise, the longitude does not change.
+
+No longitude is so far out that it needs wrapping more than once.
+
+Then complete the `wrap_longitudes` function, which takes an array of `longitudes`, and returns an array of the same size, with each one wrapped.
+Use your elemental function, and no loop.
+
+```fortran
+wrap_longitudes([170d0, 190d0, -185d0])    ! => [170d0, -170d0, 175d0]
+```
+
+The tests call only `wrap_longitudes`, so they cannot check that your own function is elemental.

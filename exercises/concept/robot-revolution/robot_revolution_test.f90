@@ -75,6 +75,10 @@ program robot_revolution_test_main
                     'robot_oriented: not facing (1, 1)')
   call assert_equal(.false., robot_oriented(test_orientation(), [-2d0, 0d0]), &
                     'robot_oriented: not facing (-2, 0)')
+  call assert_equal(.true., robot_oriented(test_facing(1d0), 3 * [cos(1d0), sin(1d0)]), &
+                    'robot_oriented: facing an angle of 1 radian, with a direction at 1 radian')
+  call assert_equal(.false., robot_oriented(test_facing(1d0), 3 * [cos(1.01d0), sin(1.01d0)]), &
+                    'robot_oriented: facing an angle of 1 radian, with a direction at 1.01 radians')
 
   ! Task 4: Find the robot's body coordinates
   call set_task(4)
@@ -116,6 +120,18 @@ contains
       0.7071067811865475d0, 0.0d0, -0.7071067811865475d0], &
       [2, 3], order=[2, 1])
   end function test_orientation
+
+  ! The orientation of a robot that faces at the angle given, in radians.
+  function test_facing(angle) result(orientation)
+    double precision, intent(in) :: angle
+    double precision :: orientation(2, 3)
+
+    orientation = reshape([ &
+      cos(angle + acos(-1d0) / 2), sin(angle + acos(-1d0) / 2), &
+      cos(angle), sin(angle), &
+      cos(angle - acos(-1d0) / 2), sin(angle - acos(-1d0) / 2)], &
+      [2, 3])
+  end function test_facing
 
   ! .true. if the matrices have the same shape and every element is within 1d-9.
   logical function test_close(expected, actual)

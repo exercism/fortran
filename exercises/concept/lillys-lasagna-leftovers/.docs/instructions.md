@@ -53,6 +53,7 @@ Complete the `split_leftovers` function.
 It takes the `weight` of the leftovers, and two optional arguments, `human` and `alien`: the number of containers that you and Lilly found.
 All three are `integer`.
 It returns the weight of leftovers that do not fit into the containers: the weight minus the number of containers.
+There are never more containers than leftovers.
 
 If you or Lilly did not say how many containers you found, assume 10.
 

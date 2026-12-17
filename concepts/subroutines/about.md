@@ -57,7 +57,7 @@ The intents are a promise that the compiler checks, and they tell a reader what 
 ## Changing an argument
 
 In C, Java, JavaScript, Python and Go, assigning to a parameter inside a function never changes the caller's variable.
-Changing the elements of an array or list that was passed in is another matter: the caller sees that change in all of them.
+Changing the elements of an array or list (a slice, in Go) that was passed in is another matter: the caller sees that change in all of them.
 In Fortran, a procedure's argument stands for the caller's own variable, so an assignment to an `intent(inout)` or `intent(out)` argument changes the caller's variable:
 
 ```fortran
@@ -164,7 +164,7 @@ Before leaving, make sure that every `intent(out)` argument has been set.
 ## Arguments without an intent
 
 `intent` is optional, and an argument without one can be read and changed.
-Then nothing checks how the procedure is called, so a mistake shows up only when the program runs:
+Then nothing checks that the caller passes a variable, so a mistake shows up only when the program runs:
 
 ```fortran
 subroutine double_it(x)
@@ -204,6 +204,8 @@ A pure function, from the [Elemental Procedures concept][concept-elemental-proce
 
 Subroutines can be `pure` and `elemental` too.
 
+A procedure can even be an argument of another procedure, as the [Procedure Arguments concept][concept-procedure-arguments] shows.
+
 ## Keyword arguments
 
 Arguments can also be passed by name, in any order, such as `call split_time(135, minutes=m, hours=h)`.
@@ -222,6 +224,7 @@ The [Optional Arguments concept][concept-optional-arguments] explains keyword ar
 [concept-booleans]: https://exercism.org/tracks/fortran/concepts/booleans
 [concept-elemental-procedures]: https://exercism.org/tracks/fortran/concepts/elemental-procedures
 [concept-optional-arguments]: https://exercism.org/tracks/fortran/concepts/optional-arguments
+[concept-procedure-arguments]: https://exercism.org/tracks/fortran/concepts/procedure-arguments
 [ref-fortran-subroutines]: https://fortran-lang.org/learn/quickstart/organising_code/#subroutines
 [web-intel-intent]: https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/intent.html
 [web-intel-subroutine]: https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-0/subroutine.html

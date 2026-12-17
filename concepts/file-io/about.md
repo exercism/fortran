@@ -121,6 +121,7 @@ read(unit, *) name, score   ! "Alice 42" => name = "Alice", score = 42
 ```
 
 A list-directed `read` of a string stops at the first blank or comma, unless the text is in quotes; and it continues onto the next lines if a line has too few values.
+A `/` outside quotes ends the `read`, and leaves the remaining variables as they were, so read dates and file paths with `'(a)'` instead.
 For text with a known layout, a format with field widths is more precise: `read(unit, '(a5, i3)') name, score` reads 5 characters, then 3.
 
 `read(unit, *)`, with nothing to read, skips a line.

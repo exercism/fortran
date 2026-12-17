@@ -4,6 +4,8 @@ program hyperinflation_hits_hyperia_test_main
   use hyperinflation_hits_hyperia
   implicit none
 
+  integer :: test_power = 127
+
   ! Task 1: Print bank note denominations
   call set_task(1)
   call assert_equal("10000000", display_denomination(10000_int64, 1000_int64), &
@@ -61,6 +63,15 @@ program hyperinflation_hits_hyperia_test_main
     "1.5 times 2")
   call assert_equal("*** Much Too Big ***", display_chief_economist_salary(huge(1.0_salary_kind) / 1000, 2000.0_salary_kind), &
     "huge over 1000, times 2000, is much too big")
+
+  ! The longest amounts, last, since a buffer that is too short stops the program
+  call set_task(2)
+  call assert_equal("170141183460469231731687303715884105728.00", display_gdp(2.0_real32**test_power, 1.0_real32), &
+    "an amount with 39 digits before the decimal point")
+  call set_task(4)
+  test_power = 1023
+  call assert_equal(311, len(display_chief_economist_salary(2.0_salary_kind**test_power, 1.0_salary_kind)), &
+    "an amount with 308 digits before the decimal point has 311 characters")
 
   call test_report()
 

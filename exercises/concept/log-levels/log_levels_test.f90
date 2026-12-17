@@ -52,4 +52,4 @@ program log_levels_test_main
 
   call test_report()
 
-end program
+end program log_levels_test_main

@@ -224,7 +224,7 @@ Python does not enforce privacy: a leading underscore, as in `_balance`, is only
 
 A structure constructor cannot give a value to a private component outside the module.
 `counter(5)` is then a compile error, but `counter()` works, since `count` has a default value.
-A private component without a default value makes the structure constructor unusable outside the module.
+A private component without a default value, unless it is `allocatable`, makes the structure constructor unusable outside the module.
 
 So a module usually provides a function to build a new value:
 

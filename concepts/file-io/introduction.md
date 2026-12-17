@@ -53,6 +53,12 @@ open(newunit=unit, file="scores.txt", status="old", position="append", action="w
 
 ## Reading
 
+Open the file for reading first:
+
+```fortran
+open(newunit=unit, file="scores.txt", status="old", action="read")
+```
+
 `read` reads one line each time it runs, and goes on to the next line.
 With the format `'(a)'`, it reads the whole line into a `character` variable, padded with blanks at the end, or cut short if the variable is too short:
 
@@ -62,14 +68,17 @@ character(len=100) :: line
 read(unit, '(a)') line   ! line => "Alice 42", then blanks
 ```
 
-With `*` as the format, `read` splits the line at blanks and commas, and converts each part to the type of its variable:
+With `*` as the format, `read` splits the line at blanks and commas, and converts each part to the type of its variable.
+Here, it reads the second line:
 
 ```fortran
 character(len=20) :: name
 integer :: score
 
-read(unit, *) name, score   ! name => "Alice", score => 42
+read(unit, *) name, score   ! name => "Bob", score => 7
 ```
+
+If a line has too few values, this form goes on to the next line to find the rest.
 
 ## Errors and the end of the file
 
@@ -100,6 +109,8 @@ After the loop, the intrinsic function `is_iostat_end(io_status)` tells whether 
 `iomsg=`, with a `character` variable, also stores a message that describes the error:
 
 ```fortran
+character(len=100) :: message
+
 open(newunit=unit, file="missing.txt", status="old", iostat=io_status, iomsg=message)
 ! io_status => 2 with GFortran, and message => "Cannot open file 'missing.txt': No such file or directory"
 ```

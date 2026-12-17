@@ -31,4 +31,14 @@ contains
     distance = -1d0 ! Replace this line with your implementation
   end function distance
 
+  ! Task 5
+  ! Write an elemental function that wraps a single longitude here, then use it in `wrap_longitudes`
+
+  pure function wrap_longitudes(longitudes) result(wrapped)
+    double precision, intent(in) :: longitudes(:)
+    double precision :: wrapped(size(longitudes))
+
+    wrapped = -999d0 ! Replace this line with your implementation
+  end function wrap_longitudes
+
 end module coordinate_transformation

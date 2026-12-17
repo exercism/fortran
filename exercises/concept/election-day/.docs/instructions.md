@@ -19,7 +19,7 @@ end type election_result
 
 A vote counter keeps track of the votes of one candidate.
 
-Complete the function `new_vote_counter`, which takes an `integer`, `initial_votes`, and returns a pointer to a new `integer` that holds that number of votes.
+Complete the `new_vote_counter` function, which takes an `integer`, `initial_votes`, and returns a pointer to a new `integer` that holds that number of votes.
 Each call must create a new counter, with a target of its own.
 
 ```fortran
@@ -32,7 +32,7 @@ counter
 
 ## 2. Get the number of votes from a counter
 
-Complete the function `vote_count`, which takes a counter, `counter`, an `integer` pointer, and returns the number of votes in the counter, an `integer`.
+Complete the `vote_count` function, which takes a counter, `counter`, an `integer` pointer, and returns the number of votes in the counter, an `integer`.
 A counter that does not refer to anything has no votes, so the function returns `0` for it.
 
 ```fortran
@@ -51,7 +51,7 @@ vote_count(counter)
 
 It is finally time to count the votes.
 
-Complete the subroutine `increment_vote_count`, which takes a counter, `counter`, an `integer` pointer, and an `integer`, `increment`, and adds `increment` to the votes in the counter.
+Complete the `increment_vote_count` subroutine, which takes a counter, `counter`, an `integer` pointer, and an `integer`, `increment`, and adds `increment` to the votes in the counter.
 The counter always refers to something.
 
 ```fortran
@@ -66,7 +66,7 @@ votes
 
 With all the votes counted, each candidate's name needs to go with their votes.
 
-Complete the function `new_election_result`, which takes a string, `name`, and an `integer`, `votes`, and returns a pointer to a new `election_result` with that name and those votes.
+Complete the `new_election_result` function, which takes a string, `name`, and an `integer`, `votes`, and returns a pointer to a new `election_result` with that name and those votes.
 
 ```fortran
 type(election_result), pointer :: election => null()
@@ -83,7 +83,7 @@ election%votes
 The new president is announced on the school's digital message boards.
 The message shows the name of the candidate and their votes, in the format `<name> (<votes>)`, such as `"Peter (51)"`.
 
-Complete the function `display_result`, which takes a pointer to an `election_result`, `election`, and returns the message, a string with no blanks at the end.
+Complete the `display_result` function, which takes a pointer to an `election_result`, `election`, and returns the message, a string with no blanks at the end.
 
 ```fortran
 election => new_election_result("Peter", 51)
@@ -95,7 +95,7 @@ display_result(election)
 
 During the recount, it turns out that two counters were mixed up: the counter labelled with one candidate's name refers to the other candidate's votes.
 
-Complete the subroutine `swap_counters`, which takes two counters, `first` and `second`, both `integer` pointers, and swaps what they refer to.
+Complete the `swap_counters` subroutine, which takes two counters, `first` and `second`, both `integer` pointers, and swaps what they refer to.
 The votes themselves must not change: only the counters move.
 Either counter may refer to nothing.
 

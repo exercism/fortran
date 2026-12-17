@@ -18,7 +18,6 @@ Teach the `errors` concept: reporting failures through a status argument with na
 - Optional status arguments, which need the `optional-arguments` concept.
 - Declaring the named constants: the stub declares them, since the tests use them.
 - Numbers in the messages, with `write` from the `string-formatting` concept: every message is a fixed string.
-- `select case`, from the `select-case` concept, which is up the prerequisite chain but not needed: the exemplar for task 3 uses an `if` chain.
 
 ## Concepts
 
@@ -26,7 +25,7 @@ Teach the `errors` concept: reporting failures through a status argument with na
 
 ## Prerequisites
 
-- `string-formatting`, and through it `subroutines`, for `intent(out)` arguments, `strings`, for the messages, and `conditionals`.
+- `string-formatting`, and through it `subroutines`, for `intent(out)` arguments, `select-case`, for task 3, `strings`, for the messages, and `conditionals`.
   No task needs formatting; `string-formatting` is a prerequisite only because of the order of the syllabus.
 
 ## Notes for maintainers

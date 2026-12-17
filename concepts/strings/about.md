@@ -84,7 +84,7 @@ adjustr(line)               ! => "      padded"
 To remove the blanks at both ends, as `strip` does in Python and `trim` does in Java and JavaScript, write `trim(adjustl(s))`.
 
 These functions deal only with blanks, the space character.
-A tab or a newline is not a blank, and `trim` leaves it alone.
+A tab or a newline is not a blank, and `trim` leaves it alone, unlike `strip` and `trim` in those languages, which remove tabs and newlines too.
 
 ## Joining strings
 
@@ -121,7 +121,8 @@ word(2:2)          ! => "o", a single character
 
 If `j` is less than `i`, the substring is empty, with length 0.
 Otherwise, both positions must be within the string.
-A position outside it is a bug, which the compiler does not catch: the program may crash, or give a wrong result.
+A position outside it is a bug: the program may crash, or give a wrong result.
+The compiler catches it only when it knows both the positions and the length, as in `word(1:9)` for a `word` of length 8: `Substring end index at (1) exceeds the string length`.
 GFortran's `-fcheck=bounds` option makes the program stop with an error message instead.
 
 A substring can also be assigned to, which changes part of a variable:

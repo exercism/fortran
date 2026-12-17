@@ -44,12 +44,14 @@ cmplx(x, y, kind(1d0))
 cmplx(x, kind=kind(1d0))   ! imaginary part 0
 ```
 
+In the second line, `kind=` names the argument, a keyword argument from the [Optional Arguments concept][concept-optional-arguments], since `y` is left out.
+
 The kind matters.
 For historical reasons, `cmplx` without a `kind` always returns a default `complex`, whatever the kind of its arguments:
 
 ```fortran
-cmplx(0.1d0, 0.2d0)              ! => (0.10000000149011612, 0.20000000298023224)
-cmplx(0.1d0, 0.2d0, kind(1d0))   ! => (0.1d0, 0.2d0)
+z = cmplx(0.1d0, 0.2d0)              ! z => (0.10000000149011612d0, 0.20000000298023224d0)
+z = cmplx(0.1d0, 0.2d0, kind(1d0))   ! z => (0.1d0, 0.2d0)
 ```
 
 GFortran warns about the first line with `-Wall`, but many compilers do not, and the lost precision can be hard to track down.
@@ -160,6 +162,7 @@ write(text, '(f0.2, " + ", f0.2, "i")') (3d0, 4d0)   ! text => "3.00 + 4.00i"
 - [Wikipedia: Polar coordinate system][wiki-polar]
 
 [concept-kinds]: https://exercism.org/tracks/fortran/concepts/kinds
+[concept-optional-arguments]: https://exercism.org/tracks/fortran/concepts/optional-arguments
 [concept-string-formatting]: https://exercism.org/tracks/fortran/concepts/string-formatting
 [ref-gfortran-aimag]: https://gcc.gnu.org/onlinedocs/gfortran/AIMAG.html
 [ref-gfortran-atan2]: https://gcc.gnu.org/onlinedocs/gfortran/ATAN2.html

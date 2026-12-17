@@ -195,21 +195,26 @@ A function can return a pointer, if its result has the `pointer` attribute.
 The caller must use `=>` for the result:
 
 ```fortran
-function new_score(points) result(score)
-  integer, intent(in) :: points
-  integer, pointer :: score
+function higher(a, b) result(best)
+  integer, pointer, intent(in) :: a
+  integer, pointer, intent(in) :: b
+  integer, pointer :: best
 
-  allocate(score)
-  score = points
-end function new_score
+  if (a >= b) then
+    best => a
+  else
+    best => b
+  end if
+end function higher
 ```
 
 ```fortran
-s => new_score(10)   ! s refers to the new target
+p => higher(x, y)   ! p refers to x or y
 ```
 
-With `s = new_score(10)` instead, the value is copied into the target that `s` already refers to, and the new target is leaked.
-If `s` does not refer to anything, the program crashes.
+With `p = higher(x, y)` instead, the value is copied into the target that `p` already refers to.
+If `p` does not refer to anything, the program crashes.
+And if a function allocates a new target for its result, a caller that uses `=` leaks that target, since nothing refers to it any more.
 
 A dummy argument can be a pointer.
 Its `intent` then applies to the pointer, its association, and not to the value of its target:
@@ -220,17 +225,23 @@ Its `intent` then applies to the pointer, its association, and not to the value 
 | `pointer, intent(inout)` | yes | yes, and the caller's pointer follows |
 | `pointer, intent(out)` | yes | yes; the pointer starts undefined |
 
-So a subroutine can swap two pointers, without touching their targets:
+So a subroutine can add a node to the front of the linked list above, by making the caller's pointer refer to the new node:
 
 ```fortran
-subroutine swap(a, b)
-  integer, pointer, intent(inout) :: a, b
-  integer, pointer :: temp
+subroutine add_first(head, value)
+  type(node), pointer, intent(inout) :: head
+  integer, intent(in) :: value
+  type(node), pointer :: new_node
 
-  temp => a
-  a => b
-  b => temp
-end subroutine swap
+  allocate(new_node)
+  new_node%value = value
+  new_node%next => head
+  head => new_node
+end subroutine add_first
+```
+
+```fortran
+call add_first(head, 0)   ! the list is now 0, 1, 2
 ```
 
 The actual argument for a pointer dummy must itself be a pointer.

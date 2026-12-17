@@ -4,6 +4,8 @@ program bandwagoner_test_main
   implicit none
 
   type(team) :: test_team
+  character(len=:), allocatable :: test_expected
+  character(len=:), allocatable :: test_actual
 
   ! Task 1: Define the coach
   call set_task(1)
@@ -26,11 +28,15 @@ program bandwagoner_test_main
 
   ! Task 3: Define the team
   call set_task(3)
-  call assert_equal("Indiana Pacers, coached by Larry Bird (former player)", &
-                    describe_team(create_team("Indiana Pacers", create_coach("Larry Bird", .true.), create_stats(58, 24))), &
+  ! Descriptions of teams are too long for a failure message, which is cut to 80 characters,
+  ! so each test compares the part around the first difference.
+  test_expected = "Indiana Pacers, coached by Larry Bird (former player)"
+  test_actual = describe_team(create_team("Indiana Pacers", create_coach("Larry Bird", .true.), create_stats(58, 24)))
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
                     "describe a team whose coach was a former player")
-  call assert_equal("LA Lakers, coached by Del Harris", &
-                    describe_team(create_team("LA Lakers", create_coach("Del Harris", .false.), create_stats(61, 21))), &
+  test_expected = "LA Lakers, coached by Del Harris"
+  test_actual = describe_team(create_team("LA Lakers", create_coach("Del Harris", .false.), create_stats(61, 21)))
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
                     "describe a team whose coach was not a former player")
   call assert_equal(32, len(describe_team(create_team("LA Lakers", create_coach("Del Harris", .false.), &
                                                       create_stats(61, 21)))), &
@@ -40,17 +46,23 @@ program bandwagoner_test_main
   call set_task(4)
   test_team = create_team("New York Knicks", create_coach("Willis Reed", .true.), create_stats(6, 8))
   call replace_coach(test_team, create_coach("Red Holzman", .true.))
-  call assert_equal("New York Knicks, coached by Red Holzman (former player)", describe_team(test_team), &
+  test_expected = "New York Knicks, coached by Red Holzman (former player)"
+  test_actual = describe_team(test_team)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
                     "replace a former player with another")
 
   test_team = create_team("LA Lakers", create_coach("Del Harris", .false.), create_stats(31, 33))
   call replace_coach(test_team, create_coach("Magic Johnson", .true.))
-  call assert_equal("LA Lakers, coached by Magic Johnson (former player)", describe_team(test_team), &
+  test_expected = "LA Lakers, coached by Magic Johnson (former player)"
+  test_actual = describe_team(test_team)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
                     "replace a coach with a former player")
 
   test_team = create_team("Miami Heat", create_coach("Pat Riley", .true.), create_stats(10, 11))
   call replace_coach(test_team, create_coach("Erik Spoelstra", .false.))
-  call assert_equal("Miami Heat, coached by Erik Spoelstra", describe_team(test_team), &
+  test_expected = "Miami Heat, coached by Erik Spoelstra"
+  test_actual = describe_team(test_team)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
                     "replace a former player with a coach who was not")
 
   ! Task 5: Check for the same team
@@ -81,6 +93,11 @@ program bandwagoner_test_main
                     is_same_team(test_team, &
                                  create_team("Boston Celtics", create_coach("Red Auerbach", .false.), create_stats(58, 21))), &
                     "different losses are a different team")
+  call replace_coach(test_team, create_coach("Brad Stevens", .false.))
+  call assert_equal(.true., &
+                    is_same_team(test_team, &
+                                 create_team("Boston Celtics", create_coach("Brad Stevens", .false.), create_stats(58, 22))), &
+                    "replace_coach does not change the name or the stats")
 
   ! Task 6: Check if you should root for a team
   call set_task(6)
@@ -112,5 +129,29 @@ program bandwagoner_test_main
                     "do not root for a team with as many losses as wins")
 
   call test_report()
+
+contains
+
+  ! The part of text around the first place where it differs from other,
+  ! or the start of text if they are the same.
+  function test_excerpt(text, other) result(excerpt)
+    character(len=*), intent(in) :: text
+    character(len=*), intent(in) :: other
+    character(len=:), allocatable :: excerpt
+    integer, parameter :: before = 10
+    integer, parameter :: width = 22
+    integer :: first
+
+    first = 1
+    if (text /= other) then
+      do while (first <= min(len(text), len(other)))
+        if (text(first:first) /= other(first:first)) exit
+        first = first + 1
+      end do
+    end if
+    first = max(1, first - before)
+    excerpt = text(first:min(len(text), first + width - 1))
+    if (first > 1) excerpt = "..." // excerpt
+  end function test_excerpt
 
 end program bandwagoner_test_main

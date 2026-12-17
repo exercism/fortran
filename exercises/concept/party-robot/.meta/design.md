@@ -35,7 +35,9 @@ Teach the `string-formatting` concept: turning numbers into text by writing them
   - task 4, `table_number`, is new: it practises `read`, which the Go exercise does not cover;
   - the names are ASCII, such as `Xuan Jing` for Go's `Xuân Jing`, and Go's `by the façade` became `by the window`, since a failure message cut to 80 bytes could split a multi-byte character and make the test runner's JSON invalid.
 - The tests use Go's cases, plus the instructions' examples, a 4-digit distance (`1234.56d0`) that a fixed-width `f` descriptor such as `f4.1` cannot hold, two-digit and one-digit ages, and a card with a blank only at the end (`"12 "`).
-- Task 3's expected strings are longer than the 80 characters of a failure message on the website, so two more tests pass a logical from `index`, to show a learner whether the leading zeros (`table 003.`) and the rounding (`9.96d0` to `10.0`, which carries into a new digit) are right.
+- Task 3's expected strings are longer than the 80 characters of a failure message, so its tests compare only an excerpt of each string, made by `test_excerpt` in the test program: 22 characters around the first difference.
+  Both excerpts then fit, as in `Expected < ... to table 027. Your ta > but got < ... to table 27. Your tab >`.
+- Since an excerpt shows only the first difference, two more tests pass a logical from `index`, to show a learner whether the leading zeros (`table 003.`) and the rounding (`9.96d0` to `10.0`, which carries into a new digit) are right.
 - Each string task has a test of `len`, since `assert_equal` compares strings with `==`, which ignores blanks at the end, and a solution that forgets `trim` would otherwise pass.
 - Task 1 needs no format at all, which keeps the first task gentle; the hints say that `//` is enough.
 - The stub returns empty strings and `-1`, which no test expects, so every test fails on the stub.

@@ -31,6 +31,10 @@ It was planned and built with Claude Code skills: `syllabus-design` writes and u
     The base type is `abstract`, with a `deferred` binding: the stub gives its `abstract interface` and the overrides that the deferred binding requires, and the concept's introduction explains how to read them, since `abstract interface` belongs to `procedure-arguments`, which is not a prerequisite.
   - `operator-overloading` (decided, 2026-12-14): the stub declares the complete type, every `interface operator(...)` and `interface assignment(=)` block, and each procedure's signature with its intents.
     The student writes the bodies; the concept's docs teach writing the interface blocks.
+- **Untested syntax in stubs (decided, 2026-12-15)**: in `elemental-procedures`, `type-bound-procedures` and `operator-overloading`, the stub must declare the new syntax that the tests use, so students hardly wrote any.
+  Each exercise now ends with a task that asks for a piece of it from scratch: an elemental function, a binding and an operator.
+  The tests call only an ordinary procedure, declared in the stub, which uses that piece, so the stub still compiles.
+  The tests cannot check that the new syntax is used, so the instructions say so, and ask for it.
 - **`procedure-arguments` (decided, 2026-12-14)**: docs only, without Cheese Club, whose tasks Fortran solves more naturally with array masks than with procedure arguments.
   An exercise could be added later, with a new numerical story; nothing else in the syllabus depends on it.
 - **Features from outside a concept's prerequisite chain (decided, 2026-12-14)**: when a concept or its exercise needs only a little of a concept that is not a prerequisite, its introduction explains that part in a sentence or two, rather than adding a prerequisite.
@@ -100,7 +104,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 ### `arrays` ✅
 
 - **Prerequisites**: `loops`
-- **Teaches**: Array constructors, 1-based indexing, declaring explicit-shape and assumed-shape arrays, `size`, sections such as `a(2:4)`, looping over an array, and functions that return an array.
+- **Teaches**: Array constructors, 1-based indexing, declaring explicit-shape and assumed-shape arrays, `size`, sections such as `a(2:4)`, looping over an array, functions that return an array, and arrays of strings.
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards, returning a changed copy where the Scheme version changes the stack in place.
 - **Note**: Follow the Scheme track's adaptation, `scheme/elyses-enchantments`, for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
 
@@ -156,7 +160,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `allocatable-arrays`
 - **Teaches**: `pure` and `elemental` functions, what they may not do, and calling them on scalars and on whole arrays.
 - **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `r/coordinate-transformation`): scale and translate coordinates.
-- **Note**: R's tasks 3 and 4 return closures, which Fortran lacks: task 3 is an elemental function that translates and then scales, and task 4 is a pure `distance` function. Avoid the name `scale`, which is an intrinsic function.
+- **Note**: R's tasks 3 and 4 return closures, which Fortran lacks: task 3 is an elemental function that translates and then scales, and task 4 is a pure `distance` function. In task 5, `wrap_longitudes`, the student writes an elemental function from scratch (see **Open questions**). Avoid the name `scale`, which is an intrinsic function.
 
 ### `string-formatting` ✅
 
@@ -190,7 +194,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `derived-types`
 - **Teaches**: Procedures bound to a type, the passed-object argument with `class`, calling with `%`, and `private` components.
 - **Concept Exercise**: *Ellen's Alien Game* (`ellens-alien-game`, existing story, from `cpp/ellens-alien-game`): model aliens that can be hit and teleported.
-- **Note**: The stub declares the bindings and the passed objects (see **Open questions**); the tests read the private coordinates through `get_coordinates`.
+- **Note**: The stub declares the bindings and the passed objects (see **Open questions**); the tests read the private coordinates through `get_coordinates`. In task 6, `move_fleet`, the student writes a binding from scratch.
 
 ### `type-extension` ✅
 
@@ -204,7 +208,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `derived-types`
 - **Teaches**: `interface operator` for existing and new operators, `interface assignment`, and generic interfaces.
 - **Concept Exercise**: *Hyperia Forex* (`hyperia-forex`, existing story, from `csharp/hyperia-forex`): compare, add and scale currency amounts.
-- **Note**: The stub declares the type, every interface block and every procedure's arguments (see **Open questions**); the student writes the bodies. Amounts are integer cents in a `character(len=3)` currency (GFortran 13 loses a deferred-length component copied in a structure constructor). Errors for mismatched currencies are dropped: comparisons return `.false.`. Task 5 is a defined assignment to `double precision`; task 6, the new operator `.in.`, exchanges currencies at a fixed rate. Named generic interfaces are in the docs only.
+- **Note**: The stub declares the type, every interface block and every procedure's arguments for tasks 1 to 6 (see **Open questions**); the student writes the bodies, and in task 7, `can_afford`, the whole operator `<=`. Division, which is in the C# version, is left out. Amounts are integer cents in a `character(len=3)` currency (GFortran 13 loses a deferred-length component copied in a structure constructor). Errors for mismatched currencies are dropped: comparisons return `.false.`. Task 5 is a defined assignment to `double precision`; task 6, the new operator `.in.`, exchanges currencies at a fixed rate. Named generic interfaces are in the docs only.
 
 ### `pointers` ✅
 
@@ -246,7 +250,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `string-formatting`
 - **Teaches**: `random_number` on scalars and arrays, scaling to a range, random integers and choices, and `random_seed`.
 - **Concept Exercise**: *Captain's Log* (`captains-log`, existing story, from `julia/captains-log`): generate random planets, ships and stardates.
-- **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler. The introduction still explains `call` in one sentence, although `subroutines` is now up the prerequisite chain.
+- **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler.
 
 ### `file-io` ✅
 

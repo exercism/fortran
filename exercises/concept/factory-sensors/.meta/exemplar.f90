@@ -40,19 +40,20 @@ contains
     integer, intent(in) :: status
     character(len=:), allocatable :: message
 
-    if (status == check_passed) then
+    select case (status)
+    case (check_passed)
       message = "check passed"
-    else if (status == humidity_too_high) then
+    case (humidity_too_high)
       message = "humidity too high"
-    else if (status == sensor_broken) then
+    case (sensor_broken)
       message = "sensor broken"
-    else if (status == overheating) then
+    case (overheating)
       message = "overheating"
-    else if (status == machine_failure) then
+    case (machine_failure)
       message = "machine failure"
-    else
+    case default
       message = "unknown status"
-    end if
+    end select
   end function status_message
 
   ! Task 4

@@ -17,7 +17,7 @@
 
 ## 3. Describe a status
 
-- Compare the status with each named constant in turn.
+- A `select case`, from the [Select Case concept][concept-select-case], can have one `case` for each named constant.
 - A `character(len=:), allocatable` result, from the [Strings concept][concept-strings], is exactly as long as the string assigned to it, so it has no blanks at the end.
 
 ## 4. Monitor the machine
@@ -27,4 +27,5 @@
 - `len` tells you whether the message is still empty, and so whether a `"; "` is needed before the next part.
 
 [concept-conditionals]: https://exercism.org/tracks/fortran/concepts/conditionals
+[concept-select-case]: https://exercism.org/tracks/fortran/concepts/select-case
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

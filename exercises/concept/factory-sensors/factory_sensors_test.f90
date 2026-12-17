@@ -75,6 +75,7 @@ program factory_sensors_test_main
   call assert_equal("sensor broken", test_message, "machine_monitor(42, -300): message")
 
   call machine_monitor(90, -300, test_status, test_message)
+  call assert_equal(machine_failure, test_status, "machine_monitor(90, -300): status")
   call assert_equal("humidity too high; sensor broken", test_message, "machine_monitor(90, -300): message")
   call assert_equal(32, len(test_message), "machine_monitor(90, -300): length of the message")
 

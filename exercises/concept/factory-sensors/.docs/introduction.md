@@ -65,21 +65,41 @@ Nothing forces the caller to look at the status, so remember to check it.
 ### Messages
 
 A status suits a program, which has to decide what to do, but a person needs words.
-A function can turn a status into a message, with a `character(len=:), allocatable` result, from the [Strings concept][concept-strings]:
+A function can turn a status into a message, with a `select case` construct, from the [Select Case concept][concept-select-case], and a `character(len=:), allocatable` result, from the [Strings concept][concept-strings]:
 
 ```fortran
 function status_message(status) result(message)
   integer, intent(in) :: status
   character(len=:), allocatable :: message
 
-  if (status == success) then
+  select case (status)
+  case (success)
     message = "success"
-  else if (status == insufficient_funds) then
+  case (insufficient_funds)
     message = "not enough money in the account"
-  else
+  case default
     message = "something went wrong"
-  end if
+  end select
 end function status_message
+```
+
+A subroutine can pass back a message through a `character(len=:), allocatable, intent(out)` argument.
+Such an argument has no value when the subroutine starts, so give it one, such as `""`, before reading it or adding to it.
+
+### Errors from `read`
+
+A `read` from a string, from the [String Formatting concept][concept-string-formatting], stops the program if the text is not a number.
+With `iostat=`, it reports a status instead, which is `0` if all went well:
+
+```fortran
+character(len=10) :: text
+integer :: n, status
+
+text = "17 cm"
+read(text, *, iostat=status) n   ! status => 0, n => 17
+
+text = "tall"
+read(text, *, iostat=status) n   ! status is not 0, and n has no useful value
 ```
 
 ### Stopping the program
@@ -96,4 +116,6 @@ A procedure that others call should report a status instead, and let the caller 
 On this track, `error stop` ends the test run, so no later tests run; the tests never expect it.
 
 [concept-basics]: https://exercism.org/tracks/fortran/concepts/basics
+[concept-select-case]: https://exercism.org/tracks/fortran/concepts/select-case
+[concept-string-formatting]: https://exercism.org/tracks/fortran/concepts/string-formatting
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

@@ -24,6 +24,9 @@ deallocate(scores)
 allocated(scores)   ! => .false.
 ```
 
+After `allocate`, the elements have no defined values until you set them.
+The size can be `0`, which gives an array that is allocated, but has no elements.
+
 Allocating an array that is already allocated, or deallocating one that is not, stops the program with an error.
 So check with `allocated` first, when the array might be in either state.
 
@@ -56,12 +59,11 @@ An argument declared `allocatable` lets a subroutine change the size of the call
 The caller must pass an allocatable array:
 
 ```fortran
-subroutine add_score(scores, score)
+subroutine play_again(scores)
   integer, allocatable, intent(inout) :: scores(:)
-  integer, intent(in) :: score
 
-  scores = [scores, score]
-end subroutine add_score
+  scores = [scores, scores]   ! [5, 9] becomes [5, 9, 5, 9]
+end subroutine play_again
 ```
 
 An `allocatable, intent(inout)` argument may arrive unallocated, so check with `allocated` before using it, if that could happen.

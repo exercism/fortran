@@ -98,4 +98,4 @@ program interest_is_interesting_test_main
 
   call test_report()
 
-end program
+end program interest_is_interesting_test_main

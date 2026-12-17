@@ -16,14 +16,16 @@ program wizards_and_warriors_test_main
   call assert_equal("Character is a Wizard", test_wizard%describe(), "describe a wizard")
   call assert_equal(21, len(test_wizard%describe()), "the description has no blanks at the end")
   test_fighter = new_wizard()
-  call assert_equal("Character is a Wizard", test_fighter%describe(), "describe a wizard held as a fighter")
+  call assert_equal("Character is a Wizard", test_fighter%describe(), &
+                    "describe a wizard in a class(fighter) variable")
 
   ! Task 2: Make characters not vulnerable by default
   call set_task(2)
   test_warrior = new_warrior()
   call assert_equal(.false., test_warrior%vulnerable(), "a warrior is never vulnerable")
   test_fighter = new_warrior()
-  call assert_equal(.false., test_fighter%vulnerable(), "a warrior held as a fighter is not vulnerable")
+  call assert_equal(.false., test_fighter%vulnerable(), &
+                    "a warrior in a class(fighter) variable is not vulnerable")
 
   ! Task 3: Let wizards prepare a spell
   call set_task(3)
@@ -36,9 +38,11 @@ program wizards_and_warriors_test_main
   test_other_wizard = new_wizard()
   call assert_equal(.true., test_other_wizard%vulnerable(), "one wizard's spell does not protect another")
   test_fighter = test_wizard
-  call assert_equal(.false., test_fighter%vulnerable(), "a wizard with a spell held as a fighter")
+  call assert_equal(.false., test_fighter%vulnerable(), &
+                    "a wizard with a spell in a class(fighter) variable")
   test_fighter = new_wizard()
-  call assert_equal(.true., test_fighter%vulnerable(), "a wizard without a spell held as a fighter")
+  call assert_equal(.true., test_fighter%vulnerable(), &
+                    "a wizard without a spell in a class(fighter) variable")
 
   ! Task 4: Calculate the damage points of a wizard
   call set_task(4)
@@ -60,8 +64,9 @@ program wizards_and_warriors_test_main
   call assert_equal(6, test_warrior%damage_points(test_wizard), "a warrior attacks a wizard with a spell")
   call assert_equal(6, test_warrior%damage_points(new_warrior()), "a warrior attacks another warrior")
   test_fighter = new_warrior()
-  call assert_equal(10, test_fighter%damage_points(new_wizard()), "a warrior held as a fighter attacks a wizard")
+  call assert_equal(10, test_fighter%damage_points(new_wizard()), &
+                    "a warrior in a class(fighter) variable attacks a wizard")
 
   call test_report()
 
-end program
+end program wizards_and_warriors_test_main

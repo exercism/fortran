@@ -3,6 +3,9 @@ program party_robot_test_main
   use party_robot
   implicit none
 
+  character(len=:), allocatable :: test_expected
+  character(len=:), allocatable :: test_actual
+
   ! Task 1: Welcome a new guest to the party
   call set_task(1)
   call assert_equal("Welcome to my party, Christiane!", welcome("Christiane"), &
@@ -30,31 +33,38 @@ program party_robot_test_main
 
   ! Task 3: Give directions
   call set_task(3)
-  call assert_equal("Welcome to my party, Christiane! You have been assigned to " // &
-                    "table 027. Your table is on the left, exactly 23.8 meters " // &
-                    "from here. You will be sitting next to Frank.", &
-                    assign_table("Christiane", 27, "Frank", "on the left", 23.7834298d0), &
-                    'assign_table("Christiane", 27, "Frank", ...)')
-  call assert_equal("Welcome to my party, Chihiro! You have been assigned to " // &
-                    "table 022. Your table is straight ahead, exactly 9.2 meters " // &
-                    "from here. You will be sitting next to Akachi Chikondi.", &
-                    assign_table("Chihiro", 22, "Akachi Chikondi", "straight ahead", 9.2394381d0), &
-                    'assign_table("Chihiro", 22, "Akachi Chikondi", ...)')
-  call assert_equal("Welcome to my party, Xuan Jing! You have been assigned to " // &
-                    "table 004. Your table is by the window, exactly 23.5 meters " // &
-                    "from here. You will be sitting next to Renee.", &
-                    assign_table("Xuan Jing", 4, "Renee", "by the window", 23.470103d0), &
-                    'assign_table("Xuan Jing", 4, "Renee", ...)')
-  call assert_equal("Welcome to my party, Paula! You have been assigned to table " // &
-                    "101. Your table is on the right, exactly 100.0 meters from " // &
-                    "here. You will be sitting next to Chioma.", &
-                    assign_table("Paula", 101, "Chioma", "on the right", 100.0d0), &
-                    'assign_table("Paula", 101, "Chioma", ...)')
-  call assert_equal("Welcome to my party, Kofi! You have been assigned to table " // &
-                    "007. Your table is behind the stage, exactly 1234.6 meters " // &
-                    "from here. You will be sitting next to Lena.", &
-                    assign_table("Kofi", 7, "Lena", "behind the stage", 1234.56d0), &
-                    'assign_table("Kofi", 7, "Lena", ...)')
+  ! These messages are too long for a failure message, which is cut to 80 characters,
+  ! so each test compares the part around the first difference.
+  test_expected = "Welcome to my party, Christiane! You have been assigned to " // &
+                  "table 027. Your table is on the left, exactly 23.8 meters " // &
+                  "from here. You will be sitting next to Frank."
+  test_actual = assign_table("Christiane", 27, "Frank", "on the left", 23.7834298d0)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
+                    'assign_table("Christiane", 27, "Frank", "on the left", 23.7834298d0)')
+  test_expected = "Welcome to my party, Chihiro! You have been assigned to " // &
+                  "table 022. Your table is straight ahead, exactly 9.2 meters " // &
+                  "from here. You will be sitting next to Akachi Chikondi."
+  test_actual = assign_table("Chihiro", 22, "Akachi Chikondi", "straight ahead", 9.2394381d0)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
+                    'assign_table("Chihiro", 22, "Akachi Chikondi", "straight ahead", 9.2394381d0)')
+  test_expected = "Welcome to my party, Xuan Jing! You have been assigned to " // &
+                  "table 004. Your table is by the window, exactly 23.5 meters " // &
+                  "from here. You will be sitting next to Renee."
+  test_actual = assign_table("Xuan Jing", 4, "Renee", "by the window", 23.470103d0)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
+                    'assign_table("Xuan Jing", 4, "Renee", "by the window", 23.470103d0)')
+  test_expected = "Welcome to my party, Paula! You have been assigned to table " // &
+                  "101. Your table is on the right, exactly 100.0 meters from " // &
+                  "here. You will be sitting next to Chioma."
+  test_actual = assign_table("Paula", 101, "Chioma", "on the right", 100.0d0)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
+                    'assign_table("Paula", 101, "Chioma", "on the right", 100.0d0)')
+  test_expected = "Welcome to my party, Kofi! You have been assigned to table " // &
+                  "007. Your table is behind the stage, exactly 1234.6 meters " // &
+                  "from here. You will be sitting next to Lena."
+  test_actual = assign_table("Kofi", 7, "Lena", "behind the stage", 1234.56d0)
+  call assert_equal(test_excerpt(test_expected, test_actual), test_excerpt(test_actual, test_expected), &
+                    'assign_table("Kofi", 7, "Lena", "behind the stage", 1234.56d0)')
   call assert_equal(.true., index(assign_table("Ada", 3, "Bo", "here", 9.96d0), "table 003.") > 0, &
                     'table 3 is written as 003')
   call assert_equal(.true., index(assign_table("Ada", 3, "Bo", "here", 9.96d0), "exactly 10.0 meters") > 0, &
@@ -72,5 +82,29 @@ program party_robot_test_main
   call assert_equal(12, table_number("12 "), 'table_number("12 ")')
 
   call test_report()
+
+contains
+
+  ! The part of text around the first place where it differs from other,
+  ! or the start of text if they are the same.
+  function test_excerpt(text, other) result(excerpt)
+    character(len=*), intent(in) :: text
+    character(len=*), intent(in) :: other
+    character(len=:), allocatable :: excerpt
+    integer, parameter :: before = 10
+    integer, parameter :: width = 22
+    integer :: first
+
+    first = 1
+    if (text /= other) then
+      do while (first <= min(len(text), len(other)))
+        if (text(first:first) /= other(first:first)) exit
+        first = first + 1
+      end do
+    end if
+    first = max(1, first - before)
+    excerpt = text(first:min(len(text), first + width - 1))
+    if (first > 1) excerpt = "..." // excerpt
+  end function test_excerpt
 
 end program party_robot_test_main

@@ -9,10 +9,10 @@ CMake is optional.
 
 ## Prerequisite: A Modern Fortran Compiler
 
-This language track requires a compiler with [Fortran 2003](https://en.wikipedia.org/wiki/Fortran#Fortran_2003) support.
+This language track requires a compiler with [Fortran 2008](https://en.wikipedia.org/wiki/Fortran#Fortran_2008) support.
 All major compilers released in the last few years should be compatible.
 
-The following will describes installation of [GNU Fortran](https://gcc.gnu.org/fortran/) or GFortran.
+The following describes the installation of [GNU Fortran](https://gcc.gnu.org/fortran/) or GFortran.
 Other fortran compilers are listed [here](https://en.wikipedia.org/wiki/List_of_compilers#Fortran_compilers).
 [Intel Fortran](https://software.intel.com/en-us/fortran-compilers) is a popular proprietary choice for high performance applications.
 Most exercises will work with Intel Fortran, but are only tested with GNU Fortran so your mileage may vary.

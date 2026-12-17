@@ -11,7 +11,7 @@ A `complex` value holds two reals.
 
 Each type of number comes in *kinds*, which set its precision: `real` and `double precision` are two kinds of real.
 The intrinsic function `kind(1d0)` returns the kind of `double precision`.
-As with reals, the default `complex` has single precision, so declare it with the kind of `double precision` instead, so that both parts are `double precision`:
+As with reals, the default `complex` keeps only about 7 digits, so declare it with the kind of `double precision` instead, so that both parts are `double precision`:
 
 ```fortran
 complex(kind(1d0)) :: z, w
@@ -23,20 +23,23 @@ A complex constant is written as two numbers in parentheses, the real part first
 z = (3d0, 4d0)   ! 3 + 4i
 ```
 
+This form is only for constants.
+With variables or calculations, as in `(x, y)`, the error is `Expected a right parenthesis in expression`.
+
 ### Building a complex number: `cmplx`
 
-The intrinsic function `cmplx(x, y, kind)` builds a complex number from two reals, such as variables:
+The intrinsic function `cmplx(x, y, kind)` builds a complex number from any two reals, including variables and calculations:
 
 ```fortran
 w = cmplx(x, y, kind(1d0))   ! x + yi
 ```
 
 Always give the kind.
-Without it, `cmplx` returns a single-precision `complex`, even from `double precision` arguments, and silently loses digits:
+Without it, `cmplx` returns a default `complex`, even from `double precision` arguments, and silently loses digits:
 
 ```fortran
-cmplx(0.1d0, 0.2d0)              ! => (0.10000000149011612, 0.20000000298023224)
-cmplx(0.1d0, 0.2d0, kind(1d0))   ! => (0.1d0, 0.2d0)
+z = cmplx(0.1d0, 0.2d0)              ! z => (0.10000000149011612d0, 0.20000000298023224d0)
+z = cmplx(0.1d0, 0.2d0, kind(1d0))   ! z => (0.1d0, 0.2d0)
 ```
 
 GFortran warns about this with `Conversion from REAL(8) to default-kind COMPLEX(4) ... might lose precision`.
@@ -70,8 +73,6 @@ So do many intrinsic functions, such as `sqrt` and `exp`:
 sqrt((-1d0, 0d0))   ! => (0.0d0, 1.0d0), which is i
 ```
 
-Comparing two complex numbers with `==` works, but the results of calculations are rarely exact, as the [Numbers concept][concept-numbers] explains for reals.
-
 ### The complex plane and polar form
 
 A complex number `x + yi` can stand for the point `(x, y)` in a plane.
@@ -92,5 +93,3 @@ Multiplying by a complex number with a distance of `1` and an angle `θ` rotates
 ```
 
 Multiplying by a positive real number `k` keeps the angle, and multiplies the distance from the origin by `k`.
-
-[concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers

@@ -77,7 +77,7 @@ achar(98)     ! => "b"
 `ichar` and `char` do the same, but use the computer's own character set, which is almost always ASCII.
 `iachar` and `achar` are guaranteed to use ASCII, so they are the safer choice.
 
-Fortran has no escape sequences such as `\n` and `\t`, so `achar` is the usual way to make characters that cannot be typed into a string literal:
+Fortran has no escape sequences such as `\n` and `\t`, so `achar` is the usual way to make characters that would be invisible in a string literal, or cannot be typed into one:
 
 ```fortran
 character(len=*), parameter :: tab = achar(9)

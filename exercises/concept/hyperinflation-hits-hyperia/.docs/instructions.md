@@ -6,6 +6,9 @@ You have been flown in to take up a contract at the central bank.
 
 Every amount in this exercise is at least 1.
 
+The file `hyperinflation_hits_hyperia.f90` already declares all three functions, but each one returns an empty string.
+It also declares the constant `salary_kind`, which task 3 asks you to change.
+
 ## 1. Print bank note denominations
 
 To simplify administration, the central bank has split each denomination into two parts: a *base*, which changes rarely, and a *multiplier*, which is the same for every denomination, and can change yearly, weekly or even daily.
@@ -21,7 +24,7 @@ When the system was introduced, the smallest bank note was already worth 10,000,
 
 Things have got much worse since then.
 
-Complete the function `display_denomination`, which takes the base and the multiplier, both `integer(int64)`, and returns their product as a string, written with no blanks and no separators.
+Complete the `display_denomination` function, which takes the base and the multiplier, both `integer(int64)`, and returns their product as a string, written with no blanks and no separators.
 If the product is too big for an `integer(int64)`, it returns `"*** Too Big ***"` instead.
 
 ```fortran
@@ -35,7 +38,8 @@ display_denomination(4611686018427387903_int64, 10000_int64)
 
 The central bank records the country's GDP in the same way, as a base and a multiplier, but as `real(real32)` numbers.
 
-Complete the function `display_gdp`, which takes the base and the multiplier, both `real(real32)`, and returns their product as a string, written with two digits after the decimal point, and no blanks.
+Complete the `display_gdp` function, which takes the base and the multiplier, both `real(real32)`, and returns their product as a string, written with two digits after the decimal point, and no blanks.
+The product can have up to 39 digits before the decimal point.
 If the product is too big for a `real(real32)`, it returns `"*** Too Big ***"` instead.
 
 ```fortran
@@ -60,7 +64,8 @@ precision(1.0_salary_kind)
 
 ## 4. Display the Chief Economist's salary
 
-Complete the function `display_chief_economist_salary`, which takes a salary in base units and the multiplier, both `real(salary_kind)`, and returns their product as a string, written with two digits after the decimal point, and no blanks.
+Complete the `display_chief_economist_salary` function, which takes a salary in base units and the multiplier, both `real(salary_kind)`, and returns their product as a string, written with two digits after the decimal point, and no blanks.
+The product can have up to 309 digits before the decimal point.
 If the product is too big for a `real(salary_kind)`, it returns `"*** Much Too Big ***"` instead.
 
 ```fortran

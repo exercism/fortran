@@ -75,6 +75,10 @@ Each test has a comment describing the test and then the actual test, starting w
   call assert_equal("Sure.", hey(":) ?"), "non-letters with question")
 ```
 
+Learning exercises are divided into tasks, and their tests are grouped in the same way, starting with a `call set_task` line.
+The first failure in each task is printed under a heading, such as `Task 2:`.
+You can complete the tasks one at a time, and ignore the failures of later tasks until you reach them.
+
 To disable a test, simply comment it out with a `'!'`, eg.
 
 ```

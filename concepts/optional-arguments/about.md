@@ -101,23 +101,24 @@ Set the default with an assignment, as above.
 A subroutine, from the [Subroutines concept][concept-subroutines], can have optional `intent(out)` arguments, for results that the caller may not want:
 
 ```fortran
-subroutine divide(dividend, divisor, quotient, remainder)
-  integer, intent(in) :: dividend
-  integer, intent(in) :: divisor
-  integer, intent(out) :: quotient
-  integer, intent(out), optional :: remainder
+subroutine convert(celsius, fahrenheit, kelvin)
+  double precision, intent(in) :: celsius
+  double precision, intent(out) :: fahrenheit
+  double precision, intent(out), optional :: kelvin
 
-  quotient = dividend / divisor
-  if (present(remainder)) remainder = mod(dividend, divisor)
-end subroutine divide
-
-integer :: q, r
-
-call divide(17, 5, q)      ! q => 3
-call divide(17, 5, q, r)   ! q => 3, r => 2
+  fahrenheit = celsius * 1.8d0 + 32
+  if (present(kelvin)) kelvin = celsius + 273.15d0
+end subroutine convert
 ```
 
-Setting `remainder` when it is absent is the same bug as reading it, so check `present` first.
+```fortran
+double precision :: f, k
+
+call convert(100.0d0, f)      ! f => 212.0d0
+call convert(100.0d0, f, k)   ! f => 212.0d0, k => 373.15d0
+```
+
+Setting `kelvin` when it is absent is the same bug as reading it, so check `present` first.
 
 ## Keyword arguments
 

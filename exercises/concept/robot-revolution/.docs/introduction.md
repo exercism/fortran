@@ -45,6 +45,8 @@ Like `sum`, `norm2` takes a `dim` argument, so `norm2(m, dim=1)` gives the lengt
 So the number of columns of `a` must equal the number of rows of `b`, and the result has the rows of `a` and the columns of `b`:
 
 ```fortran
+double precision :: a(2, 2), b(2, 3)
+
 a = reshape([1d0, 2d0, &
              3d0, 4d0], [2, 2], order=[2, 1])
 b = reshape([5d0, 6d0, 7d0, &
@@ -55,13 +57,13 @@ matmul(a, b)
 !    47  54  21
 ```
 
-The `&` at the end of a line continues the statement on the next line.
-
 `matmul` also multiplies a matrix by a vector, which it treats as a column:
 
 ```fortran
 matmul(a, [1d0, 1d0])    ! => [3d0, 7d0]
 ```
+
+When the columns of a matrix `m` are vectors, `matmul(a, m)` multiplies all of them by `a` at once.
 
 ### Rotation
 

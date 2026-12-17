@@ -26,6 +26,7 @@
 ## 4. Display the Chief Economist's salary
 
 - This is task 2 again, with another kind, and another message.
+- The product can have far more digits than in task 2, so it needs a much longer buffer.
 - The `salary` argument tells `huge` which kind to describe.
 
 [concept-string-formatting]: https://exercism.org/tracks/fortran/concepts/string-formatting

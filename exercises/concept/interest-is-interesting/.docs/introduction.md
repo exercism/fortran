@@ -24,6 +24,11 @@ end function factorial
 ! factorial(5)  ! => 120
 ```
 
+Inside the function, its name works like an ordinary variable: `factorial = factorial * i` reads the result so far, then changes it.
+
+Set a starting value with an assignment, as `factorial = 1` does here, and not in a declaration.
+A variable declared as `integer :: total = 0` gets that value only once, before the program starts, and then keeps its value from one call of the function to the next, so the second call does not start from 0.
+
 Both ends are included: `do i = 2, 5` runs for 2, 3, 4 and 5.
 If the first value is already past the last, as in `do i = 2, 1`, the loop runs zero times.
 
@@ -39,7 +44,7 @@ The loop variable cannot be changed inside the loop.
 
 ### The `do while` loop
 
-A `do while` loop tests its condition before each time round, and stops as soon as it is false.
+A `do while` loop tests its condition before each repetition, and stops as soon as it is false.
 If the condition is false at the start, the body never runs.
 
 ```fortran
@@ -83,7 +88,7 @@ end function next_multiple_of_7
 ```
 
 `exit` leaves a loop at once, like `break` in C, Java, JavaScript and Python.
-`cycle` skips the rest of the body, and goes on to the next time round, like `continue` in those languages.
+`cycle` skips the rest of the body, and goes on to the next repetition, like `continue` in those languages.
 Both work in loops of every form:
 
 ```fortran

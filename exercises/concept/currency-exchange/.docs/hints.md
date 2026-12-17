@@ -30,6 +30,7 @@
 
 ## 6. Calculate the value after an exchange, with the fee
 
+- Work in steps, and store each result in a variable of its own.
 - Work out the exchange rate including the fee first.
 - `spread` is an `integer`: watch out for integer division when you turn it into a fraction.
 - Then use the functions from tasks 1, 3 and 4.

@@ -78,6 +78,23 @@ program coordinate_transformation_test_main
   call assert_equal(5.0d0, distance([2.0d0], [-3.0d0]), &
                     'distance between two points with one coordinate')
 
+  ! Task 5: Wrap longitudes
+  call set_task(5)
+  call assert_equal(.true., test_close([170.0d0, -170.0d0, 0.0d0], &
+                    wrap_longitudes([170.0d0, 190.0d0, 0.0d0])), &
+                    'wrap_longitudes of (170, 190, 0)')
+  call assert_equal(.true., test_close([175.0d0, -90.0d0], &
+                    wrap_longitudes([-185.0d0, -90.0d0])), &
+                    'wrap_longitudes of (-185, -90)')
+  call assert_equal(.true., test_close([-180.0d0, 180.0d0], &
+                    wrap_longitudes([-180.0d0, 180.0d0])), &
+                    'wrap_longitudes of (-180, 180), which do not change')
+  call assert_equal(.true., test_close([-179.5d0, 179.5d0, 0.0d0, 0.0d0], &
+                    wrap_longitudes([180.5d0, -180.5d0, 360.0d0, -360.0d0])), &
+                    'wrap_longitudes of (180.5, -180.5, 360, -360)')
+  call assert_equal(.true., test_close([-130.0d0], wrap_longitudes([230.0d0])), &
+                    'wrap_longitudes of a single longitude, 230')
+
   call test_report()
 
 contains
