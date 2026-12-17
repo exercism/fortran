@@ -199,7 +199,7 @@
         "prerequisites": [
           "allocatable-arrays"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "exercism-matrix",
@@ -223,7 +223,7 @@
         "prerequisites": [
           "multi-dimensional-arrays"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "coordinate-transformation",
