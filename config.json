@@ -235,7 +235,7 @@
         "prerequisites": [
           "allocatable-arrays"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "party-robot",
@@ -259,7 +259,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "bandwagoner",
