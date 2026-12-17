@@ -114,7 +114,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "blackjack",
@@ -126,7 +126,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "elyses-enchantments",
@@ -138,7 +138,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "lasagna-master",
