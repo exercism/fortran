@@ -16,5 +16,6 @@
   "forked_from": [
     "cpp/ellens-alien-game"
   ],
+  "icon": "low-power-embedded-game",
   "blurb": "Learn about type-bound procedures by programming the aliens in Ellen's game."
 }

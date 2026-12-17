@@ -16,5 +16,6 @@
   "forked_from": [
     "julia/currency-exchange"
   ],
+  "icon": "salary-calculator",
   "blurb": "Learn about numbers by writing a currency calculator for a trip abroad."
 }

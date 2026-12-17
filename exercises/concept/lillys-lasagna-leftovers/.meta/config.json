@@ -16,5 +16,6 @@
   "forked_from": [
     "common-lisp/lillys-lasagna-leftovers"
   ],
+  "icon": "microwave",
   "blurb": "Learn about optional and keyword arguments by helping Lilly cook lasagna and share the leftovers."
 }
