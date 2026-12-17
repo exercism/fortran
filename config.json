@@ -307,7 +307,7 @@
         "prerequisites": [
           "derived-types"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "election-day",
