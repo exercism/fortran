@@ -151,7 +151,7 @@
           "arrays",
           "select-case"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "lillys-lasagna-leftovers",
@@ -175,7 +175,7 @@
         "prerequisites": [
           "subroutines"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "magician-in-training",
