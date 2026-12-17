@@ -211,7 +211,7 @@
         "prerequisites": [
           "allocatable-arrays"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "robot-revolution",
@@ -271,7 +271,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "ellens-alien-game",
