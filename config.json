@@ -187,7 +187,7 @@
         "prerequisites": [
           "array-operations"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "elyses-analytic-enchantments",
@@ -247,7 +247,7 @@
         "prerequisites": [
           "allocatable-arrays"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "factory-sensors",
