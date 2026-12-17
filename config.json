@@ -331,7 +331,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "secrets",
@@ -343,7 +343,7 @@
         "prerequisites": [
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "tracking-turntable",
@@ -355,7 +355,7 @@
         "prerequisites": [
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "hyperinflation-hits-hyperia",
