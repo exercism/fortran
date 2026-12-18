@@ -367,7 +367,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "captains-log",
@@ -379,7 +379,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       }
     ],
     "practice": [
