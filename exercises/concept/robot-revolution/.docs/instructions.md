@@ -1,6 +1,7 @@
 # Instructions
 
-You are working for a robotics startup, which is developing a simple robot as a proof of concept.
+You are an intern at a recycling center, which is building a robot to carry boxes of recycling around the sorting floor.
+A senior engineer is programming the arm that picks up and drops the boxes.
 You have been asked to write some functions that control the motion of the robot.
 
 The robot moves in a plane, so every point and direction is a vector of two `double precision` numbers, x and y.
