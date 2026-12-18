@@ -295,7 +295,7 @@
         "prerequisites": [
           "type-bound-procedures"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "hyperia-forex",
@@ -319,7 +319,7 @@
         "prerequisites": [
           "derived-types"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "pipers-pie",
