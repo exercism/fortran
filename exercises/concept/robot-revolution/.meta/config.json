@@ -16,5 +16,6 @@
   "forked_from": [
     "julia/robot-revolution"
   ],
-  "blurb": "Learn about linear algebra by orienting, rotating and moving a robot."
+  "icon": "recycling-robot",
+  "blurb": "Learn about linear algebra by orienting, rotating and moving a recycling robot."
 }
