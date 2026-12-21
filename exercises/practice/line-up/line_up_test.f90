@@ -1,6 +1,6 @@
 ! These tests are auto-generated with test data from:
 ! https://github.com/exercism/problem-specifications/blob/main/exercises/line-up/canonical-data.json
-! File last updated on 2026-10-17T01:05:22+00:00
+! File last updated on 2026-12-21T23:07:38+00:00
 
 program line_up_test_main
   use TesterMain
@@ -98,20 +98,20 @@ program line_up_test_main
       lineUp("Nayra", 62), &
       "format exceptional ordinal numeral 62")
 
-  ! Test 19: format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12
+  ! Test 19: format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12
   call assert_equal("Ugo, you are the 72nd customer we serve today. Thank you!", &
       lineUp("Ugo", 72), &
-      "format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12")
+      "format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12")
 
   ! Test 20: format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13
   call assert_equal("Boris, you are the 91st customer we serve today. Thank you!", &
       lineUp("Boris", 91), &
       "format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13")
 
-  ! Test 21: format exceptional ordinal numeral 100
+  ! Test 21: format non-exceptional ordinal numeral 100
   call assert_equal("John, you are the 100th customer we serve today. Thank you!", &
       lineUp("John", 100), &
-      "format exceptional ordinal numeral 100")
+      "format non-exceptional ordinal numeral 100")
 
   ! Test 22: format exceptional ordinal numeral 101
   call assert_equal("Zeinab, you are the 101st customer we serve today. Thank you!", &

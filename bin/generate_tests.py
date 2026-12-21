@@ -2,67 +2,20 @@
 
 """Test generator v1."""
 
-import argparse
 import datetime
 import json
-import os
 import pathlib
 import re
 import shlex
-import subprocess
-import sys
 import textwrap
-import tomllib
 
+import generator_lib
 import jinja2
 
 
-def problem_spec_dir() -> pathlib.Path:
-    """Detect and return the problem specs."""
-    cache_dir = os.getenv("XDG_CACHE_HOME") or pathlib.Path.home() / ".cache"
-    specs = pathlib.Path(cache_dir) / "exercism/configlet/problem-specifications"
-    if specs.exists():
-        return specs
-    raise LookupError("Could not find problem specs")
-
-
-def flatten_cases(cases: list[dict]) -> list[tuple[list[str], dict]]:
-    """Recursive flatten test cases, returning individual cases with parent descriptions."""
-    for case_or_group in cases:
-        if "cases" in case_or_group:
-            for groups, child_case in flatten_cases(case_or_group["cases"]):
-                yield ([case_or_group["description"]] + groups, child_case)
-        else:
-            yield ([], case_or_group)
-
-
-def get_cases(specs: pathlib.Path, exercise: pathlib.Path) -> list[dict]:
-    """Return flattened, filtered cases with additional metadata attached."""
-    canonical_path = specs / "exercises" / exercise.name / "canonical-data.json"
-    with open(canonical_path, "r", encoding="utf-8") as f:
-        canonical = json.load(f)
-    with open(exercise / ".meta" / "tests.toml", "rb") as f:
-        tests = tomllib.load(f)
-
-    reimplemented = {
-        test["reimplements"]
-        for test in tests.values()
-        if test.get("include", True) and "reimplements" in test
-    }
-    cases = []
-    for groups, case in flatten_cases(canonical["cases"]):
-        # Filter out test cases with include=false or not listed.
-        if case["uuid"] not in tests or case["uuid"] in reimplemented:
-            continue
-        if not tests[case["uuid"]].get("include", True):
-            continue
-        # Add metadata.
-        case["descriptions"] = groups + [case["description"]]
-        case["expect_error"] = isinstance(case["expected"], dict) and "error" in case["expected"]
-        if case["expect_error"]:
-            case["expect_error_msg"] = case["expected"]["error"]
-        cases.append(case)
-    return cases
+def update_test_case(case: dict, groups: list[str]) -> None:
+    """Update test case data in place for use by the templates."""
+    generator_lib.update_test_case(case, groups)
 
 
 def filter_tojson(data, separators=(',', ':'), indent=None) -> str:
@@ -118,14 +71,13 @@ def filter_fortran_matrix(
 
 def jinja_env(exercise: pathlib.Path) -> jinja2.Environment:
     """Return a configured Jinja env with filters added."""
-    env = jinja2.Environment(loader=jinja2.FileSystemLoader(exercise / ".meta"))
+    env = generator_lib.jinja_env(exercise)
     # Shell quoting
-    env.filters["quote"] = shlex.quote
+    env.filters["quote"] = fortran_literal
     # JSON formatting, default to compact form (`jq -c`).
     env.filters["tojson"] = filter_tojson
     # String escaping, ANSI-C style.
     env.filters["repr"] = repr
-    env.filters["camel_to_snake"] = lambda x: re.sub(r"([a-z])([A-Z])", (lambda m: f"{m.group(1)}_{m.group(2).lower()}"), x)
     env.filters["format_list"] = lambda x: shlex.quote(
         "[" + ",".join(f'"{i}"' if isinstance(i, str) else str(i) for i in x) + "]"
     )
@@ -150,89 +102,44 @@ def bool_to_str(obj):
     return obj
 
 
-def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
-    """Generate and write test file for a given spec and exercise."""
-    cases = get_cases(specs, exercise)
-    for case in cases:
-        case["expected"] = bool_to_str(case["expected"])
+def generate(specs: pathlib.Path, exercise: pathlib.Path, check_only: bool) -> bool:
+    """Generate and write test file for a given spec and exercise.
 
+    Return if new content was generated.
+    """
+    config = json.loads((exercise / ".meta/config.json").read_text())
     timestamp = datetime.datetime.now(tz=datetime.UTC).replace(microsecond=0).isoformat()
     header = f"""! These tests are auto-generated with test data from:
 ! https://github.com/exercism/problem-specifications/blob/main/exercises/{exercise.name}/canonical-data.json
 ! File last updated on {timestamp}"""
     data = {
-        "cases": cases,
+        "cases": generator_lib.get_cases(specs, exercise, update_test_case),
         "header": header,
-        "solution": json.loads((exercise / ".meta/config.json").read_text())["files"]["solution"][0],
+        "solution": config["files"]["solution"][0],
         "name": exercise.name.replace("-", "_"),
     }
 
     # Render the template.
     try:
         template = jinja_env(exercise).get_template("template.j2")
-        out = template.render(data)
+        out = template.render(data).strip()
     except jinja2.exceptions.TemplateAssertionError as e:
         e.add_note(f"Error rendering template for {exercise.name}")
         raise
 
     # Check for changes or the lack thereof.
-    test_file = exercise / json.loads((exercise / ".meta/config.json").read_text())["files"]["test"][0]
+    test_file = exercise / config["files"]["test"][0]
     if test_file.exists():
         old_content = [i for i in test_file.read_text().strip().splitlines() if "last updated on" not in i]
         new_content = [i for i in out.splitlines() if "last updated on" not in i]
         if old_content == new_content:
-            return
+            return False
 
     # Write the test file.
-    test_file.write_text(out + "\n")
-
-
-def argparser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--no-pull",
-        action="store_false",
-        dest="pull",
-        help="Do not run `git pull` on the problem specs repo",
-    )
-    parser.add_argument(
-        "exercises",
-        nargs="*",
-        help="exercises to generate tests; if none supplied, generate all"
-    )
-    return parser
-
-
-def main():
-    """Main entrypoint."""
-    specs = problem_spec_dir()
-    args = argparser().parse_args()
-    if args.pull:
-        subprocess.check_call(["git", "pull"], cwd=specs)
-    exercises = args.exercises
-    # Generate all exercises with templates if none are specified as args.
-    if not exercises:
-        exercises = [
-            i.parent.parent
-            for i in pathlib.Path("exercises/practice").glob("*/.meta/template.j2")
-        ]
-    else:
-        # Turn strings to paths and make them relative to the practice exercises.
-        out = []
-        practice = pathlib.Path("exercises/practice")
-        for exercise in exercises:
-            path = pathlib.Path(exercise)
-            if not path.is_relative_to(practice):
-                path = practice / path
-            out.append(path)
-        exercises = out
-
-    for exercise in exercises:
-        exercise_path = pathlib.Path(exercise)
-        if not exercise_path.exists():
-            raise ValueError(f"Exercise {exercise_path} does not exist")
-        generate(specs, exercise_path)
+    if not check_only:
+        test_file.write_text(out + "\n")
+    return True
 
 
 if __name__ == "__main__":
-    main()
+    generator_lib.generator_loop(generate)

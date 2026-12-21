@@ -1,29 +1,29 @@
 ! These tests are auto-generated with test data from:
 ! https://github.com/exercism/problem-specifications/blob/main/exercises/isbn-verifier/canonical-data.json
-! File last updated on 2026-10-17T01:05:22+00:00
+! File last updated on 2026-12-21T23:07:38+00:00
 
 program isbn_verifier_test_main
   use TesterMain
   use isbn_verifier
   implicit none
 
-! Test 1: valid isbn
-  call assert_equal(.true., isValid("3-598-21508-8"), "valid isbn")
+! Test 1: valid ISBN
+  call assert_equal(.true., isValid("3-598-21508-8"), "valid ISBN")
 
-! Test 2: invalid isbn check digit
-  call assert_equal(.false., isValid("3-598-21508-9"), "invalid isbn check digit")
+! Test 2: invalid ISBN check digit
+  call assert_equal(.false., isValid("3-598-21508-9"), "invalid ISBN check digit")
 
-! Test 3: valid isbn with a check digit of 10
-  call assert_equal(.true., isValid("3-598-21507-X"), "valid isbn with a check digit of 10")
+! Test 3: valid ISBN with a check digit of 10
+  call assert_equal(.true., isValid("3-598-21507-X"), "valid ISBN with a check digit of 10")
 
 ! Test 4: check digit is a character other than X
   call assert_equal(.false., isValid("3-598-21507-A"), "check digit is a character other than X")
 
-! Test 5: invalid check digit in isbn is not treated as zero
-  call assert_equal(.false., isValid("4-598-21507-B"), "invalid check digit in isbn is not treated as zero")
+! Test 5: invalid check digit in ISBN is not treated as zero
+  call assert_equal(.false., isValid("4-598-21507-B"), "invalid check digit in ISBN is not treated as zero")
 
-! Test 6: invalid character in isbn is not treated as zero
-  call assert_equal(.false., isValid("3-598-P1581-X"), "invalid character in isbn is not treated as zero")
+! Test 6: invalid character in ISBN is not treated as zero
+  call assert_equal(.false., isValid("3-598-P1581-X"), "invalid character in ISBN is not treated as zero")
 
 ! Test 7: X is only valid as a check digit
   call assert_equal(.false., isValid("3-598-2X507-9"), "X is only valid as a check digit")
@@ -34,29 +34,29 @@ program isbn_verifier_test_main
 ! Test 9: X is not substituted by the value 10
   call assert_equal(.false., isValid("3-598-2X507-5"), "X is not substituted by the value 10")
 
-! Test 10: valid isbn without separating dashes
-  call assert_equal(.true., isValid("3598215088"), "valid isbn without separating dashes")
+! Test 10: valid ISBN without separating dashes
+  call assert_equal(.true., isValid("3598215088"), "valid ISBN without separating dashes")
 
-! Test 11: isbn without separating dashes and X as check digit
-  call assert_equal(.true., isValid("359821507X"), "isbn without separating dashes and X as check digit")
+! Test 11: ISBN without separating dashes and X as check digit
+  call assert_equal(.true., isValid("359821507X"), "ISBN without separating dashes and X as check digit")
 
-! Test 12: isbn without check digit and dashes
-  call assert_equal(.false., isValid("359821507"), "isbn without check digit and dashes")
+! Test 12: ISBN without check digit and dashes
+  call assert_equal(.false., isValid("359821507"), "ISBN without check digit and dashes")
 
-! Test 13: too long isbn and no dashes
-  call assert_equal(.false., isValid("3598215078X"), "too long isbn and no dashes")
+! Test 13: too long ISBN and no dashes
+  call assert_equal(.false., isValid("3598215078X"), "too long ISBN and no dashes")
 
-! Test 14: too short isbn
-  call assert_equal(.false., isValid("00"), "too short isbn")
+! Test 14: too short ISBN
+  call assert_equal(.false., isValid("00"), "too short ISBN")
 
-! Test 15: isbn without check digit
-  call assert_equal(.false., isValid("3-598-21507"), "isbn without check digit")
+! Test 15: ISBN without check digit
+  call assert_equal(.false., isValid("3-598-21507"), "ISBN without check digit")
 
 ! Test 16: check digit of X should not be used for 0
   call assert_equal(.false., isValid("3-598-21515-X"), "check digit of X should not be used for 0")
 
-! Test 17: empty isbn
-  call assert_equal(.false., isValid(""), "empty isbn")
+! Test 17: empty ISBN
+  call assert_equal(.false., isValid(""), "empty ISBN")
 
 ! Test 18: input is 9 characters
   call assert_equal(.false., isValid("134456729"), "input is 9 characters")
@@ -67,8 +67,8 @@ program isbn_verifier_test_main
 ! Test 20: invalid characters are not ignored before checking length
   call assert_equal(.false., isValid("3598P215088"), "invalid characters are not ignored before checking length")
 
-! Test 21: input is too long but contains a valid isbn
-  call assert_equal(.false., isValid("98245726788"), "input is too long but contains a valid isbn")
+! Test 21: input is too long but contains a valid ISBN
+  call assert_equal(.false., isValid("98245726788"), "input is too long but contains a valid ISBN")
 
 call test_report()
 

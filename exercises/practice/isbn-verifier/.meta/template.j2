@@ -6,8 +6,8 @@ program {{ name }}_test_main
   implicit none
 
 {% for case in cases -%}
-  ! Test {{ loop.index }}: {{ case["description"] }}
-  call assert_equal({{ case["expected"] }}, {{ case["property"] }}("{{ case["input"]["isbn"] }}"), "{{ case["description"] }}")
+  ! Test {{ loop.index }}: {{ case.description }}
+  call assert_equal({{ case.expected | quote }}, {{ case.property }}("{{ case.given }}"), "{{ case.description }}")
 
 {% endfor -%}
 

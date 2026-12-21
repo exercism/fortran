@@ -6,8 +6,8 @@ program {{ name }}_test_main
 
    implicit none
 {% for case in cases %}
-   ! Test {{ loop.index }}: {{ case["description"] }}
-   call assert_equal({{ case["expected"] }}, {{ case["property"] | camel_to_snake }}("{{ case["input"]["sentence"].strip('"') }}"), "{{ case["description"] }}")
+   ! Test {{ loop.index }}: {{ case.description }}
+   call assert_equal({{ case.expected | quote }}, {{ case.property | camel_to_snake }}("{{ case.given.strip('"') }}"), "{{ case.description }}")
 {% endfor %}
    call test_report()
 
