@@ -1,0 +1,18 @@
+{{ header }}
+
+program {{ name }}_test_main
+  use TesterMain
+  use {{ name }}
+
+  implicit none
+{% for case in cases %}
+{%- set input = case["input"] %}
+{%- set expected = [-1] if case["expect_error"] else (case["expected"] or "[integer ::]") %}
+  ! Test {{ loop.index }}: {{ case["description"] }}
+  call assert_equal({{ expected }}, &
+    {{ case["property"] | camel_to_snake }}({{ input["coins"] }}, {{ input["target"] }}), &
+    "{{ case["description"] }}")
+{% endfor %}
+  call test_report()
+
+end program
