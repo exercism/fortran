@@ -37,6 +37,8 @@ program wizards_and_warriors_test_main
   call assert_equal(.false., test_wizard%vulnerable(), "preparing a spell twice keeps the wizard safe")
   test_other_wizard = new_wizard()
   call assert_equal(.true., test_other_wizard%vulnerable(), "one wizard's spell does not protect another")
+  ! Deallocate first: gfortran does not make room for a wizard where there was a warrior
+  deallocate(test_fighter)
   test_fighter = test_wizard
   call assert_equal(.false., test_fighter%vulnerable(), &
                     "a wizard with a spell in a class(fighter) variable")
