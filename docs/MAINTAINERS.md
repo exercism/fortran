@@ -5,12 +5,13 @@
 Test files are generated from the canonical data in [exercism/problem-specifications](https://github.com/exercism/problem-specifications) using a Jinja template stored in each exercise at `.meta/template.j2`.
 
 ```bash
-bin/generate_tests.py bob            # regenerate one exercise
-bin/generate_tests.py                # regenerate every exercise that has a template
-bin/generate_tests.py --no-pull bob  # skip `git pull` of problem-specifications
+bin/generate_tests.py bob         # regenerate one exercise
+bin/generate_tests.py             # regenerate every exercise that has a template
+bin/generate_tests.py --pull bob  # run `git pull` in problem-specifications first
+bin/generate_tests.py --check     # report out-of-date tests, without changing them
 ```
 
-The script reads problem-specifications from configlet's cache (`~/.cache/exercism/configlet/problem-specifications`, filled by `bin/configlet sync`), or from a parent directory named `problem-specifications`.
+The script reads problem-specifications from configlet's cache (`~/.cache/exercism/configlet/problem-specifications`, filled by `bin/configlet sync`), or from the directory given with `--problem-specifications <path>`.
 Only cases included in `.meta/tests.toml` are generated.
 
 Fortran string literals cannot contain escapes such as `\n` and `\t`.
