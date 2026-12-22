@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Verify that each exercise's example solution passes the tests, using the
-# exercise's Makefile in the same way as a student would.
+# Verify that each exercise's example/exemplar solution passes the tests, using
+# the exercise's Makefile in the same way as a student would.
 # You can either verify all exercises or a single exercise.
 
 # Example: verify all exercises
@@ -18,7 +18,7 @@ cd "$(dirname "$0")/.." || exit 1
 count=0
 failed=()
 
-for dir in exercises/practice/${1:-*}/; do
+for dir in exercises/{concept,practice}/${1:-*}/; do
     [[ -d "${dir}" ]] || continue
     slug=$(basename "${dir}")
     ((count++))
@@ -26,7 +26,10 @@ for dir in exercises/practice/${1:-*}/; do
 
     # Only copy the files that a student downloads
     cp "${dir}Makefile" "${dir}TesterMain.f90" "${dir}${slug//-/_}_test.f90" "${tmp_dir}"
-    cp "${dir}.meta/example.f90" "${tmp_dir}/${slug//-/_}.f90"
+    # Concept exercises have an exemplar, practice exercises have an example
+    solution="${dir}.meta/example.f90"
+    [[ "${dir}" == exercises/concept/* ]] && solution="${dir}.meta/exemplar.f90"
+    cp "${solution}" "${tmp_dir}/${slug//-/_}.f90"
 
     if output=$(make -C "${tmp_dir}" 2>&1); then
         echo "pass: ${slug}"

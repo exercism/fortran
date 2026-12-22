@@ -46,6 +46,7 @@ contains
     integer :: i
     is_blank = .TRUE.
     do i = 1, len(str)
+      chr = str(i:i)
       if (chr /= ' ' .and. chr /= TAB_CHAR .and. &
           chr /= NEWLINE_CHAR .and. chr /= CARRIAGE_RETURN_CHAR) then
         is_blank = .FALSE.
