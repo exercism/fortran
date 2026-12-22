@@ -833,6 +833,14 @@
         "difficulty": 4
       },
       {
+        "slug": "affine-cipher",
+        "name": "Affine Cipher",
+        "uuid": "fc4a6ccd-8186-46a9-a03e-e71c47c7add4",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "anagram",
         "name": "Anagram",
         "uuid": "097e1e3b-4118-4c23-ac85-eecb9a4c1cdb",
