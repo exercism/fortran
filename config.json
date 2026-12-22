@@ -869,6 +869,14 @@
         ]
       },
       {
+        "slug": "pythagorean-triplet",
+        "name": "Pythagorean Triplet",
+        "uuid": "e2a62280-3972-4077-a50d-3022051f6e21",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "change",
         "name": "Change",
         "uuid": "197ec172-9389-4812-b5f3-2cdb79333fbf",
