@@ -909,6 +909,14 @@
         "difficulty": 5
       },
       {
+        "slug": "spiral-matrix",
+        "name": "Spiral Matrix",
+        "uuid": "19ba022f-715f-4ca2-9bce-89a9645eed3f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "change",
         "name": "Change",
         "uuid": "197ec172-9389-4812-b5f3-2cdb79333fbf",
