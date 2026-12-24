@@ -833,6 +833,14 @@
         "difficulty": 4
       },
       {
+        "slug": "crypto-square",
+        "name": "Crypto Square",
+        "uuid": "6f34f3c7-e1df-4471-8704-11a41959f294",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "affine-cipher",
         "name": "Affine Cipher",
         "uuid": "fc4a6ccd-8186-46a9-a03e-e71c47c7add4",
