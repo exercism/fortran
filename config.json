@@ -825,6 +825,14 @@
         ]
       },
       {
+        "slug": "resistor-color-trio",
+        "name": "Resistor Color Trio",
+        "uuid": "e3fc11dd-cf40-4d5b-ae4b-8763089ef40d",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "secret-handshake",
         "name": "Secret-Handshake",
         "uuid": "a54ba6a1-e98b-4bbc-b109-0b430123ea36",
