@@ -1,0 +1,17 @@
+{{ header }}
+
+program {{ name }}_test_main
+  use TesterMain
+  use {{ name }}
+
+  implicit none
+{% for case in cases %}
+{%- set expected = case["expected"]["error"] if case["expect_error"] else case["expected"] %}
+  ! Test {{ loop.index }}: {{ case["description"] }}
+  call assert_equal({{ expected | quote }}, &
+    {{ case["property"] }}({{ case["input"]["board"] | fortran_matrix("character(len=1)") }}), &
+    "{{ case["description"] }}")
+{% endfor %}
+  call test_report()
+
+end program
