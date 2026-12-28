@@ -925,6 +925,14 @@
         "difficulty": 6
       },
       {
+        "slug": "rectangles",
+        "name": "Rectangles",
+        "uuid": "def2fc91-5a0b-4820-b2fa-30e37a9cb8c9",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
         "slug": "two-bucket",
         "name": "Two Bucket",
         "uuid": "72903302-3448-43cf-884a-e265c97f79bc",
