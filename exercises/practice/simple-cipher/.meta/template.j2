@@ -1,0 +1,50 @@
+{{ header }}
+
+program {{ name }}_test_main
+  use TesterMain
+  use {{ name }}
+
+  implicit none
+
+  character(len=:), allocatable :: key
+  character(len=10) :: key_start ! As long as the plaintext in the random key tests
+
+  key = random_key()
+  key_start = key
+{% for case in cases %}
+{%- set input = case["input"] %}
+{%- set random = "random" in case.get("scenarios", []) %}
+{%- set key = "key" if random else input["key"] | quote %}
+{#- Leave the long explanation out of "Is reversible. I.e., if you apply..." #}
+{%- set description = case["descriptions"][0] ~ ": " ~ case["description"].split(". I.e.")[0] %}
+  ! Test {{ loop.index }}: {{ description }}
+{%- if case["property"] == "key" %}
+  call assert_equal(.true., &
+    len(key) > 0 .and. verify(key, "abcdefghijklmnopqrstuvwxyz") == 0, &
+    "{{ description }}")
+{%- elif input["ciphertext"] == "cipher.encode" %}
+  call assert_equal({{ case["expected"] | quote }}, &
+    decode(encode({{ input["plaintext"] | quote }}, {{ key }}), {{ key }}), &
+    "{{ description }}")
+{%- elif random and case["property"] == "encode" %}
+  call assert_equal(key_start, &
+    encode({{ input["plaintext"] | quote }}, {{ key }}), &
+    "{{ description }}")
+{%- elif random %}
+  call assert_equal({{ case["expected"] | quote }}, &
+    decode(key_start, {{ key }}), &
+    "{{ description }}")
+{%- else %}
+  call assert_equal({{ case["expected"] | quote }}, &
+    {{ case["property"] }}({{ (input["plaintext"] or input["ciphertext"]) | quote }}, {{ key }}), &
+    "{{ description }}")
+{%- endif %}
+{% endfor %}
+  ! Test {{ cases | length + 1 }}: Random key cipher: Key has at least 100 letters
+  call assert_equal(.true., &
+    len(key) >= 100, &
+    "Random key cipher: Key has at least 100 letters")
+
+  call test_report()
+
+end program

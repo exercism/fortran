@@ -909,6 +909,14 @@
         "difficulty": 5
       },
       {
+        "slug": "simple-cipher",
+        "name": "Simple Cipher",
+        "uuid": "7b938138-78ba-4dc2-a24d-a81020be4f52",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "spiral-matrix",
         "name": "Spiral Matrix",
         "uuid": "19ba022f-715f-4ca2-9bce-89a9645eed3f",
