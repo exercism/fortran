@@ -889,6 +889,14 @@
         "difficulty": 5
       },
       {
+        "slug": "matching-brackets",
+        "name": "Matching Brackets",
+        "uuid": "a6ebfead-c350-48e2-a187-2eadc5311b17",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "protein-translation",
         "name": "Protein Translation",
         "uuid": "3d2ba0a1-2a2a-4e1f-89e8-c5add9ddceef",
