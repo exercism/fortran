@@ -925,6 +925,14 @@
         "difficulty": 5
       },
       {
+        "slug": "state-of-tic-tac-toe",
+        "name": "State of Tic-Tac-Toe",
+        "uuid": "9b2ae2de-3908-4ee0-b0d7-396d5387a8d9",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "change",
         "name": "Change",
         "uuid": "197ec172-9389-4812-b5f3-2cdb79333fbf",
