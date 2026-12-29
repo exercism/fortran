@@ -949,6 +949,14 @@
         "difficulty": 6
       },
       {
+        "slug": "complex-numbers",
+        "name": "Complex Numbers",
+        "uuid": "e8d899b1-041a-49be-b47e-6dc355559d47",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
         "slug": "rectangles",
         "name": "Rectangles",
         "uuid": "def2fc91-5a0b-4820-b2fa-30e37a9cb8c9",

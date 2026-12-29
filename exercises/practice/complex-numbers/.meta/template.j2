@@ -1,0 +1,55 @@
+{#- A real number, which the canonical data may give as an expression such as "ln(2)/2" #}
+{%- macro number(x) -%}
+{%- if x is number -%}
+{{ x | float }}d0
+{%- else -%}
+{{ {"e": "TEST_E", "pi": "TEST_PI", "pi/4": "TEST_PI / 4", "ln(2)": "log(2.0d0)", "ln(2)/2": "log(2.0d0) / 2"}[x] }}
+{%- endif -%}
+{%- endmacro %}
+{#- A complex number if given a pair, otherwise a real number #}
+{%- macro value(z) -%}
+{%- if z is iterable and z is not string -%}
+complex_number({{ number(z[0]) }}, {{ number(z[1]) }})
+{%- else -%}
+{{ number(z) }}
+{%- endif -%}
+{%- endmacro %}
+{%- set operators = {"add": "+", "sub": "-", "mul": "*", "div": "/"} %}
+{%- set functions = {"real": "real_part", "imaginary": "imaginary_part"} -%}
+{{ header }}
+
+program {{ name }}_test_main
+  use TesterMain
+  use {{ name }}
+
+  implicit none
+
+  double precision, parameter :: TEST_PI = 3.141592653589793d0
+  double precision, parameter :: TEST_E = 2.718281828459045d0
+{% for case in cases %}
+{%- set input = case["input"] %}
+{%- set property = case["property"] %}
+{%- set assertion = "assert_equal" if case["expected"] is number else "assert_complex" %}
+  ! {{ case["description"] }}
+  call {{ assertion }}({{ value(case["expected"]) }}, &
+{%- if property in operators %}
+    {{ value(input["z1"]) }} {{ operators[property] }} {{ value(input["z2"]) }}, &
+{%- else %}
+    {{ functions.get(property, property) }}({{ value(input["z"]) }}), &
+{%- endif %}
+    "{{ case["description"] }}")
+{% endfor %}
+  call test_report()
+
+contains
+
+  ! Check the real and imaginary parts separately
+  subroutine assert_complex(expected, actual, description)
+    type(complex_number), intent(in) :: expected, actual
+    character(len=*), intent(in) :: description
+
+    call assert_equal(expected%re, actual%re, description // " (real part)")
+    call assert_equal(expected%im, actual%im, description // " (imaginary part)")
+  end subroutine assert_complex
+
+end program
